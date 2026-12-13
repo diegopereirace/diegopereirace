@@ -1,0 +1,21 @@
+{
+  "specVersion": "0.91",
+  "host": {
+    "displayName": "Diego Pereira",
+    "documentationUrl": "https://diegopereirace.com.br/"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:diegopereirace.com.br:document:profile",
+      "displayName": "Perfil profissional de Diego Pereira",
+      "type": "text/markdown",
+      "url": "https://diegopereirace.com.br/llms.txt",
+      "description": "Resumo do site para agentes: dev sênior em IA, Python e React.",
+      "representativeQueries": [
+        "quem é Diego Pereira",
+        "experiência com FastAPI e LangGraph",
+        "como entrar em contato com Diego Pereira"
+      ]
+    }
+  ]
+}

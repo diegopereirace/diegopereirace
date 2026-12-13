@@ -53,6 +53,7 @@ AddEncoding gzip svgz
 # Adicionar tipos MIME para imagens modernas
 AddType image/webp webp
 AddType image/avif avif
+AddType application/json json
 
 # Most of the following PHP settings cannot be changed at runtime. See
 # sites/default/default.settings.php and

@@ -1,52 +1,22 @@
 // Main JavaScript file
 
-// Registrar Service Worker para performance e cache
-if ('serviceWorker' in navigator) {
-    // Verificar se está em ambiente seguro (HTTPS, localhost, ou DDEV)
-    const isSecureContext = location.protocol === 'https:' || 
-                           location.hostname === 'localhost' || 
-                           location.hostname === '127.0.0.1' ||
-                           location.hostname.includes('.ddev.site') ||
-                           location.hostname.includes('.local');
-    
-    if (isSecureContext) {
-        window.addEventListener('load', () => {
-            const swPath = '/assets/js/sw.js';
-            
-            navigator.serviceWorker.register(swPath)
-                .then(registration => {
-                    console.log('✅ Service Worker registrado:', registration.scope);
-                    
-                    // Verificar atualizações
-                    registration.addEventListener('updatefound', () => {
-                        const newWorker = registration.installing;
-                        newWorker.addEventListener('statechange', () => {
-                            if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
-                                console.log('🔄 Nova versão disponível. Recarregue a página.');
-                            }
-                        });
-                    });
-                })
-                .catch(err => {
-                    console.warn('⚠️ Service Worker não pôde ser registrado:', err.message);
-                });
-        });
-    } else {
-        console.info('ℹ️ Service Worker requer HTTPS em produção');
-    }
-}
-
 // Otimização de scroll com throttle
 let scrollTimeout;
 const handleScroll = () => {
     const header = document.getElementById('main-header');
     if (!header) return;
     
+    if (header.classList.contains('is-menu-open')) {
+        header.classList.add('bg-slate-950');
+        header.classList.remove('bg-transparent', 'bg-slate-900/90', 'backdrop-blur-md', 'shadow-lg', 'border-b', 'border-slate-800');
+        return;
+    }
+
     if (window.scrollY > 20) {
         header.classList.add('bg-slate-900/90', 'backdrop-blur-md', 'shadow-lg', 'border-b', 'border-slate-800', 'py-3');
-        header.classList.remove('bg-transparent', 'py-5');
+        header.classList.remove('bg-transparent', 'bg-slate-950', 'py-5');
     } else {
-        header.classList.remove('bg-slate-900/90', 'backdrop-blur-md', 'shadow-lg', 'border-b', 'border-slate-800', 'py-3');
+        header.classList.remove('bg-slate-900/90', 'bg-slate-950', 'backdrop-blur-md', 'shadow-lg', 'border-b', 'border-slate-800', 'py-3');
         header.classList.add('bg-transparent', 'py-5');
     }
 };
@@ -65,26 +35,45 @@ const menuIcon = document.getElementById('menu-icon');
 const closeIcon = document.getElementById('close-icon');
 const mobileLinks = document.querySelectorAll('.mobile-link');
 
+function setMobileMenuOpen(open) {
+    if (!mobileMenu || !mobileMenuBtn) return;
+    mobileMenu.classList.toggle('hidden', !open);
+    if (open) {
+        mobileMenu.classList.remove('mobile-menu-panel');
+        void mobileMenu.offsetWidth;
+        mobileMenu.classList.add('mobile-menu-panel');
+    }
+    if (menuIcon) menuIcon.classList.toggle('hidden', open);
+    if (closeIcon) closeIcon.classList.toggle('hidden', !open);
+    mobileMenuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    mobileMenuBtn.setAttribute('aria-label', open ? 'Fechar menu de navegação' : 'Abrir menu de navegação');
+    document.body.classList.toggle('overflow-hidden', open);
+    const header = document.getElementById('main-header');
+    if (header) header.classList.toggle('is-menu-open', open);
+    handleScroll();
+}
+
 if (mobileMenuBtn) {
     mobileMenuBtn.addEventListener('click', () => {
         const isExpanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
-        mobileMenu.classList.toggle('hidden');
-        menuIcon.classList.toggle('hidden');
-        closeIcon.classList.toggle('hidden');
-        mobileMenuBtn.setAttribute('aria-expanded', !isExpanded);
+        setMobileMenuOpen(!isExpanded);
     });
 }
 
 if (mobileLinks.length > 0) {
     mobileLinks.forEach(link => {
         link.addEventListener('click', () => {
-            mobileMenu.classList.add('hidden');
-            menuIcon.classList.remove('hidden');
-            closeIcon.classList.add('hidden');
-            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            setMobileMenuOpen(false);
         });
     });
 }
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && mobileMenuBtn && mobileMenuBtn.getAttribute('aria-expanded') === 'true') {
+        setMobileMenuOpen(false);
+        mobileMenuBtn.focus();
+    }
+});
 
 // Desktop Projetos flyout — keyboard toggle (FR-004)
 const desktopProjetosWrap = document.getElementById('nav-projetos-desktop-wrap');
@@ -148,6 +137,9 @@ if (mobileProjetosBtn && mobileProjetosPanel) {
 // Reset submenu state on viewport cross (research R7)
 function resetNavSubmenus() {
     setDesktopFlyoutOpen(false);
+    if (mobileMenuBtn && mobileMenuBtn.getAttribute('aria-expanded') === 'true') {
+        setMobileMenuOpen(false);
+    }
     if (mobileProjetosBtn) {
         mobileProjetosBtn.setAttribute('aria-expanded', 'false');
     }
@@ -202,4 +194,64 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         }
     });
 });
+
+function registerServiceWorker() {
+    if (!('serviceWorker' in navigator)) return;
+    const secure = location.protocol === 'https:' ||
+        location.hostname === 'localhost' ||
+        location.hostname === '127.0.0.1' ||
+        location.hostname.includes('.ddev.site') ||
+        location.hostname.includes('.local');
+    if (!secure) return;
+
+    navigator.serviceWorker.register('/assets/js/sw.js')
+        .catch((err) => {
+            console.warn('Service Worker não pôde ser registrado:', err.message);
+        });
+}
+
+function loadCodeGenerator() {
+    const script = document.createElement('script');
+    script.src = 'assets/js/code-generator.js?v=11';
+    script.async = true;
+    document.body.appendChild(script);
+}
+
+function loadAnalytics() {
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    window.gtag = gtag;
+    gtag('js', new Date());
+    gtag('config', 'G-V8Q40NWWTR');
+    const script = document.createElement('script');
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=G-V8Q40NWWTR';
+    script.async = true;
+    document.head.appendChild(script);
+}
+
+function runDeferredWork() {
+    if (runDeferredWork.started) return;
+    runDeferredWork.started = true;
+    loadAnalytics();
+    loadCodeGenerator();
+    registerServiceWorker();
+}
+
+function scheduleDeferredWork() {
+    const onScroll = () => {
+        if (window.scrollY > 40) start();
+    };
+    function start() {
+        window.removeEventListener('pointerdown', start);
+        window.removeEventListener('keydown', start);
+        window.removeEventListener('scroll', onScroll);
+        runDeferredWork();
+    }
+    window.addEventListener('pointerdown', start, { once: true, passive: true });
+    window.addEventListener('keydown', start, { once: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
+    setTimeout(start, 15000);
+}
+
+scheduleDeferredWork();
 

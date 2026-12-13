@@ -134,5 +134,6 @@ function getNavLinks(string $page = 'home'): array {
         ['name' => 'Sobre', 'href' => $homePrefix . '#about'],
         ['name' => 'Skills', 'href' => $homePrefix . '#skills'],
         ['name' => 'Python para Análise de Dados', 'href' => 'https://huggingface.co/spaces/diegopereirace/portfolio-py'],
+        ['name' => 'CONTRATE-ME', 'href' => $homePrefix . '#contact', 'primary' => true],
     ];
 }

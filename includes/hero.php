@@ -1,6 +1,6 @@
 <section id="home" class="relative pt-20 lg:pt-32 pb-16 overflow-hidden" aria-labelledby="hero-heading">
     <!-- Background decorations -->
-    <div class="absolute top-0 left-0 w-full h-full overflow-hidden -z-10" aria-hidden="true">
+    <div class="hero-orbs absolute top-0 left-0 w-full h-full overflow-hidden -z-10" aria-hidden="true">
         <div class="hero-orb absolute top-20 right-10 w-72 h-72 bg-emerald-500/10 rounded-full blur-3xl"></div>
         <div class="hero-orb hero-orb-alt absolute bottom-10 left-10 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl"></div>
     </div>
@@ -49,7 +49,7 @@
 
         <div class="w-full lg:w-1/2 flex justify-center lg:justify-end animate-slide-in-right">
             <div class="relative w-full">
-                <div class="absolute inset-0 bg-gradient-to-tr from-emerald-500 to-blue-500 rounded-2xl transform rotate-3 blur opacity-30"></div>
+                <div class="hero-glow absolute inset-0 bg-gradient-to-tr from-emerald-500 to-blue-500 rounded-2xl transform rotate-3 blur opacity-30" aria-hidden="true"></div>
                 
                 <!-- Code Terminal Card -->
                 <div class="relative bg-slate-900 rounded-2xl shadow-2xl border border-slate-700 overflow-hidden">

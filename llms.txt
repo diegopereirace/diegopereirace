@@ -1,6 +1,11 @@
 # Diego Pereira
 
-Dev sênior. Produto com IA conversacional em produção: FastAPI, LangGraph e Next.js, com regras no backend e failover entre provedores.
+> Dev sênior em IA, Python e React. 21 anos em tecnologia e 15 em engenharia de software. Base em PHP e Drupal para sistemas de alta segurança.
 
-- [Site](https://diegopereirace.com.br/)
-- [LinkedIn](https://linkedin.com/in/diegopereirace)
+Produto com IA conversacional em produção: FastAPI, LangGraph e Next.js, com regras no backend e failover entre provedores.
+
+## Perfil
+
+- [Site](https://diegopereirace.com.br/): portfólio e resumo da experiência
+- [LinkedIn](https://linkedin.com/in/diegopereirace): perfil profissional
+- [E-mail](mailto:atendimento@diegopereirace.com.br): contato

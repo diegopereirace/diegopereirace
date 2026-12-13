@@ -30,15 +30,29 @@
         </div>
         
         <div class="mt-16 space-y-6">
-            <div class="bg-gradient-to-r from-emerald-900/20 to-slate-900 border border-emerald-500/20 rounded-2xl p-8 flex flex-col md:flex-row items-center justify-between gap-6">
-                <div class="mb-0 md:max-w-xl">
-                    <h4 class="text-2xl font-bold text-white mb-2">IA com regra, não chat livre</h4>
-                    <p class="text-slate-400">Grafo de estados, provedor ativo e reserva, auditoria por turno, documentos e canais com falha isolada.</p>
+            <div class="bg-gradient-to-r from-emerald-900/20 to-slate-900 border border-emerald-500/20 rounded-2xl p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+                <div class="lg:max-w-xl">
+                    <p class="text-emerald-400 font-mono text-xs font-bold tracking-widest uppercase mb-3">Spec-Driven Development</p>
+                    <h4 class="text-2xl font-bold text-white mb-3">A IA segue a spec</h4>
+                    <p class="text-slate-400 leading-relaxed">No <span class="text-white font-semibold">Cursor</span> e nas IDEs com IA atuais, o agente implementa o que está escrito. A <span class="text-white font-semibold">spec</span> define o comportamento antes do código.</p>
                 </div>
-                <div class="flex flex-wrap gap-4">
-                    <div class="px-4 py-2 bg-slate-800 rounded border border-slate-700 text-emerald-400 font-mono font-bold">LangGraph</div>
-                    <div class="px-4 py-2 bg-slate-800 rounded border border-slate-700 text-emerald-400 font-mono font-bold">failover</div>
-                    <div class="px-4 py-2 bg-slate-800 rounded border border-slate-700 text-emerald-400 font-mono font-bold">spec</div>
+                <div class="grid grid-cols-2 gap-3 w-full sm:w-auto sm:min-w-[20rem]">
+                    <div class="px-4 py-3 bg-slate-900/80 rounded-lg border border-emerald-500/40">
+                        <div class="text-emerald-300 font-mono font-bold">Cursor</div>
+                        <p class="text-xs text-slate-400 mt-1">IDE do dia a dia</p>
+                    </div>
+                    <div class="px-4 py-3 bg-slate-900/80 rounded-lg border border-emerald-500/40">
+                        <div class="text-emerald-300 font-mono font-bold">IDEs com IA</div>
+                        <p class="text-xs text-slate-400 mt-1">agentes no editor</p>
+                    </div>
+                    <div class="px-4 py-3 bg-slate-900/80 rounded-lg border border-emerald-500/40">
+                        <div class="text-emerald-300 font-mono font-bold">SDD</div>
+                        <p class="text-xs text-slate-400 mt-1">spec antes do código</p>
+                    </div>
+                    <div class="px-4 py-3 bg-slate-900/80 rounded-lg border border-emerald-500/40">
+                        <div class="text-emerald-300 font-mono font-bold">SPEC</div>
+                        <p class="text-xs text-slate-400 mt-1">o que a IA segue</p>
+                    </div>
                 </div>
             </div>
 

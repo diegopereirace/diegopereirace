@@ -63,7 +63,8 @@ $ogDescription = $metaDescription;
     <title><?php echo htmlspecialchars($pageTitle, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?></title>
     
     <link rel="preload" href="assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/css/app.css">
+    <link rel="preload" href="assets/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/css/app.css?v=14">
     <style>
         body { 
             font-family: 'Outfit', sans-serif; 
@@ -108,30 +109,50 @@ $ogDescription = $metaDescription;
         
         /* Animações modernas */
         .animate-fade-in-up {
-            animation: fadeInUp 0.6s ease-out forwards;
-            opacity: 0;
+            animation: fadeInUp 0.45s ease-out both;
         }
         @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: translateY(0); }
+            from { transform: translateY(12px); }
+            to { transform: none; }
         }
         
-        .animate-fade-in {
-            animation: fadeIn 0.8s ease-out forwards;
-            opacity: 0;
+        .mobile-menu-panel {
+            animation: mobileMenuFade 0.18s ease-out;
         }
-        @keyframes fadeIn {
+        #mobile-menu a:focus-visible,
+        #mobile-menu button:focus-visible,
+        #mobile-menu-btn:focus-visible {
+            outline: 2px solid #34d399;
+            outline-offset: 4px;
+        }
+        @keyframes mobileMenuFade {
             from { opacity: 0; }
             to { opacity: 1; }
         }
+
+        .animate-fade-in {
+            animation: fadeIn 0.45s ease-out both;
+        }
+        @keyframes fadeIn {
+            from { transform: translateY(8px); }
+            to { transform: none; }
+        }
         
         .animate-slide-in-right {
-            animation: slideInRight 0.7s ease-out forwards;
-            opacity: 0;
+            animation: slideInRight 0.45s ease-out both;
         }
         @keyframes slideInRight {
-            from { opacity: 0; transform: translateX(50px); }
-            to { opacity: 1; transform: translateX(0); }
+            from { transform: translateX(16px); }
+            to { transform: none; }
+        }
+
+        @media (max-width: 1023px) {
+            .hero-orbs,
+            .hero-glow { display: none; }
+            #code-display {
+                min-height: 220px;
+                max-height: 320px;
+            }
         }
         
         .animate-gradient {
@@ -195,7 +216,6 @@ $ogDescription = $metaDescription;
             .animate-gradient,
             .hero-orb {
                 animation: none;
-                opacity: 1;
                 transform: none;
             }
             .hero-underline::after {
@@ -205,31 +225,6 @@ $ogDescription = $metaDescription;
         }
     </style>
     
-    <!-- Google Analytics (carregado de forma assíncrona) -->
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-V8Q40NWWTR');
-        
-        // Carregar GA de forma não bloqueante
-        window.addEventListener('load', function() {
-            var script = document.createElement('script');
-            script.src = 'https://www.googletagmanager.com/gtag/js?id=G-V8Q40NWWTR';
-            script.async = true;
-            document.head.appendChild(script);
-        });
-    </script>
-    
-    <script>
-        // Dados PHP sanitizados para JavaScript
-        window.PHP_DATA = {
-            SYSTEM_INSTRUCTION: <?php echo json_encode($systemInstruction, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_THROW_ON_ERROR); ?>
-        };
-        
-        // Prevenir acesso direto via console
-        Object.freeze(window.PHP_DATA);
-    </script>
 </head>
 <body class="bg-slate-950 text-slate-200 overflow-x-hidden selection:bg-emerald-500/30 selection:text-emerald-200">
     <!-- Skip to main content para acessibilidade -->
@@ -245,7 +240,6 @@ $ogDescription = $metaDescription;
     
     <?php include 'includes/footer.php'; ?>
     
-    <script src="assets/js/main.js" defer></script>
-    <script src="assets/js/code-generator.js?v=11" defer></script>
+    <script src="assets/js/main.js?v=14" defer></script>
 </body>
 </html>
