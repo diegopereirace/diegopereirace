@@ -12,19 +12,18 @@ header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: SAMEORIGIN');
 header('X-XSS-Protection: 1; mode=block');
 header('Referrer-Policy: strict-origin-when-cross-origin');
-header("Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://unpkg.com https://esm.run https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.tailwindcss.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://unpkg.com https://www.google-analytics.com https://region1.google-analytics.com https://region1.analytics.google.com;");
+header("Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://region1.analytics.google.com;");
 
 require __DIR__ . '/includes/site-config.php';
 
 $navLinks = getNavLinks('home');
 
 $pageTitle = 'DiegoPereira{dev}';
-$metaDescription = 'Dev Sênior em Inteligência Artificial, Python e React. Arquiteto de sistemas com CMS Drupal para alta segurança, Clean Architecture e produtos orientados a dados.';
-$metaKeywords = 'Dev Sênior, Inteligência Artificial, Python, React, Arquiteto de Sistemas, Drupal, Alta Segurança, PHP, Análise de Dados, LangGraph, FastAPI, Next.js';
+$metaDescription = 'Dev Sênior em Inteligência Artificial, Python e React. 21 anos em tecnologia e 15 em engenharia, com base em PHP e Drupal para alta segurança.';
+$metaKeywords = 'Dev Sênior, Inteligência Artificial, FastAPI, LangGraph, Next.js, TypeScript, Python, PostgreSQL, OpenAI, Anthropic, Playwright, Cursor, PHP, Drupal';
 $canonicalUrl = 'https://diegopereirace.com.br/';
-$ogTitle = 'DiegoPereira{dev} · IA · Python & React · Drupal Alta Segurança';
+$ogTitle = 'DiegoPereira{dev} · IA · Python & React · 21 anos em tecnologia';
 $ogDescription = $metaDescription;
-$includeGemini = true;
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -63,49 +62,8 @@ $includeGemini = true;
 
     <title><?php echo htmlspecialchars($pageTitle, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?></title>
     
-    <!-- DNS Prefetch para domínios externos -->
-    <link rel="dns-prefetch" href="https://cdn.tailwindcss.com">
-    <link rel="dns-prefetch" href="https://unpkg.com">
-    <link rel="dns-prefetch" href="https://esm.run">
-    <link rel="dns-prefetch" href="https://www.googletagmanager.com">
-    
-    <!-- Preconnect para recursos críticos -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdn.tailwindcss.com">
-    
-    <!-- Preload de recursos críticos -->
-    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
-    
-    <!-- Scripts com estratégia de carregamento otimizada -->
-    <!-- Suprimir aviso do Tailwind CDN antes do carregamento -->
-    <script>
-        (function () {
-            var originalWarn = window.console && window.console.warn ? window.console.warn.bind(window.console) : null;
-            if (!originalWarn) {
-                return;
-            }
-            window.console.warn = function () {
-                var first = arguments[0];
-                if (typeof first === 'string' && first.indexOf('cdn.tailwindcss.com') !== -1) {
-                    return;
-                }
-                originalWarn.apply(window.console, arguments);
-            };
-        })();
-    </script>
-    <!-- Tailwind CDN: Usado intencionalmente para prototipagem rápida -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="assets/js/tailwind-config.js"></script>
-    <script src="https://unpkg.com/lucide@latest" defer></script>
-    <script type="importmap">
-    {
-        "imports": {
-            "@google/genai": "https://esm.run/@google/generative-ai@0.21.0"
-        }
-    }
-    </script>
+    <link rel="preload" href="assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/css/app.css">
     <style>
         body { 
             font-family: 'Outfit', sans-serif; 
@@ -198,8 +156,53 @@ $includeGemini = true;
         .delay-200 { animation-delay: 0.2s; }
         .delay-300 { animation-delay: 0.3s; }
         .delay-400 { animation-delay: 0.4s; }
-        
-        .hidden { display: none; }
+
+        .hero-underline {
+            position: relative;
+            display: inline-block;
+        }
+        .hero-underline::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0.06em;
+            width: 100%;
+            height: 3px;
+            background: #34d399;
+            transform: scaleX(0);
+            transform-origin: left center;
+            animation: heroUnderline 0.6s ease-out 0.45s forwards;
+        }
+        @keyframes heroUnderline {
+            to { transform: scaleX(1); }
+        }
+
+        .hero-orb {
+            animation: heroDrift 18s ease-in-out infinite;
+        }
+        .hero-orb-alt {
+            animation-delay: -9s;
+        }
+        @keyframes heroDrift {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(12px, -16px); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .animate-fade-in-up,
+            .animate-fade-in,
+            .animate-slide-in-right,
+            .animate-gradient,
+            .hero-orb {
+                animation: none;
+                opacity: 1;
+                transform: none;
+            }
+            .hero-underline::after {
+                animation: none;
+                transform: scaleX(1);
+            }
+        }
     </style>
     
     <!-- Google Analytics (carregado de forma assíncrona) -->
@@ -243,18 +246,6 @@ $includeGemini = true;
     <?php include 'includes/footer.php'; ?>
     
     <script src="assets/js/main.js" defer></script>
-    <script src="assets/js/code-generator.js?v=9" defer></script>
-    <script>
-        // Executar após carregamento do Lucide
-        if (typeof lucide !== 'undefined') {
-            lucide.createIcons();
-        } else {
-            window.addEventListener('load', function() {
-                if (typeof lucide !== 'undefined') {
-                    lucide.createIcons();
-                }
-            });
-        }
-    </script>
+    <script src="assets/js/code-generator.js?v=11" defer></script>
 </body>
 </html>

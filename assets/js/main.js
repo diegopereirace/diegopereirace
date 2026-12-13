@@ -158,6 +158,37 @@ function resetNavSubmenus() {
 
 window.matchMedia('(min-width: 768px)').addEventListener('change', resetNavSubmenus);
 
+// Contagem dos anos no Sobre. O HTML já mostra o número final.
+function animateCount(el) {
+    const target = Number(el.dataset.count);
+    if (!Number.isFinite(target)) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !('IntersectionObserver' in window)) return;
+
+    const duration = 800;
+    let started = false;
+
+    const run = (ts) => {
+        if (!started) {
+            started = ts;
+            el.textContent = '0';
+        }
+        const progress = Math.min(1, (ts - started) / duration);
+        el.textContent = String(Math.round(target * progress));
+        if (progress < 1) requestAnimationFrame(run);
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        observer.disconnect();
+        requestAnimationFrame(run);
+    }, { threshold: 0.4 });
+
+    observer.observe(el);
+}
+
+document.querySelectorAll('[data-count]').forEach(animateCount);
+
 // Smooth scroll
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
@@ -170,12 +201,5 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             });
         }
     });
-});
-
-// Initialize Lucide icons on load
-document.addEventListener('DOMContentLoaded', () => {
-    if (typeof lucide !== 'undefined') {
-        lucide.createIcons();
-    }
 });
 

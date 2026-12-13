@@ -1,0 +1,6 @@
+# Diego Pereira
+
+Dev sênior. Produto com IA conversacional em produção: FastAPI, LangGraph e Next.js, com regras no backend e failover entre provedores.
+
+- [Site](https://diegopereirace.com.br/)
+- [LinkedIn](https://linkedin.com/in/diegopereirace)

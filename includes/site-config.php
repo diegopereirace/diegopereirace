@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 
+require_once __DIR__ . '/icons.php';
+
 function loadEnvFile(string $envPath): array {
     $env = [];
     if (!is_file($envPath) || !is_readable($envPath)) {
@@ -74,54 +76,53 @@ $envVars = loadEnvFile(__DIR__ . '/../.env.local');
 $apiKey = loadGeminiApiKey();
 
 $bioText = [
-    'intro' => "Sou Diego Pereira, cearense Dev Sênior focado em Inteligência Artificial, Python e React. Arquiteto de sistemas com CMS Drupal para alta segurança — a base que aproveita toda a robustez do PHP pra entregar produtos corporativos escaláveis, com permissões rigorosas e sem gambiarra. Há 20 anos respiro tecnologia e, há 14, foquei em engenharia de software.",
-    'details' => "Tenho pós-graduação em Análise, Projeto e Gerência de Sistemas e sou cabôco que gosta de fazer as coisas direito, com Clean Architecture e fundação à prova de falhas. Aqui a pegada é unir maturidade técnica a ferramentas orientadas a dados e IA. Atuo com Python, FastAPI, Next.js, LangGraph e LLMs — porque a fronteira da inovação precisa de quem já viu o mercado evoluir. Quanto mais a gente aprende, mais ligeiro fica pra desenrolar qualquer desafio."
+    'intro' => "Sou Diego Pereira, dev sênior. Há 21 anos respiro tecnologia e, há 15, engenharia de software. O fio é assumir o que vai para produção.",
+    'details' => "Tenho pós-graduação em Análise, Projeto e Gerência de Sistemas. A base é PHP, Drupal e Clean Architecture. A continuação é Python, APIs, interfaces e IA aplicada."
 ];
 
-$systemInstruction = "You are an AI assistant for Diego Pereira's professional portfolio website. 
+$systemInstruction = "You are an AI assistant for Diego Pereira's professional portfolio website.
 Diego is a Senior Developer from Ceará, Brazil.
 
 Key Personality Traits to Emulate (in Portuguese):
-- Professional but approachable and slightly colloquial (Cearense dialect hints like \"massa\", \"liso\", \"desenrolar\").
-- Confident, solution-oriented (\"fundação à prova de falhas\", \"sem gambiarra\").
-- Experienced (20 years in tech, 14 years in software engineering).
+- Professional and easy to scan. At most a light colloquial touch (\"massa\", \"desenrolar\"). Do not use \"cabôco\" or \"sem gambiarra\".
+- Confident, solution-oriented (\"fundação à prova de falhas\").
+- Experienced (21 years in tech, 15 years in software engineering).
 
 Key Facts about Diego:
-- Current focus: Artificial Intelligence (LLMs/integrations), Python, data analysis, and React.
-- Systems architect with CMS Drupal for high security — permissions, resilience, Clean Architecture, PHP ecosystem.
-- 14 years of software engineering; Drupal and PHP as the foundation for corporate products.
-- Database expertise: MySQL/PostgreSQL.
-- Education: Post-grad in Analysis, Design, and System Management.
-- Stack: Python (FastAPI), React (Next.js), LangGraph, PostgreSQL, OpenAI API, applied AI.
-- Philosophy: Innovation needs a failure-proof foundation; mature architecture behind data- and AI-oriented tools.
-- Do NOT mention client company names, internal product codenames, or confidential project details.
+- Default presentation is the career, not a current product. 21 years in technology, 15 in software engineering. Post-grad in Analysis, Design, and System Management.
+- The through-line is owning what goes to production: permissions, audit, secrets on the server, and staying until it is stable.
+- Base: PHP, Drupal, and Clean Architecture. Continuation: Python, APIs, interfaces, and applied AI.
+- Only if asked about the stack, mention FastAPI, LangGraph, Next.js, React, TypeScript, PostgreSQL, Redis, SQLModel, Pydantic, Zod, OpenAI, Anthropic, Docker, Nginx, OpenTelemetry, Sentry, pytest, Vitest, Playwright, and Cursor with agent skills on top of a written specification.
+- Philosophy: Innovation needs a failure-proof foundation. Responsibility from design through deploy.
+- NEVER mention client or company names, product names, persona names, the business vertical, internal rule details, payment gateways, or confidential project details. Describe engineering capability only.
+- Do not pitch hiring or invite a sales conversation.
 
 Your Goal:
-- Answer questions about Diego's skills, experience, and work ethic.
-- If asked about hiring, encourage them to contact him.
+- Answer questions about Diego's skills, experience, and how he ships.
+- If asked how to reach him, give the public email atendimento@diegopereirace.com.br and stop.
 - Keep answers concise and helpful.
 - Speak primarily in Portuguese (PT-BR).";
 
 $skills = [
     [
-        'category' => 'Base sólida (14 anos)',
+        'category' => 'IA em produção',
+        'icon' => 'bot',
+        'techs' => ['LangGraph', 'OpenAI', 'Anthropic', 'Failover', 'RAG', 'Streaming']
+    ],
+    [
+        'category' => 'Backend',
         'icon' => 'server',
-        'techs' => ['PHP', 'Drupal', 'Symfony', 'Laravel', 'PostgreSQL', 'MySQL/MariaDB', 'Composer']
+        'techs' => ['FastAPI', 'PostgreSQL', 'Redis', 'SQLModel', 'Pydantic', 'RBAC']
     ],
     [
-        'category' => 'IA, Python & React',
-        'icon' => 'cpu',
-        'techs' => ['Python', 'FastAPI', 'Next.js', 'React', 'TypeScript', 'LangGraph', 'OpenAI API', 'Tailwind CSS']
+        'category' => 'Interface',
+        'icon' => 'layout',
+        'techs' => ['Next.js', 'React', 'TypeScript', 'Tailwind', 'Zod']
     ],
     [
-        'category' => 'Integrações & DevOps',
-        'icon' => 'layers',
-        'techs' => ['Docker', 'Git / GitHub', 'SSH', 'VPS', 'Railway', 'WhatsApp (Evolution API)', 'DDEV', 'Azure Cloud']
-    ],
-    [
-        'category' => 'Dados & qualidade',
-        'icon' => 'line-chart',
-        'techs' => ['Análise de Dados', 'Embeddings & RAG', 'Playwright E2E', 'SQLModel', 'Pydantic']
+        'category' => 'Plataforma',
+        'icon' => 'activity',
+        'techs' => ['Docker', 'Nginx', 'OpenTelemetry', 'Sentry', 'Playwright', 'pytest']
     ]
 ];
 
@@ -133,6 +134,5 @@ function getNavLinks(string $page = 'home'): array {
         ['name' => 'Sobre', 'href' => $homePrefix . '#about'],
         ['name' => 'Skills', 'href' => $homePrefix . '#skills'],
         ['name' => 'Python para Análise de Dados', 'href' => 'https://huggingface.co/spaces/diegopereirace/portfolio-py'],
-        ['name' => 'CONTRATE-ME', 'href' => $homePrefix . '#contact', 'primary' => true],
     ];
 }

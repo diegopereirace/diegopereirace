@@ -199,6 +199,13 @@ AddType image/avif avif
   # Rewrite install.php during installation to see if mod_rewrite is working
   RewriteRule ^core/install.php core/install.php?rewrite=ok [QSA,L]
 
+  # Descoberta de agentes: arquivo ausente responde 404. 200 com o HTML da home
+  # faz o Lighthouse reprovar llms.txt e ard.json.
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^llms\.txt$ - [R=404,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^\.well-known/ard\.json$ - [R=404,L]
+
   # Pass all requests not referring directly to files in the filesystem to
   # index.php.
   RewriteCond %{REQUEST_FILENAME} !-f
@@ -264,7 +271,7 @@ AddType image/avif avif
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   
   # Content Security Policy
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://unpkg.com https://esm.run https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.tailwindcss.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://unpkg.com https://www.google-analytics.com https://region1.google-analytics.com https://region1.analytics.google.com;"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://region1.analytics.google.com;"
   
   # Prevenir clickjacking
   Header always set X-Permitted-Cross-Domain-Policies "none"

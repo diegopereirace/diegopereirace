@@ -58,11 +58,11 @@
                                             <span class="flex items-center gap-2 text-sm font-medium">
                                                 <?php echo htmlspecialchars($childName, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>
                                                 <?php if ($childExternal): ?>
-                                                    <i data-lucide="external-link" class="w-3 h-3 shrink-0" aria-hidden="true"></i>
+                                                    <?php echo icon('external-link', 'class="w-3 h-3 shrink-0"'); ?>
                                                 <?php endif; ?>
                                             </span>
                                             <?php if ($childBadge !== ''): ?>
-                                                <span class="text-slate-500 text-xs"><?php echo htmlspecialchars($childBadge, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?></span>
+                                                <span class="text-slate-400 text-xs"><?php echo htmlspecialchars($childBadge, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?></span>
                                             <?php endif; ?>
                                         </a>
                                     </li>
@@ -88,8 +88,8 @@
 
             <!-- Mobile Menu Button -->
             <button id="mobile-menu-btn" class="md:hidden text-slate-300 hover:text-white" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="mobile-menu">
-                <i data-lucide="menu" id="menu-icon" style="width: 28px; height: 28px;" aria-hidden="true"></i>
-                <i data-lucide="x" id="close-icon" class="hidden" style="width: 28px; height: 28px;" aria-hidden="true"></i>
+                <?php echo icon('menu', 'id="menu-icon" style="width: 28px; height: 28px;"'); ?>
+                <?php echo icon('x', 'id="close-icon" class="hidden" style="width: 28px; height: 28px;"'); ?>
             </button>
         </div>
     </div>
@@ -134,11 +134,11 @@
                                     <span class="flex items-center gap-2">
                                         <?php echo htmlspecialchars($childName, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>
                                         <?php if ($childExternal): ?>
-                                            <i data-lucide="external-link" class="w-3 h-3 shrink-0" aria-hidden="true"></i>
+                                            <?php echo icon('external-link', 'class="w-3 h-3 shrink-0"'); ?>
                                         <?php endif; ?>
                                     </span>
                                     <?php if ($childBadge !== ''): ?>
-                                        <span class="text-slate-500 text-xs"><?php echo htmlspecialchars($childBadge, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?></span>
+                                        <span class="text-slate-400 text-xs"><?php echo htmlspecialchars($childBadge, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?></span>
                                     <?php endif; ?>
                                 </a>
                             <?php endforeach; ?>
@@ -153,7 +153,7 @@
                     ?>
                     <a href="<?php echo htmlspecialchars($href, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>"
                        class="block px-4 py-3 rounded-lg transition-colors mobile-link <?php echo $isPrimary
-                           ? 'bg-emerald-500 text-white font-bold hover:bg-emerald-600'
+                           ? 'bg-emerald-500 text-slate-950 font-bold hover:bg-emerald-600'
                            : 'text-slate-300 hover:text-emerald-400 hover:bg-slate-800'; ?>"<?php if ($isExternal): ?> target="_blank" rel="noopener noreferrer"<?php endif; ?>>
                         <?php echo htmlspecialchars($name, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>
                     </a>

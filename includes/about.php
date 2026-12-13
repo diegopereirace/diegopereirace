@@ -14,53 +14,41 @@
                         "Pós-graduado em <span class="text-emerald-400 font-bold">Análise, Projeto e Gerência de Sistemas</span>."
                     </p>
                     <p>
-                        Com <span class="text-emerald-400 font-bold">20 anos</span> de trajetória em tecnologia e os últimos <span class="text-emerald-400 font-bold">14</span> dedicados à engenharia de software, construí uma base sólida projetando ecossistemas complexos.
-                        Atualmente, foco minha atuação na fronteira da <span class="text-emerald-400 font-bold">Inteligência Artificial</span> — integrações e LLMs —, unindo <span class="text-emerald-400 font-bold">Python</span>, análise de dados e interfaces em <span class="text-emerald-400 font-bold">React</span> para criar soluções inteligentes e dinâmicas.
+                        Com <span class="text-emerald-400 font-bold">21 anos</span> de trajetória em tecnologia e os últimos <span class="text-emerald-400 font-bold">15</span> dedicados à engenharia de software, o fio é assumir o que vai para produção.
                     </p>
                     <p>
-                        O que fundamenta esse trabalho é a maturidade de quem domina desenvolvimento crítico:
-                        <span class="text-emerald-400 font-bold">Clean Architecture</span>, ecossistema <span class="text-emerald-400 font-bold">PHP</span> e, especialmente, o CMS <span class="text-emerald-400 font-bold">Drupal</span> como pilares de segurança e escalabilidade.
-                        Quando o cenário exige um produto corporativo bem definido, com gestão rigorosa de permissões e alta resiliência, é essa base arquitetônica que garanto nos projetos.
-                    </p>
-                    <p>
-                        Acredito que a inovação precisa de uma fundação à prova de falhas. Minha missão é unir a experiência de quem já viu o mercado evoluir com o fôlego para construir ferramentas orientadas a dados e IA que já moldam o presente.
+                        A base é <span class="text-emerald-400 font-bold">PHP</span>, <span class="text-emerald-400 font-bold">Drupal</span> e <span class="text-emerald-400 font-bold">Clean Architecture</span>.
+                        A continuação é Python, APIs, interfaces e IA aplicada.
                     </p>
                 </div>
 
                 <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div class="flex items-start gap-3">
-                        <i data-lucide="check-circle-2" class="text-emerald-400 mt-1 shrink-0" style="width: 20px; height: 20px;" aria-hidden="true"></i>
+                        <?php echo icon('shield-check', 'class="text-emerald-400 mt-1 shrink-0" style="width: 20px; height: 20px;"'); ?>
                         <div>
-                            <h4 class="font-semibold text-white">20 Anos de Estrada</h4>
-                            <p class="text-sm text-slate-400">Experiência sólida no mercado de tecnologia.</p>
+                            <h4 class="font-semibold text-white">Responsabilidade</h4>
+                            <p class="text-sm text-slate-400">Permissão, auditoria e chave no servidor.</p>
                         </div>
                     </div>
                     <div class="flex items-start gap-3">
-                        <i data-lucide="award" class="text-emerald-400 mt-1 shrink-0" style="width: 20px; height: 20px;" aria-hidden="true"></i>
+                        <?php echo icon('badge-check', 'class="text-emerald-400 mt-1 shrink-0" style="width: 20px; height: 20px;"'); ?>
                         <div>
-                            <h4 class="font-semibold text-white">Pós-Graduado</h4>
-                            <p class="text-sm text-slate-400">Análise, Projeto e Gerência de Sistemas.</p>
+                            <h4 class="font-semibold text-white">Compromisso</h4>
+                            <p class="text-sm text-slate-400">O que entra em produção tem dono até estabilizar.</p>
                         </div>
                     </div>
                     <div class="flex items-start gap-3">
-                        <i data-lucide="hexagon" class="text-emerald-400 mt-1 shrink-0" style="width: 20px; height: 20px;" aria-hidden="true"></i>
+                        <?php echo icon('layers', 'class="text-emerald-400 mt-1 shrink-0" style="width: 20px; height: 20px;"'); ?>
                         <div>
-                            <h4 class="font-semibold text-white">Drupal · Alta Segurança</h4>
-                            <p class="text-sm text-slate-400">Arquitetura, permissões rigorosas e resiliência em produtos corporativos.</p>
-                        </div>
-                    </div>                    
-                    <div class="flex items-start gap-3">
-                        <i data-lucide="brain-circuit" class="text-emerald-400 mt-1 shrink-0" style="width: 20px; height: 20px;" aria-hidden="true"></i>
-                        <div>
-                            <h4 class="font-semibold text-white">Foco atual: IA</h4>
-                            <p class="text-sm text-slate-400">LLMs, Python, análise de dados e interfaces em React.</p>
+                            <h4 class="font-semibold text-white">Trajetória</h4>
+                            <p class="text-sm text-slate-400">PHP e Drupal na base; Python, interface e IA por cima.</p>
                         </div>
                     </div>
                     <div class="flex items-start gap-3">
-                        <i data-lucide="shield-check" class="text-emerald-400 mt-1 shrink-0" style="width: 20px; height: 20px;" aria-hidden="true"></i>
+                        <?php echo icon('award', 'class="text-emerald-400 mt-1 shrink-0" style="width: 20px; height: 20px;"'); ?>
                         <div>
-                            <h4 class="font-semibold text-white">Fundação à prova de falhas</h4>
-                            <p class="text-sm text-slate-400">Clean Architecture e maturidade técnica por trás da inovação.</p>
+                            <h4 class="font-semibold text-white">15 anos e pós</h4>
+                            <p class="text-sm text-slate-400">Engenharia de software e pós em Análise, Projeto e Gerência de Sistemas.</p>
                         </div>
                     </div>
                 </div>
@@ -70,17 +58,17 @@
             <div class="order-1 lg:order-2">
                 <div class="grid grid-cols-2 gap-4">
                     <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 transform translate-y-8 hover-lift animate-fade-in-up">
-                        <span class="text-4xl font-bold text-white block mb-2">14</span>
+                        <span class="text-4xl font-bold text-white block mb-2" data-count="15">15</span>
                         <span class="text-slate-400 text-sm uppercase tracking-wider">Anos programando</span>
                     </div>
                     <div class="bg-emerald-900/20 p-4 rounded-2xl border border-emerald-500/30 hover-lift animate-fade-in-up delay-100">
-                        <span class="text-4xl font-bold text-emerald-400 block mb-2">100%</span>
-                        <span class="text-emerald-200/70 text-xs uppercase tracking-wide break-words">Comprometimento</span>
+                        <span class="text-4xl font-bold text-emerald-400 block mb-2" data-count="21">21</span>
+                        <span class="text-emerald-200/70 text-xs uppercase tracking-wide break-words">Anos em tecnologia</span>
                     </div>
                     <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 col-span-2 hover-lift animate-fade-in-up delay-200">
                         <h4 class="text-white font-bold mb-3">Filosofia de Trabalho</h4>
                         <p class="text-slate-400 text-sm">
-                            "A inovação precisa de uma fundação à prova de falhas." — Unir maturidade técnica a produtos orientados a dados e IA, com código sustentável e sem gambiarra.
+                            "A inovação precisa de uma fundação à prova de falhas." — Responsabilidade do desenho ao deploy.
                         </p>
                     </div>
                 </div>

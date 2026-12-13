@@ -1,5 +1,5 @@
 // Service Worker para cache offline e performance
-const CACHE_VERSION = 'diego-pereira-v1.0.3';
+const CACHE_VERSION = 'diego-pereira-v1.0.5';
 const CACHE_NAME = `portfolio-${CACHE_VERSION}`;
 
 // Arquivos para cache imediato (apenas recursos críticos que existem)
@@ -9,7 +9,8 @@ const PRECACHE_URLS = [
   '/assets/imgs/logo-header.avif',
   '/assets/imgs/favicon.png',
   '/assets/js/main.js',
-  '/assets/js/tailwind-config.js'
+  '/assets/css/app.css',
+  '/assets/fonts/space-grotesk.woff2'
 ];
 
 // Estratégia de cache para diferentes tipos de recursos
@@ -81,7 +82,7 @@ self.addEventListener('fetch', event => {
   const url = new URL(request.url);
   
   // Ignorar requisições de extensões do navegador e cross-origin
-  if (url.origin !== location.origin && !url.href.includes('fonts.googleapis.com')) {
+  if (url.origin !== location.origin) {
     return;
   }
   

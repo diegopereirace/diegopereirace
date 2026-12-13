@@ -20,8 +20,12 @@ class CodeGenerator {
     }
 
     init() {
-        // Gerar código inicial ao carregar
-        this.generateCode();
+        const start = () => this.generateCode();
+        if (document.readyState === 'complete') {
+            start();
+            return;
+        }
+        window.addEventListener('load', start, { once: true });
     }
 
     async generateCode() {
@@ -99,7 +103,7 @@ class CodeGenerator {
     /** Humor BR de cafezinho — não aula, não inglês traduzido. */
     getBioHumorContext() {
         return `Quem é o dono do site (só pra colorir a piada, NÃO explique no código):
-        Dev com PHP/Drupal na veia; agora mexe com IA, Python e React.
+        Dev sênior em produto com IA em produção (FastAPI, LangGraph, Next.js). PHP é base antiga: não use Drupal, hook nem drush como piada nem como especialidade.
 
         IDIOMA: português do Brasil FALADO. Soa como mensagem no Slack da galera.
         Gíria ok (na moral, deu ruim, confia, partiu, só que não, foi de arrasta).
@@ -125,14 +129,14 @@ class CodeGenerator {
         ${this.getBioHumorContext()}
 
         - Máx 12 linhas; SEM <?php; personagem aleatório (BR ou pop)
-        - class + extends; experiencia=20; especialidade; focoAtual=['FastAPI','LangGraph','Next.js','IA aplicada']
+        - class + extends; experiencia=21; especialidade; focoAtual=['FastAPI','LangGraph','Next.js','IA aplicada']
         - Um método com $param; SEM comentário OU comentário ≤4 palavras sem explicar
         - return = punchline BR (máx 12 palavras). Tem que ser engraçado de rir, não de "entendi a metáfora".
 
         Exemplo de TOM:
-        class Mussum extends MestreDoHook {
-            const experiencia = 20;
-            const especialidade = ['Drupal', 'Cacildis'];
+        class Mussum extends MestreDoAcesso {
+            const experiencia = 21;
+            const especialidade = ['FastAPI', 'LangGraph'];
             const focoAtual = ['FastAPI', 'LangGraph', 'Next.js', 'IA aplicada'];
 
             public function autorizar($agente) {
@@ -337,7 +341,7 @@ class CodeGenerator {
         formatted = formatted
             .replace(/</g, '&lt;')
             .replace(/>/g, '&gt;')
-            .replace(/##COMMENT_START##(.*?)##COMMENT_END##/g, '<span class="text-slate-600">$1</span>')
+            .replace(/##COMMENT_START##(.*?)##COMMENT_END##/g, '<span class="text-slate-400">$1</span>')
             .replace(/##STRING_START##(.*?)##STRING_END##/g, '<span class="text-green-400">$1</span>')
             .replace(/##KEYWORD_START##(.*?)##KEYWORD_END##/g, '<span class="text-purple-400">$1</span>');
 
@@ -368,7 +372,7 @@ class CodeGenerator {
         
         // Aplicar spans com cores
         formatted = formatted
-            .replace(/##COMMENT_START##(.*?)##COMMENT_END##/g, '<span class="text-slate-600">$1</span>')
+            .replace(/##COMMENT_START##(.*?)##COMMENT_END##/g, '<span class="text-slate-400">$1</span>')
             .replace(/##STRING_START##(.*?)##STRING_END##/g, '<span class="text-green-400">$1</span>')
             .replace(/##KEYWORD_START##(.*?)##KEYWORD_END##/g, '<span class="text-purple-400">$1</span>')
             .replace(/##NUMBER_START##(.*?)##NUMBER_END##/g, '<span class="text-orange-400">$1</span>')
@@ -406,10 +410,10 @@ class Astronauta extends AgenteComGuardrail {
         return "Truncar prompt e tentar de novo";
     }
 }`,
-                `// API caiu: caiu no hook errado
-class Webmaster extends DrupalSobrevivente {
+                `// API caiu: cache na cabeça
+class Webmaster extends CacheSobrevivente {
     public function rebuildCache() {
-        return "drush cr no modelo — Clear Hallucinations";
+        return "limpa o cache, a alucinação fica";
     }
 }`
             ],
@@ -446,7 +450,7 @@ export function LoadingState() {
 }`,
                 `// Interface dinâmica, API estática (offline)
 export function ReactSemReacao() {
-    return <p className="text-slate-400">Quer reagir? Drupal ainda tem hook</p>;
+    return <p className="text-slate-400">Quer reagir? O stream que não.</p>;
 }`
             ]
         };
@@ -471,7 +475,7 @@ export function ReactSemReacao() {
         const fallbackCodes = {
             php: [
                 `class DocBrown extends OrquestradorDeAgentes {
-    const experiencia = 20;
+    const experiencia = 21;
     const especialidade = ['PHP', 'DeLorean'];
     const focoAtual = ['FastAPI', 'LangGraph', 'Next.js', 'IA aplicada'];
 
@@ -480,7 +484,7 @@ export function ReactSemReacao() {
     }
 }`,
                 `class Morpheus extends MentorDeMCP {
-    const experiencia = 20;
+    const experiencia = 21;
     const especialidade = ['PHP', 'Pílula'];
     const focoAtual = ['FastAPI', 'LangGraph', 'Next.js', 'IA aplicada'];
 
@@ -489,7 +493,7 @@ export function ReactSemReacao() {
     }
 }`,
                 `class Gandalf extends SabioDoCodigo {
-    const experiencia = 20;
+    const experiencia = 21;
     const especialidade = ['PHP', 'RAG'];
     const focoAtual = ['FastAPI', 'LangGraph', 'Next.js', 'IA aplicada'];
 
@@ -497,9 +501,9 @@ export function ReactSemReacao() {
         return "Resolve, meu caro — sem inventar rota.";
     }
 }`,
-                `class Mussum extends MestreDoHook {
-    const experiencia = 20;
-    const especialidade = ['Drupal', 'Cacildis'];
+                `class Mussum extends MestreDoAcesso {
+    const experiencia = 21;
+    const especialidade = ['FastAPI', 'Cacildis'];
     const focoAtual = ['FastAPI', 'LangGraph', 'Next.js', 'IA aplicada'];
 
     public function autorizar($agente) {
@@ -507,7 +511,7 @@ export function ReactSemReacao() {
     }
 }`,
                 `class Chapolin extends DetetiveDeNotice {
-    const experiencia = 20;
+    const experiencia = 21;
     const especialidade = ['PHP', 'Undefined index'];
     const focoAtual = ['FastAPI', 'LangGraph', 'Next.js', 'IA aplicada'];
 
@@ -516,8 +520,8 @@ export function ReactSemReacao() {
     }
 }`,
                 `class SeuMadruga extends EscolhedorDePilula {
-    const experiencia = 20;
-    const especialidade = ['Drupal', 'Aluguel'];
+    const experiencia = 21;
+    const especialidade = ['FastAPI', 'Aluguel'];
     const focoAtual = ['FastAPI', 'LangGraph', 'Next.js', 'IA aplicada'];
 
     public function escolherCaminho($vibe) {
@@ -606,6 +610,12 @@ export function StatusDoCaos({ ok }: Props) {
     }
 
     showLoading() {
+        const content = document.getElementById('code-content');
+        if (content && !content.classList.contains('hidden') && content.textContent.trim() !== '') {
+            this.setSourceBadge('Fonte: Gerando...');
+            return;
+        }
+
         const loading = document.getElementById('code-loading');
         if (loading) {
             loading.classList.remove('hidden');
