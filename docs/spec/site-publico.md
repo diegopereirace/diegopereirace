@@ -42,7 +42,7 @@ A página não nomeia cliente, produto interno nem vertical confidencial.
 
 ## Metadados
 
-A home envia description, keywords, canonical, Open Graph e Twitter Card. A imagem de preview é `https://diegopereirace.com.br/assets/imgs/logo-header.avif`. `theme-color` é `#0f172a`.
+A home envia description, keywords, canonical, Open Graph e Twitter Card. A imagem de preview é `https://diegopereirace.com.br/assets/imgs/logo-header.avif?v=2`. `theme-color` é `#0f172a`.
 
 ## Acessibilidade
 

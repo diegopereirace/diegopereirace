@@ -10,9 +10,9 @@ class CodeGenerator {
         this.currentModelIndex = 0;
         this.currentLanguageType = 'php';
         this.languageFilenames = {
-            php: 'DiegoPereira.php',
-            python: 'api_exemplo.py',
-            typescript: 'Component.tsx'
+            php: 'Exemplo em PHP',
+            python: 'Exemplo em Python',
+            typescript: 'Exemplo em TypeScript'
         };
         this.quotaCooldownKey = 'diego_code_gen_quota_until';
 
@@ -85,7 +85,7 @@ class CodeGenerator {
     updateTerminalFilename() {
         const el = document.getElementById('terminal-filename');
         if (el) {
-            el.textContent = this.languageFilenames[this.currentLanguageType] || 'DiegoPereira.php';
+            el.textContent = this.languageFilenames[this.currentLanguageType] || 'Código de exemplo';
         }
     }
 

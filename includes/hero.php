@@ -59,7 +59,7 @@
                         </div>
                         <div class="flex items-center gap-2 ml-4">
                             <?php echo icon('laptop', 'class="text-slate-400" style="width: 16px; height: 16px;"'); ?>
-                            <span id="terminal-filename" class="text-sm text-slate-400 font-mono">DiegoPereira.php</span>
+                            <span id="terminal-filename" class="text-sm text-slate-400 font-mono">Código de exemplo</span>
                         </div>
                         <span class="w-6 h-6" aria-hidden="true"></span>
                     </div>

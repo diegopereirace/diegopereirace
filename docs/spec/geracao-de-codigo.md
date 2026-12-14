@@ -10,11 +10,11 @@ O hero mostra um cartão no formato de terminal. A primeira pintura é a animaç
 
 ## Antes do script
 
-`includes/hero.php` não renderiza snippet. A região começa com `aria-busy="true"` e `aria-live="polite"`. A animação (barras com brilho e o texto “Gerando código…”) e a marca “Fonte: Gerando...” já estão visíveis. O nome do arquivo no chrome começa como `DiegoPereira.php`. `prefers-reduced-motion: reduce` deixa as barras paradas.
+`includes/hero.php` não renderiza snippet. A região começa com `aria-busy="true"` e `aria-live="polite"`. A animação (barras com brilho e o texto “Gerando código…”) e a marca “Fonte: Gerando...” já estão visíveis. O nome no chrome começa como `Código de exemplo`. `prefers-reduced-motion: reduce` deixa as barras paradas.
 
 ## Quando a geração começa
 
-`main.js` injeta `assets/js/code-generator.js` no primeiro pointerdown, keydown, scroll acima de 40px, ou aos 15 segundos. O gerador então sorteia `php`, `python` ou `typescript`, troca o nome do arquivo no chrome e chama o proxy.
+`main.js` injeta `assets/js/code-generator.js` no primeiro pointerdown, keydown, scroll acima de 40px, ou aos 15 segundos. O gerador então sorteia `php`, `python` ou `typescript`, troca o nome no chrome para `Exemplo em PHP`, `Exemplo em Python` ou `Exemplo em TypeScript`, e chama o proxy.
 
 A animação sai quando entra o texto da IA, o fallback ou a mensagem de erro.
 
@@ -60,7 +60,7 @@ O prompt pede um exemplo curto em tom de piada sobre vibecode, em português fal
 
 ## Critérios de aceite
 
-1. A primeira pintura não contém snippet de código. Mostra a animação, “Gerando código…” e “Fonte: Gerando...”. Sem JavaScript, isso permanece. O nome no chrome começa como `DiegoPereira.php`.
+1. A primeira pintura não contém snippet de código. Mostra a animação, “Gerando código…” e “Fonte: Gerando...”. Sem JavaScript, isso permanece. O nome no chrome começa como `Código de exemplo`.
 2. `GET /generate-code.php` responde 405.
 3. `POST` com `{"prompt":""}` responde 400.
 4. `POST` com modelo `models/outro` responde 400.

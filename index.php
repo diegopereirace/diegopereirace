@@ -39,9 +39,9 @@ $ogDescription = $metaDescription;
     <link rel="shortlink" href="https://diegopereirace.com.br/"/>
 
     <!-- Ícones do site -->
-    <link rel="icon" type="image/avif" href="/assets/imgs/favicon.avif"/>
-    <link rel="icon" type="image/png" href="/assets/imgs/favicon.png"/>
-    <link rel="apple-touch-icon" href="/assets/imgs/favicon.png"/>
+    <link rel="icon" type="image/avif" href="/assets/imgs/favicon.avif?v=2"/>
+    <link rel="icon" type="image/png" href="/assets/imgs/favicon.png?v=2"/>
+    <link rel="apple-touch-icon" href="/assets/imgs/favicon.png?v=2"/>
     <link rel="manifest" href="/manifest.json"/>
 
     <!-- Open Graph para preview no WhatsApp e redes sociais -->
@@ -51,14 +51,14 @@ $ogDescription = $metaDescription;
     <meta property="og:title" content="<?php echo htmlspecialchars($ogTitle, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>" />
     <meta property="og:description" content="<?php echo htmlspecialchars($ogDescription, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>" />
     <meta property="og:url" content="<?php echo htmlspecialchars($canonicalUrl, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>" />
-    <meta property="og:image" content="https://diegopereirace.com.br/assets/imgs/logo-header.avif" />
+    <meta property="og:image" content="https://diegopereirace.com.br/assets/imgs/logo-header.avif?v=2" />
     <meta property="og:image:type" content="image/avif" />
 
     <!-- Twitter Cards (compatibilidade extra) -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="<?php echo htmlspecialchars($ogTitle, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>" />
     <meta name="twitter:description" content="<?php echo htmlspecialchars($ogDescription, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>" />
-    <meta name="twitter:image" content="https://diegopereirace.com.br/assets/imgs/logo-header.avif" />
+    <meta name="twitter:image" content="https://diegopereirace.com.br/assets/imgs/logo-header.avif?v=2" />
 
     <title><?php echo htmlspecialchars($pageTitle, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?></title>
     
@@ -299,6 +299,6 @@ $ogDescription = $metaDescription;
     
     <?php include 'includes/footer.php'; ?>
     
-    <script src="assets/js/main.js?v=20" defer></script>
+    <script src="assets/js/main.js?v=21" defer></script>
 </body>
 </html>
