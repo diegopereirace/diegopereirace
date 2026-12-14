@@ -72,9 +72,10 @@ Submenu só aparece quando `getNavLinks()` enviar `children`. A feature `specs/0
 
 ### RN-007 O terminal mostra código mesmo sem IA
 
-Sem JavaScript, o cartão mostra o snippet estático `DiegoPereira.php`. Se o proxy falhar ou a cota estourar, entra o código local de reserva. O exemplo pedido ao modelo é curto, em português, sem nome de cliente e sem usar a carreira como assunto.
+O cartão abre na animação de carregamento, sem snippet fixo. O código entra quando a IA responde ou quando entra o reserva local. Sem JavaScript, a animação permanece. Se o proxy falhar ou a cota estourar, a animação sai e entra o código local de reserva. Cota já em cooldown troca para o reserva assim que o gerador roda. O exemplo pedido ao modelo é curto, em português, sem nome de cliente e sem usar a carreira como assunto.
 
 - SPEC: [geracao-de-codigo.md](spec/geracao-de-codigo.md)
+- ADR: [0005](adr/0005-trabalho-adiado-no-cliente.md), [0011](adr/0011-terminal-sem-snippet-fixo.md)
 
 ### RN-008 O que um agente externo pode afirmar
 

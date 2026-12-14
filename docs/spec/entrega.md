@@ -34,13 +34,13 @@ Quando `mod_expires` e `mod_headers` estão ativos:
 
 `mod_deflate` comprime HTML, CSS, JS, JSON e SVG quando o módulo existe.
 
-A query `?v=` é o invalidação manual junto com `CACHE_VERSION` do service worker. Os dois hoje apontam a mesma geração de `main.js` e `app.css` (`main.js?v=18`, `app.css?v=17`, cache `diego-pereira-v1.0.13`).
+A query `?v=` é o invalidação manual junto com `CACHE_VERSION` do service worker. Os dois hoje apontam a mesma geração de `main.js` e `app.css` (`main.js?v=20`, `app.css?v=17`, cache `diego-pereira-v1.0.15`).
 
 ## Service worker
 
 Registro só em HTTPS, `localhost`, `127.0.0.1`, host contendo `.ddev.site` ou `.local`, e só depois do gatilho adiado.
 
-Precache: logos PNG, WebP e AVIF, `main.js?v=18`, `app.css?v=17`, Fraunces e Source Sans 3. Instalação usa `skipWaiting`. Ativação apaga caches `portfolio-*` antigos e faz `clients.claim()`.
+Precache: logos PNG, WebP e AVIF, `main.js?v=20`, `app.css?v=17`, Fraunces e Source Sans 3. Instalação usa `skipWaiting`. Ativação apaga caches `portfolio-*` antigos e faz `clients.claim()`.
 
 Mesma origem: estático em cache first; `.html`, `.php` e `/api/` em network first; o restante stale while revalidate. Outra origem não é interceptada.
 

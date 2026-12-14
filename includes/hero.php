@@ -65,25 +65,19 @@
                     </div>
                     
                     <!-- Code Content -->
-                    <div id="code-display" class="p-4 font-mono text-xs leading-relaxed min-h-[400px] max-h-[500px] overflow-x-auto overflow-y-auto relative" role="region" aria-label="Código de exemplo gerado por IA" aria-live="polite">
-                        <div id="code-loading" class="absolute inset-0 flex items-center justify-center bg-slate-900 hidden">
-                            <div class="text-center">
-                                <div class="w-12 h-12 border-4 border-gold-main border-t-transparent rounded-full animate-spin mx-auto mb-4" role="status" aria-label="Carregando código"></div>
-                                <p class="text-slate-400">Gerando código...</p>
+                    <div id="code-display" class="p-4 font-mono text-xs leading-relaxed min-h-[400px] max-h-[500px] overflow-x-auto overflow-y-auto relative" role="region" aria-label="Código de exemplo gerado por IA" aria-live="polite" aria-busy="true">
+                        <div id="code-loading" class="code-load absolute inset-0 z-10 flex" role="status">
+                            <div class="code-load-lines" aria-hidden="true">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
                             </div>
+                            <p class="code-load-label">Gerando código…</p>
                         </div>
 
-                        <div id="code-content"><pre class="text-slate-300 whitespace-pre-wrap break-words"><?php
-$staticCode = <<<'CODE'
-class PedidoNoChat {
-    public function atender(): string
-    {
-        return 'Descrevi a vibe. A IA disse que estava pronto.';
-    }
-}
-CODE;
-echo htmlspecialchars($staticCode, ENT_QUOTES | ENT_HTML5, 'UTF-8');
-?></pre></div>
+                        <div id="code-content" class="hidden"></div>
                     </div>
                     
                     <!-- Footer with AI badge -->
@@ -93,7 +87,7 @@ echo htmlspecialchars($staticCode, ENT_QUOTES | ENT_HTML5, 'UTF-8');
                             <span class="text-xs text-slate-400">Gerado com IA</span>
                         </div>
                         <div class="flex items-center gap-3">
-                            <span class="text-xs text-slate-400 font-mono" id="code-source" aria-live="polite"></span>
+                            <span class="text-xs text-slate-400 font-mono" id="code-source" aria-live="polite">Fonte: Gerando...</span>
                             <span class="text-xs text-slate-400 font-mono" id="code-timestamp"></span>
                         </div>
                     </div>

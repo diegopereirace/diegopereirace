@@ -229,6 +229,42 @@ $ogDescription = $metaDescription;
             to { transform: scaleX(1); }
         }
 
+        .code-load {
+            flex-direction: column;
+            justify-content: center;
+            gap: 0.85rem;
+            padding: 1.75rem 1.5rem;
+            background: #0f172a;
+        }
+        .code-load-lines {
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+        }
+        .code-load-lines span {
+            display: block;
+            height: 0.7rem;
+            border-radius: 0.25rem;
+            background: linear-gradient(90deg, #1e293b 0%, #334155 35%, rgba(229, 184, 91, 0.55) 50%, #334155 65%, #1e293b 100%);
+            background-size: 220% 100%;
+            animation: codeLoadShimmer 1.35s ease-in-out infinite;
+        }
+        .code-load-lines span:nth-child(1) { width: 46%; }
+        .code-load-lines span:nth-child(2) { width: 72%; margin-left: 1.15rem; animation-delay: 0.12s; }
+        .code-load-lines span:nth-child(3) { width: 58%; margin-left: 1.15rem; animation-delay: 0.24s; }
+        .code-load-lines span:nth-child(4) { width: 84%; animation-delay: 0.36s; }
+        .code-load-lines span:nth-child(5) { width: 34%; margin-left: 1.15rem; animation-delay: 0.48s; }
+        .code-load-label {
+            margin-top: 0.65rem;
+            font-family: 'JetBrains Mono', ui-monospace, monospace;
+            font-size: 0.75rem;
+            color: #94a3b8;
+        }
+        @keyframes codeLoadShimmer {
+            0% { background-position: 100% 0; }
+            100% { background-position: -100% 0; }
+        }
+
         @media (prefers-reduced-motion: reduce) {
             .animate-fade-in-up,
             .animate-fade-in,
@@ -240,6 +276,10 @@ $ogDescription = $metaDescription;
             .hero-underline::after {
                 animation: none;
                 transform: scaleX(1);
+            }
+            .code-load-lines span {
+                animation: none;
+                background: #334155;
             }
         }
     </style>
@@ -259,6 +299,6 @@ $ogDescription = $metaDescription;
     
     <?php include 'includes/footer.php'; ?>
     
-    <script src="assets/js/main.js?v=18" defer></script>
+    <script src="assets/js/main.js?v=20" defer></script>
 </body>
 </html>

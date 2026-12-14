@@ -35,7 +35,6 @@ class CodeGenerator {
         }
 
         this.isGenerating = true;
-        this.showLoading();
 
         this.currentLanguageType = this.pickLanguageType();
         this.updateTerminalFilename();
@@ -45,9 +44,10 @@ class CodeGenerator {
             console.warn('Quota Gemini em cooldown — fallback local');
             this.displayFallbackCode();
             this.isGenerating = false;
-            this.hideLoading();
             return;
         }
+
+        this.showLoading();
 
         try {
             const prompt = this.getPrompt();
@@ -316,6 +316,7 @@ class CodeGenerator {
         codeContent.innerHTML = `<pre class="text-slate-300 whitespace-pre-wrap break-words">${formattedCode}</pre>`;
         codeContent.classList.remove('hidden');
         this.setSourceBadge('Fonte: IA');
+        this.hideLoading();
     }
 
     formatCode(code, lang) {
@@ -477,6 +478,7 @@ export function OkSemLer({ pedido }: Props) {
         codeContent.innerHTML = `<pre class="text-slate-300">${formattedError}</pre>`;
         codeContent.classList.remove('hidden');
         this.setSourceBadge('Fonte: Erro');
+        this.hideLoading();
     }
 
     escapeHtml(text) {
@@ -613,24 +615,26 @@ export function OkSemLer({ resposta }: Props) {
     }
 
     showLoading() {
+        const display = document.getElementById('code-display');
         const content = document.getElementById('code-content');
-        if (content && !content.classList.contains('hidden') && content.textContent.trim() !== '') {
-            this.setSourceBadge('Fonte: Gerando...');
-            return;
-        }
-
         const loading = document.getElementById('code-loading');
+        if (content) content.classList.add('hidden');
         if (loading) {
             loading.classList.remove('hidden');
+            loading.classList.add('flex');
         }
+        if (display) display.setAttribute('aria-busy', 'true');
         this.setSourceBadge('Fonte: Gerando...');
     }
 
     hideLoading() {
+        const display = document.getElementById('code-display');
         const loading = document.getElementById('code-loading');
         if (loading) {
+            loading.classList.remove('flex');
             loading.classList.add('hidden');
         }
+        if (display) display.removeAttribute('aria-busy');
     }
 
     updateTimestamp() {

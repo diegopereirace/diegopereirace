@@ -1,6 +1,6 @@
 # ADR-0005: Analytics, gerador e service worker esperam interação
 
-- **Status:** Aceito
+- **Status:** Aceito. O snippet estático da primeira pintura foi substituído por [0011](0011-terminal-sem-snippet-fixo.md). O adiamento abaixo continua.
 - **Data:** 2026-12-14
 
 ## Contexto

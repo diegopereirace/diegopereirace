@@ -418,7 +418,7 @@ function registerServiceWorker() {
 
 function loadCodeGenerator() {
     const script = document.createElement('script');
-    script.src = 'assets/js/code-generator.js?v=12';
+    script.src = 'assets/js/code-generator.js?v=14';
     script.async = true;
     document.body.appendChild(script);
 }

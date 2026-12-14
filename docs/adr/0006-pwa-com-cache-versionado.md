@@ -9,7 +9,7 @@ O site é uma página pública, repetida, com CSS, JS, fontes e logo estáveis. 
 
 ## Decisão
 
-`manifest.json` pede exibição `standalone`, tema `#0f172a` e idioma `pt-BR`. O service worker usa o nome `portfolio-diego-pereira-v1.0.13`. Na ativação apaga caches `portfolio-*` de outra versão.
+`manifest.json` pede exibição `standalone`, tema `#0f172a` e idioma `pt-BR`. O service worker usa o nome `portfolio-diego-pereira-v1.0.15`. Na ativação apaga caches `portfolio-*` de outra versão.
 
 Estratégia, só para a mesma origem:
 
@@ -19,7 +19,7 @@ Estratégia, só para a mesma origem:
 | HTML, PHP, caminho `/api/` | Network first, cache se a rede falhar |
 | O resto | Stale while revalidate |
 
-O precache lista logo, `main.js?v=18`, `app.css?v=17` e as fontes Fraunces e Source Sans 3. Falha de um URL não aborta os outros (`Promise.allSettled`).
+O precache lista logo, `main.js?v=20`, `app.css?v=17` e as fontes Fraunces e Source Sans 3. Falha de um URL não aborta os outros (`Promise.allSettled`).
 
 ## Consequências
 

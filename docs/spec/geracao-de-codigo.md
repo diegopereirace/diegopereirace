@@ -2,21 +2,23 @@
 
 - **Status:** Vigente
 - **Data:** 2026-12-14
-- **ADRs:** [0004](../adr/0004-gemini-so-no-servidor.md), [0005](../adr/0005-trabalho-adiado-no-cliente.md)
+- **ADRs:** [0004](../adr/0004-gemini-so-no-servidor.md), [0005](../adr/0005-trabalho-adiado-no-cliente.md), [0011](../adr/0011-terminal-sem-snippet-fixo.md)
 
 ## Objetivo
 
-O hero mostra um cartão no formato de terminal. O visitante vê código na hora. Depois de um gatilho adiado, o browser pede outro trecho ao proxy Gemini e substitui o conteúdo se a resposta for utilizável.
+O hero mostra um cartão no formato de terminal. A primeira pintura é a animação de carregamento. O código só entra quando a IA responde ou quando entra o fallback local.
 
 ## Antes do script
 
-`includes/hero.php` renderiza um snippet PHP estático, escapado. O nome do arquivo no chrome do terminal é `DiegoPereira.php`. A região tem `aria-live="polite"`. O spinner começa oculto.
+`includes/hero.php` não renderiza snippet. A região começa com `aria-busy="true"` e `aria-live="polite"`. A animação (barras com brilho e o texto “Gerando código…”) e a marca “Fonte: Gerando...” já estão visíveis. O nome do arquivo no chrome começa como `DiegoPereira.php`. `prefers-reduced-motion: reduce` deixa as barras paradas.
 
 ## Quando a geração começa
 
 `main.js` injeta `assets/js/code-generator.js` no primeiro pointerdown, keydown, scroll acima de 40px, ou aos 15 segundos. O gerador então sorteia `php`, `python` ou `typescript`, troca o nome do arquivo no chrome e chama o proxy.
 
-Se `sessionStorage` tiver `diego_code_gen_quota_until` no futuro, não chama a rede e mostra o código local de reserva.
+A animação sai quando entra o texto da IA, o fallback ou a mensagem de erro.
+
+Se `sessionStorage` tiver `diego_code_gen_quota_until` no futuro, não chama a rede e troca a animação pelo código local de reserva.
 
 ## Contrato HTTP
 
@@ -58,13 +60,14 @@ O prompt pede um exemplo curto em tom de piada sobre vibecode, em português fal
 
 ## Critérios de aceite
 
-1. Com JavaScript desligado, o cartão mostra o snippet estático e o nome `DiegoPereira.php`.
+1. A primeira pintura não contém snippet de código. Mostra a animação, “Gerando código…” e “Fonte: Gerando...”. Sem JavaScript, isso permanece. O nome no chrome começa como `DiegoPereira.php`.
 2. `GET /generate-code.php` responde 405.
 3. `POST` com `{"prompt":""}` responde 400.
 4. `POST` com modelo `models/outro` responde 400.
 5. `POST` válido sem `GEMINI_API_KEY` responde 503 e o cartão, depois do gatilho, continua mostrando código (o fallback).
 6. A resposta de sucesso não contém a chave.
 7. Nenhuma request do browser para `generativelanguage.googleapis.com` é necessária para o cartão funcionar. A CSP não libera essa origem em `connect-src`.
+8. Ao terminar o pedido, a animação sai e o cartão mostra o código da IA ou o fallback.
 
 ## Fora de escopo
 
