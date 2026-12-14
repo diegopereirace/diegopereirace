@@ -64,7 +64,7 @@ $ogDescription = $metaDescription;
     
     <link rel="preload" href="assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/css/app.css?v=15">
+    <link rel="stylesheet" href="assets/css/app.css?v=16">
     <style>
         :root {
             --accent-green: #34d399;
@@ -81,6 +81,8 @@ $ogDescription = $metaDescription;
         #home { isolation: isolate; }
         .hero-glow { background: var(--accent-green); }
         .hero-stain {
+            --stain-x: 18vw;
+            --stain-y: 8rem;
             position: absolute;
             left: 0;
             top: 0;
@@ -88,10 +90,10 @@ $ogDescription = $metaDescription;
             width: 36rem;
             height: 36rem;
             border-radius: 9999px;
-            background: radial-gradient(circle, color-mix(in srgb, var(--gold-main) 55%, transparent) 0%, transparent 70%);
-            filter: blur(48px);
+            background: radial-gradient(circle, color-mix(in srgb, var(--gold-main) 48%, transparent) 0%, color-mix(in srgb, var(--gold-main) 16%, transparent) 42%, transparent 82%);
+            filter: blur(72px);
             pointer-events: none;
-            transform: translate3d(18vw, 8rem, 0) translate(-50%, -50%);
+            transform: translate3d(var(--stain-x), var(--stain-y), 0) translate(-50%, -50%);
         }
         body { 
             font-family: 'Outfit', sans-serif; 
@@ -254,6 +256,6 @@ $ogDescription = $metaDescription;
     
     <?php include 'includes/footer.php'; ?>
     
-    <script src="assets/js/main.js?v=16" defer></script>
+    <script src="assets/js/main.js?v=18" defer></script>
 </body>
 </html>

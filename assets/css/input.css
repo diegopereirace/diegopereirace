@@ -41,3 +41,111 @@
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
+
+/* Carrossel de tecnologias: só abaixo de md. A grade volta no breakpoint. */
+@media (max-width: 767px) {
+  .skills-track {
+    display: flex;
+    align-items: stretch;
+    gap: 0.75rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    padding-block: 0.85rem 1.15rem;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  }
+
+  .skills-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .skills-track::before,
+  .skills-track::after {
+    content: '';
+    flex: 0 0 calc((100% - 86%) / 2 - 0.75rem);
+  }
+
+  .skills-slide {
+    flex: 0 0 86%;
+    min-width: 0;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+  }
+
+  .skills-slide.is-active .skills-card {
+    border-color: rgba(229, 184, 91, 0.55);
+    box-shadow: 0 16px 36px -20px rgba(0, 0, 0, 0.75), 0 0 28px -10px rgba(229, 184, 91, 0.55);
+  }
+
+  [data-skills-carousel].is-ready .skills-ui {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.1rem;
+    margin-top: 0.35rem;
+  }
+}
+
+.skills-ui {
+  display: none;
+}
+
+.skills-nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(15, 23, 42, 0.72);
+  color: var(--gold-main);
+}
+
+.skills-nav:disabled {
+  opacity: 0.35;
+}
+
+.skills-nav:focus-visible,
+.skills-dot:focus-visible,
+.skills-track:focus-visible {
+  outline: 2px solid var(--gold-main);
+  outline-offset: 3px;
+}
+
+.skills-dots {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.skills-dot {
+  position: relative;
+  width: 0.4rem;
+  height: 0.4rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.45);
+  transition: width 0.35s ease, background-color 0.35s ease;
+}
+
+.skills-dot::after {
+  content: '';
+  position: absolute;
+  inset: -0.7rem -0.35rem;
+}
+
+.skills-dot.is-active {
+  width: 1.35rem;
+  background: var(--gold-main);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skills-dot {
+    transition: none;
+  }
+}

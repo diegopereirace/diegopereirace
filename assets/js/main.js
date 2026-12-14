@@ -191,61 +191,75 @@ function bindHeroStain() {
     const narrow = window.matchMedia('(max-width: 1023px)');
     const canFollow = () => !reduce.matches && !coarse.matches && !narrow.matches;
 
+    const influence = 0.14;
+    const maxShift = 64;
+    const ease = 0.03;
+
     let x = 0;
     let y = 0;
     let tx = 0;
     let ty = 0;
     let raf = 0;
-    let tracking = false;
 
     const paint = () => {
-        stain.style.transform = 'translate3d(' + x + 'px, ' + y + 'px, 0) translate(-50%, -50%)';
+        stain.style.transform = 'translate3d(calc(var(--stain-x) + ' + x.toFixed(2) + 'px), calc(var(--stain-y) + ' + y.toFixed(2) + 'px), 0) translate(-50%, -50%)';
     };
 
     const park = () => {
         if (raf) cancelAnimationFrame(raf);
         raf = 0;
-        tracking = false;
-        stain.style.left = '';
-        stain.style.top = '';
+        x = 0;
+        y = 0;
+        tx = 0;
+        ty = 0;
         stain.style.transform = '';
     };
 
-    const arm = () => {
-        const heroBox = hero.getBoundingClientRect();
-        const stainBox = stain.getBoundingClientRect();
-        x = stainBox.left - heroBox.left + stainBox.width / 2;
-        y = stainBox.top - heroBox.top + stainBox.height / 2;
-        tx = x;
-        ty = y;
-        stain.style.left = '0px';
-        stain.style.top = '0px';
+    const tick = () => {
+        x += (tx - x) * ease;
+        y += (ty - y) * ease;
         paint();
-        tracking = true;
+        if (Math.abs(tx - x) > 0.3 || Math.abs(ty - y) > 0.3) {
+            raf = requestAnimationFrame(tick);
+            return;
+        }
+        x = tx;
+        y = ty;
+        paint();
+        raf = 0;
     };
 
-    const tick = () => {
-        x += (tx - x) * 0.08;
-        y += (ty - y) * 0.08;
-        paint();
-        if (Math.abs(tx - x) > 0.5 || Math.abs(ty - y) > 0.5) {
-            raf = requestAnimationFrame(tick);
-        } else {
-            raf = 0;
+    const nudge = (clientX, clientY) => {
+        const box = hero.getBoundingClientRect();
+        const stainBox = stain.getBoundingClientRect();
+        const originX = stainBox.left + stainBox.width / 2 - x;
+        const originY = stainBox.top + stainBox.height / 2 - y;
+        let dx = (clientX - originX) * influence;
+        let dy = (clientY - originY) * influence;
+        const dist = Math.hypot(dx, dy);
+        if (dist > maxShift) {
+            dx = (dx / dist) * maxShift;
+            dy = (dy / dist) * maxShift;
         }
+        tx = dx;
+        ty = dy;
+        if (!raf) raf = requestAnimationFrame(tick);
     };
 
     hero.addEventListener('pointermove', (event) => {
         if (!canFollow()) {
-            if (tracking) park();
+            if (stain.style.transform) park();
             return;
         }
-        if (!tracking) arm();
-        const box = hero.getBoundingClientRect();
-        tx = event.clientX - box.left;
-        ty = event.clientY - box.top;
-        if (!raf) raf = requestAnimationFrame(tick);
+        nudge(event.clientX, event.clientY);
     }, { passive: true });
+
+    hero.addEventListener('pointerleave', () => {
+        if (!canFollow()) return;
+        tx = 0;
+        ty = 0;
+        if (!raf) raf = requestAnimationFrame(tick);
+    });
 
     const onMode = () => {
         if (!canFollow()) park();
@@ -256,6 +270,122 @@ function bindHeroStain() {
 }
 
 bindHeroStain();
+
+function bindSkillsCarousel() {
+    const root = document.querySelector('[data-skills-carousel]');
+    const track = root && root.querySelector('[data-skills-track]');
+    const slides = track ? [...track.querySelectorAll('[data-skills-slide]')] : [];
+    if (!root || !track || slides.length === 0) return;
+
+    const dots = [...root.querySelectorAll('[data-skills-dot]')];
+    const prev = root.querySelector('[data-skills-prev]');
+    const next = root.querySelector('[data-skills-next]');
+    const narrow = window.matchMedia('(max-width: 767px)');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    const centerOf = (slide) => slide.offsetLeft + slide.offsetWidth / 2;
+
+    const nearest = () => {
+        const mid = track.scrollLeft + track.clientWidth / 2;
+        let index = 0;
+        let best = Infinity;
+        slides.forEach((slide, i) => {
+            const dist = Math.abs(centerOf(slide) - mid);
+            if (dist < best) {
+                best = dist;
+                index = i;
+            }
+        });
+        return index;
+    };
+
+    const paint = () => {
+        const mobile = narrow.matches;
+        root.classList.toggle('is-ready', mobile);
+        track.tabIndex = mobile ? 0 : -1;
+        if (mobile) {
+            track.setAttribute('role', 'region');
+            track.setAttribute('aria-roledescription', 'carrossel');
+            track.setAttribute('aria-label', 'Grupos de tecnologias');
+        } else {
+            track.removeAttribute('role');
+            track.removeAttribute('aria-roledescription');
+            track.removeAttribute('aria-label');
+        }
+
+        if (!mobile || reduce.matches) {
+            slides.forEach((slide) => {
+                slide.style.transform = '';
+                slide.style.opacity = '';
+            });
+        } else {
+            const mid = track.scrollLeft + track.clientWidth / 2;
+            slides.forEach((slide) => {
+                const dist = (centerOf(slide) - mid) / slide.offsetWidth;
+                const clamped = Math.max(-1, Math.min(1, dist));
+                const abs = Math.abs(clamped);
+                const rotate = (clamped * -12).toFixed(2);
+                const lift = (abs * 10).toFixed(1);
+                const scale = (1 - abs * 0.06).toFixed(3);
+                slide.style.transform = 'perspective(1000px) rotateY(' + rotate + 'deg) translateY(' + lift + 'px) scale(' + scale + ')';
+                slide.style.opacity = (1 - abs * 0.38).toFixed(3);
+            });
+        }
+
+        if (!mobile) return;
+
+        const index = nearest();
+        slides.forEach((slide, i) => slide.classList.toggle('is-active', i === index));
+        dots.forEach((dot, i) => {
+            const on = i === index;
+            dot.classList.toggle('is-active', on);
+            if (on) dot.setAttribute('aria-current', 'true');
+            else dot.removeAttribute('aria-current');
+        });
+        if (prev) prev.disabled = index === 0;
+        if (next) next.disabled = index === slides.length - 1;
+    };
+
+    const go = (index) => {
+        const slide = slides[Math.max(0, Math.min(slides.length - 1, index))];
+        if (!slide) return;
+        track.scrollTo({
+            left: Math.max(0, centerOf(slide) - track.clientWidth / 2),
+            behavior: reduce.matches ? 'auto' : 'smooth',
+        });
+    };
+
+    let raf = 0;
+    track.addEventListener('scroll', () => {
+        if (raf) return;
+        raf = requestAnimationFrame(() => {
+            raf = 0;
+            paint();
+        });
+    }, { passive: true });
+
+    if (prev) prev.addEventListener('click', () => go(nearest() - 1));
+    if (next) next.addEventListener('click', () => go(nearest() + 1));
+    dots.forEach((dot, i) => dot.addEventListener('click', () => go(i)));
+
+    track.addEventListener('keydown', (event) => {
+        if (!narrow.matches) return;
+        if (event.key === 'ArrowRight') {
+            event.preventDefault();
+            go(nearest() + 1);
+        } else if (event.key === 'ArrowLeft') {
+            event.preventDefault();
+            go(nearest() - 1);
+        }
+    });
+
+    narrow.addEventListener('change', paint);
+    reduce.addEventListener('change', paint);
+    window.addEventListener('resize', paint, { passive: true });
+    paint();
+}
+
+bindSkillsCarousel();
 
 // Smooth scroll
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
