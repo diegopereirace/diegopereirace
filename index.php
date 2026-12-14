@@ -19,10 +19,10 @@ require __DIR__ . '/includes/site-config.php';
 $navLinks = getNavLinks('home');
 
 $pageTitle = 'DiegoPereira{dev}';
-$metaDescription = 'Dev Sênior em Inteligência Artificial, Python e React. 21 anos em tecnologia e 15 em engenharia, com base em PHP e Drupal para alta segurança.';
-$metaKeywords = 'Dev Sênior, Inteligência Artificial, FastAPI, LangGraph, Next.js, TypeScript, Python, PostgreSQL, OpenAI, Anthropic, Playwright, Cursor, PHP, Drupal';
+$metaDescription = 'Dev Sênior em PHP, Inteligência Artificial, Python e React. 21 anos em tecnologia e 15 em engenharia, com Drupal para alta segurança.';
+$metaKeywords = 'PHP, Dev Sênior, Inteligência Artificial, FastAPI, LangGraph, Next.js, TypeScript, Python, PostgreSQL, OpenAI, Anthropic, Playwright, Cursor, Drupal';
 $canonicalUrl = 'https://diegopereirace.com.br/';
-$ogTitle = 'DiegoPereira{dev} · IA · Python & React · 21 anos em tecnologia';
+$ogTitle = 'DiegoPereira{dev} · PHP · IA · Python & React · 21 anos em tecnologia';
 $ogDescription = $metaDescription;
 $ogImage = 'https://diegopereirace.com.br/assets/imgs/og.jpg';
 ?>
