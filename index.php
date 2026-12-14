@@ -64,8 +64,35 @@ $ogDescription = $metaDescription;
     
     <link rel="preload" href="assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/css/app.css?v=14">
+    <link rel="stylesheet" href="assets/css/app.css?v=15">
     <style>
+        :root {
+            --accent-green: #34d399;
+            --accent-green-hover: #6ee7b7;
+        }
+        .text-accent-green { color: var(--accent-green); }
+        a.text-accent-green:hover,
+        a.text-accent-green:focus-visible { color: var(--accent-green-hover); }
+        .btn-accent-green {
+            background-color: var(--accent-green);
+            color: #0f172a;
+        }
+        .btn-accent-green:hover { background-color: var(--accent-green-hover); }
+        #home { isolation: isolate; }
+        .hero-glow { background: var(--accent-green); }
+        .hero-stain {
+            position: absolute;
+            left: 0;
+            top: 0;
+            z-index: -1;
+            width: 36rem;
+            height: 36rem;
+            border-radius: 9999px;
+            background: radial-gradient(circle, color-mix(in srgb, var(--gold-main) 55%, transparent) 0%, transparent 70%);
+            filter: blur(48px);
+            pointer-events: none;
+            transform: translate3d(18vw, 8rem, 0) translate(-50%, -50%);
+        }
         body { 
             font-family: 'Outfit', sans-serif; 
         }
@@ -100,8 +127,8 @@ $ogDescription = $metaDescription;
             clip: auto;
             white-space: normal;
             z-index: 9999;
-            background: #10b981;
-            color: white;
+            background: var(--gold-main);
+            color: #0f172a;
             border-radius: 0.5rem;
             font-weight: 600;
             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
@@ -122,7 +149,7 @@ $ogDescription = $metaDescription;
         #mobile-menu a:focus-visible,
         #mobile-menu button:focus-visible,
         #mobile-menu-btn:focus-visible {
-            outline: 2px solid #34d399;
+            outline: 2px solid var(--gold-main);
             outline-offset: 4px;
         }
         @keyframes mobileMenuFade {
@@ -147,7 +174,6 @@ $ogDescription = $metaDescription;
         }
 
         @media (max-width: 1023px) {
-            .hero-orbs,
             .hero-glow { display: none; }
             #code-display {
                 min-height: 220px;
@@ -156,7 +182,7 @@ $ogDescription = $metaDescription;
         }
         
         .animate-gradient {
-            background: linear-gradient(90deg, #10b981, #06b6d4, #8b5cf6, #10b981);
+            background: linear-gradient(90deg, var(--gold-light), var(--gold-main), var(--gold-dark), var(--gold-light));
             background-size: 300% 300%;
             animation: gradientShift 8s ease infinite;
         }
@@ -170,7 +196,7 @@ $ogDescription = $metaDescription;
         }
         .hover-lift:hover {
             transform: translateY(-4px);
-            box-shadow: 0 12px 24px rgba(16, 185, 129, 0.2);
+            box-shadow: 0 12px 24px rgba(229, 184, 91, 0.2);
         }
         
         .delay-100 { animation-delay: 0.1s; }
@@ -189,7 +215,7 @@ $ogDescription = $metaDescription;
             bottom: 0.06em;
             width: 100%;
             height: 3px;
-            background: #34d399;
+            background: linear-gradient(90deg, var(--gold-light), var(--gold-main), var(--gold-dark));
             transform: scaleX(0);
             transform-origin: left center;
             animation: heroUnderline 0.6s ease-out 0.45s forwards;
@@ -198,23 +224,11 @@ $ogDescription = $metaDescription;
             to { transform: scaleX(1); }
         }
 
-        .hero-orb {
-            animation: heroDrift 18s ease-in-out infinite;
-        }
-        .hero-orb-alt {
-            animation-delay: -9s;
-        }
-        @keyframes heroDrift {
-            0%, 100% { transform: translate(0, 0); }
-            50% { transform: translate(12px, -16px); }
-        }
-
         @media (prefers-reduced-motion: reduce) {
             .animate-fade-in-up,
             .animate-fade-in,
             .animate-slide-in-right,
-            .animate-gradient,
-            .hero-orb {
+            .animate-gradient {
                 animation: none;
                 transform: none;
             }
@@ -226,7 +240,7 @@ $ogDescription = $metaDescription;
     </style>
     
 </head>
-<body class="bg-slate-950 text-slate-200 overflow-x-hidden selection:bg-emerald-500/30 selection:text-emerald-200">
+<body class="bg-slate-950 text-slate-200 overflow-x-hidden selection:bg-gold-main/30 selection:text-gold-light">
     <!-- Skip to main content para acessibilidade -->
     <a href="#main-content" class="sr-only">Pular para o conteúdo principal</a>
     
@@ -240,6 +254,6 @@ $ogDescription = $metaDescription;
     
     <?php include 'includes/footer.php'; ?>
     
-    <script src="assets/js/main.js?v=14" defer></script>
+    <script src="assets/js/main.js?v=16" defer></script>
 </body>
 </html>

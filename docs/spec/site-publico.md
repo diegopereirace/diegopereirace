@@ -1,0 +1,66 @@
+# SPEC: Site público
+
+- **Status:** Vigente
+- **Data:** 2026-12-14
+- **ADRs:** [0001](../adr/0001-site-php-sem-cms.md), [0002](../adr/0002-conteudo-declarado-em-php.md), [0008](../adr/0008-texto-publico-sem-confidencial.md)
+
+## Objetivo
+
+Uma página em português apresenta Diego Pereira como dev sênior, com trajetória, stack e um canal de contato. O endereço canônico é `https://diegopereirace.com.br/`.
+
+## Página
+
+`index.php` monta, nesta ordem:
+
+| Região | Âncora | Papel |
+| --- | --- | --- |
+| Cabeçalho fixo | — | Marca e menu. Ver [navegacao.md](navegacao.md) |
+| Hero | `#home` | Título, resumo e terminal. Ver [geracao-de-codigo.md](geracao-de-codigo.md) |
+| Sobre | `#about` | Carreira, quatro princípios, contadores 15 e 21 |
+| Skills | `#skills` | Quatro grupos de tecnologia e o bloco de entrega com spec |
+| Rodapé | `#contact` | Frase curta, LinkedIn, e-mail, WhatsApp, ano |
+
+Não há segunda página de conteúdo. `projeto.php` não existe.
+
+## Identidade visível
+
+- Título do documento: `DiegoPereira{dev}`.
+- Marca no header e no rodapé: `DIEGO PEREIRA {dev}`.
+- Tema escuro (`color-scheme: dark`, fundo slate, acento dourado `#E5B85B`).
+- Idioma do documento: `pt-BR`.
+
+## Texto que a página sustenta
+
+- 21 anos em tecnologia e 15 em engenharia de software.
+- Pós-graduação em Análise, Projeto e Gerência de Sistemas.
+- Fronteira atual: IA, Python e React, com base em PHP e Drupal.
+- Grupos de skill, nesta ordem: IA em produção, Backend, Interface, Plataforma. Os itens são os de `$skills` em `includes/site-config.php`.
+- Contato: LinkedIn `https://linkedin.com/in/diegopereirace`, e-mail `atendimento@diegopereirace.com.br`, WhatsApp `https://wa.me/558591966144`.
+- O rodapé mostra o ano corrente.
+
+A página não nomeia cliente, produto interno nem vertical confidencial.
+
+## Metadados
+
+A home envia description, keywords, canonical, Open Graph e Twitter Card. A imagem de preview é `https://diegopereirace.com.br/assets/imgs/logo-header.avif`. `theme-color` é `#0f172a`.
+
+## Acessibilidade
+
+- Link “Pular para o conteúdo principal” aponta para `#main-content` e fica visível no foco.
+- Header, main e footer têm papéis de banner, main e contentinfo.
+- Seções têm heading associado por `aria-labelledby`.
+- Menu, ícones funcionais e links externos têm nome acessível. Ícone decorativo sai com `aria-hidden="true"`.
+- `prefers-reduced-motion: reduce` desliga as animações do hero e dos contadores. O número final permanece no HTML antes de qualquer script.
+
+## Critérios de aceite
+
+1. Abrir `/` devolve a home com as cinco regiões e as âncoras `#home`, `#about`, `#skills` e `#contact`.
+2. O título visível do hero contém “Dev Sênior”.
+3. Os contadores mostram 15 e 21 mesmo com JavaScript desligado.
+4. LinkedIn e WhatsApp abrem em nova aba com `rel="noopener noreferrer"`. O e-mail é `mailto:atendimento@diegopereirace.com.br`.
+5. Tab a partir do topo alcança o skip link antes da marca.
+6. Nenhum texto renderizado cita nome de cliente ou de produto confidencial.
+
+## Fora de escopo
+
+Blog, CMS, área logada, formulário de contato além dos links do rodapé.

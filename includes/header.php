@@ -12,7 +12,7 @@
                         </picture>
                     </div>
                     <span class="text-2xl font-bold tracking-tighter text-white">
-                        DIEGO PEREIRA <span class="text-emerald-400">{</span>dev<span class="text-emerald-400">}</span>
+                        DIEGO PEREIRA <span class="text-accent-green">{dev}</span>
                     </span>
                 </a>
             </div>
@@ -29,8 +29,8 @@
                             <button type="button"
                                     id="nav-projetos-desktop-trigger"
                                     class="<?php echo $parentActive
-                                        ? 'text-emerald-400 border-b-2 border-emerald-400 font-medium transition-colors text-sm uppercase tracking-wide pb-0.5'
-                                        : 'text-slate-300 hover:text-emerald-400 font-medium transition-colors text-sm uppercase tracking-wide'; ?>"
+                                        ? 'text-gold-main border-b-2 border-gold-main font-medium transition-colors text-sm uppercase tracking-wide pb-0.5'
+                                        : 'text-slate-300 hover:text-gold-main font-medium transition-colors text-sm uppercase tracking-wide'; ?>"
                                     aria-expanded="false"
                                     aria-haspopup="true"
                                     aria-controls="nav-projetos-desktop-panel">
@@ -52,7 +52,7 @@
                                     ?>
                                     <li>
                                         <a href="<?php echo htmlspecialchars($childHref, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>"
-                                           class="block px-4 py-3 rounded-lg bg-slate-900 border border-slate-800 shadow-xl hover:bg-slate-800 hover:text-emerald-400 transition-colors <?php echo $childActive ? 'text-emerald-400 border-emerald-400/50' : 'text-slate-300'; ?>"
+                                           class="block px-4 py-3 rounded-lg bg-slate-900 border border-slate-800 shadow-xl hover:bg-slate-800 hover:text-gold-main transition-colors <?php echo $childActive ? 'text-gold-main border-gold-main/50' : 'text-slate-300'; ?>"
                                            <?php if ($childExternal): ?>target="_blank" rel="noopener noreferrer"<?php endif; ?>
                                            aria-label="<?php echo htmlspecialchars($childLabel, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>">
                                             <span class="flex items-center gap-2 text-sm font-medium">
@@ -78,8 +78,8 @@
                         ?>
                         <a href="<?php echo htmlspecialchars($href, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>"
                            class="<?php echo $isPrimary
-                               ? 'text-emerald-400 hover:text-emerald-300 font-bold transition-colors text-sm uppercase tracking-wide'
-                               : 'text-slate-300 hover:text-emerald-400 font-medium transition-colors text-sm uppercase tracking-wide'; ?>"<?php if ($isExternal): ?> target="_blank" rel="noopener noreferrer"<?php endif; ?>>
+                               ? 'text-accent-green font-bold transition-colors text-sm uppercase tracking-wide'
+                               : 'text-slate-300 hover:text-gold-main font-medium transition-colors text-sm uppercase tracking-wide'; ?>"<?php if ($isExternal): ?> target="_blank" rel="noopener noreferrer"<?php endif; ?>>
                             <?php echo htmlspecialchars($name, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>
                         </a>
                     <?php endif; ?>
@@ -107,8 +107,8 @@
                         <button type="button"
                                 id="nav-projetos-mobile-trigger"
                                 class="w-full py-4 text-left text-sm uppercase tracking-wide transition-colors <?php echo $parentActive
-                                    ? 'text-emerald-400 font-medium'
-                                    : 'text-slate-300 hover:text-emerald-400'; ?>"
+                                    ? 'text-gold-main font-medium'
+                                    : 'text-slate-300 hover:text-gold-main'; ?>"
                                 aria-expanded="false"
                                 aria-haspopup="true"
                                 aria-controls="nav-projetos-mobile-panel">
@@ -128,8 +128,8 @@
                                 ?>
                                 <a href="<?php echo htmlspecialchars($childHref, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>"
                                    class="mobile-link flex items-center justify-between gap-3 py-3 pl-4 text-sm transition-colors <?php echo $childActive
-                                       ? 'text-emerald-400'
-                                       : 'text-slate-400 hover:text-emerald-400'; ?>"<?php if ($childExternal): ?> target="_blank" rel="noopener noreferrer"<?php endif; ?>
+                                       ? 'text-gold-main'
+                                       : 'text-slate-400 hover:text-gold-main'; ?>"<?php if ($childExternal): ?> target="_blank" rel="noopener noreferrer"<?php endif; ?>
                                    aria-label="<?php echo htmlspecialchars($childLabel, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>">
                                     <span>
                                         <?php echo htmlspecialchars($childName, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>
@@ -153,12 +153,12 @@
                     ?>
                     <?php if ($isPrimary): ?>
                         <a href="<?php echo htmlspecialchars($href, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>"
-                           class="mobile-link mt-8 inline-flex rounded-lg bg-emerald-500 px-8 py-4 font-bold text-slate-950 transition-colors hover:bg-emerald-600"<?php if ($isExternal): ?> target="_blank" rel="noopener noreferrer"<?php endif; ?>>
+                           class="mobile-link btn-accent-green mt-8 inline-flex rounded-lg px-8 py-4 font-bold transition-colors"<?php if ($isExternal): ?> target="_blank" rel="noopener noreferrer"<?php endif; ?>>
                             <?php echo htmlspecialchars($name, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>
                         </a>
                     <?php elseif ($isExternal): ?>
                         <a href="<?php echo htmlspecialchars($href, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>"
-                           class="mobile-link flex items-center justify-between gap-3 border-b border-slate-800 py-4 text-sm font-medium text-slate-400 transition-colors hover:text-emerald-400"
+                           class="mobile-link flex items-center justify-between gap-3 border-b border-slate-800 py-4 text-sm font-medium text-slate-400 transition-colors hover:text-gold-main"
                            target="_blank" rel="noopener noreferrer"
                            aria-label="<?php echo htmlspecialchars($name . ' (abre em nova aba)', ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>">
                             <span><?php echo htmlspecialchars($name, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?></span>
@@ -166,7 +166,7 @@
                         </a>
                     <?php else: ?>
                         <a href="<?php echo htmlspecialchars($href, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>"
-                           class="mobile-link block border-b border-slate-800 py-4 text-sm uppercase tracking-wide text-slate-300 transition-colors hover:text-emerald-400">
+                           class="mobile-link block border-b border-slate-800 py-4 text-sm uppercase tracking-wide text-slate-300 transition-colors hover:text-gold-main">
                             <?php echo htmlspecialchars($name, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>
                         </a>
                     <?php endif; ?>

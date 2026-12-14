@@ -1,5 +1,6 @@
 name: diegopereirace
-type: drupal11
+# php, not drupal*: a drupal* type rewrites sites/default on every ddev start.
+type: php
 docroot: ""
 php_version: "8.3"
 webserver_type: apache-fpm
@@ -14,6 +15,8 @@ composer_version: "2"
 web_environment: []
 corepack_enable: false
 default_container_timeout: "240"
+# Mutagen is on and this site has no upload directory. Avoid the php-type warning.
+disable_upload_dirs_warning: true
 
 # Key features of DDEV's config.yaml:
 

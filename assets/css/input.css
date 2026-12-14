@@ -24,3 +24,20 @@
   font-display: optional;
   src: url('../fonts/jetbrains-mono.woff2') format('woff2');
 }
+
+/* Paleta selecionada: Dourado Champanhe */
+:root {
+  --gold-main: #E5B85B;
+  --gold-light: #F3D27A;
+  --gold-dark: #B88933;
+  --gold-surface: rgba(229, 184, 91, 0.12);
+  --gold-border: rgba(229, 184, 91, 0.34);
+}
+
+.text-gold-metallic {
+  color: var(--gold-main);
+  background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-main) 55%, var(--gold-dark) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}

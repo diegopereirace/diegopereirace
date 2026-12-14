@@ -1,0 +1,34 @@
+# ADR-0006: PWA com cache versionado e estratégias por tipo
+
+- **Status:** Aceito
+- **Data:** 2026-12-14
+
+## Contexto
+
+O site é uma página pública, repetida, com CSS, JS, fontes e logo estáveis. Cache do browser sozinho não cobre visita offline nem separa HTML dinâmico de asset imutável.
+
+## Decisão
+
+`manifest.json` pede exibição `standalone`, tema `#0f172a` e idioma `pt-BR`. O service worker usa o nome `portfolio-diego-pereira-v1.0.9`. Na ativação apaga caches `portfolio-*` de outra versão.
+
+Estratégia, só para a mesma origem:
+
+| Pedido | Estratégia |
+| --- | --- |
+| Imagem, fonte, CSS, JS | Cache first |
+| HTML, PHP, caminho `/api/` | Network first, cache se a rede falhar |
+| O resto | Stale while revalidate |
+
+O precache lista logo, `main.js?v=15`, `app.css?v=15` e as fontes Outfit e Space Grotesk. Falha de um URL não aborta os outros (`Promise.allSettled`).
+
+## Consequências
+
+- Trocar CSS ou JS sem subir `CACHE_VERSION` e a query `?v=` serve asset velho a quem já tem o worker.
+- PHP de conteúdo não fica preso em cache-first.
+- Request de outra origem (Analytics) não é interceptado.
+
+## Evidência
+
+- `assets/js/sw.js`
+- `manifest.json`
+- Registro condicional em `assets/js/main.js`

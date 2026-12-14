@@ -4,10 +4,10 @@
         <div class="flex flex-col md:flex-row justify-between items-center">
             <div class="mb-6 md:mb-0">
                 <h2 id="footer-heading" class="text-2xl font-bold tracking-tighter text-white">
-                    DIEGO PEREIRA <span class="text-emerald-400">{</span>dev<span class="text-emerald-400">}</span>
+                    DIEGO PEREIRA <span class="text-gold-metallic">{</span>dev<span class="text-gold-metallic">}</span>
                 </h2>
                 <p class="text-slate-400 mt-2 max-w-md">
-                    Dev Sênior em <span class="text-emerald-400 font-bold">IA</span>, <span class="text-emerald-400 font-bold">Python</span> e <span class="text-emerald-400 font-bold">React</span>, com 21 anos em tecnologia e base em <span class="text-emerald-400 font-bold">Drupal</span> para alta segurança.
+                    Dev Sênior em <span class="text-gold-metallic font-bold">IA</span>, <span class="text-gold-metallic font-bold">Python</span> e <span class="text-gold-metallic font-bold">React</span>, com 21 anos em tecnologia e base em <span class="text-gold-metallic font-bold">Drupal</span> para alta segurança.
                 </p>
             </div>
 
@@ -18,7 +18,7 @@
                 <a href="mailto:atendimento@diegopereirace.com.br" class="text-slate-400 hover:text-red-400 transition-colors" aria-label="Enviar e-mail para Diego Pereira">
                     <?php echo icon('mail', 'style="width: 24px; height: 24px;"'); ?>
                 </a>
-                <a href="https://wa.me/558591966144" class="text-slate-400 hover:text-emerald-400 transition-colors" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp de Diego Pereira">
+                <a href="https://wa.me/558591966144" class="text-slate-400 hover:text-gold-main transition-colors" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp de Diego Pereira">
                     <?php echo icon('message-circle', 'style="width: 24px; height: 24px;"'); ?>
                 </a>
             </div>
@@ -26,7 +26,7 @@
         
         <div class="mt-8 border-t border-slate-900 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-slate-400">
             <p>&copy; <?php echo date('Y'); ?> Diego Pereira. Todos os direitos reservados.</p>
-            <p class="mt-2 md:mt-0">Feito com <span class="text-emerald-400 font-bold">PHP</span>, e muita tecnologia</p>
+            <p class="mt-2 md:mt-0">Feito com <span class="text-gold-metallic font-bold">PHP</span>, e muita tecnologia</p>
         </div>
     </div>
 </footer>

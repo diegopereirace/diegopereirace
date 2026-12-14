@@ -1,0 +1,71 @@
+# SPEC: Terminal do hero e geração de código
+
+- **Status:** Vigente
+- **Data:** 2026-12-14
+- **ADRs:** [0004](../adr/0004-gemini-so-no-servidor.md), [0005](../adr/0005-trabalho-adiado-no-cliente.md)
+
+## Objetivo
+
+O hero mostra um cartão no formato de terminal. O visitante vê código na hora. Depois de um gatilho adiado, o browser pede outro trecho ao proxy Gemini e substitui o conteúdo se a resposta for utilizável.
+
+## Antes do script
+
+`includes/hero.php` renderiza um snippet PHP estático, escapado. O nome do arquivo no chrome do terminal é `DiegoPereira.php`. A região tem `aria-live="polite"`. O spinner começa oculto.
+
+## Quando a geração começa
+
+`main.js` injeta `assets/js/code-generator.js` no primeiro pointerdown, keydown, scroll acima de 40px, ou aos 15 segundos. O gerador então sorteia `php`, `python` ou `typescript`, troca o nome do arquivo no chrome e chama o proxy.
+
+Se `sessionStorage` tiver `diego_code_gen_quota_until` no futuro, não chama a rede e mostra o código local de reserva.
+
+## Contrato HTTP
+
+`POST /generate-code.php` e `POST /api/generate-code.php` executam o mesmo script.
+
+Pedido JSON:
+
+| Campo | Regra |
+| --- | --- |
+| `prompt` | String obrigatória, 1 a 8000 caracteres |
+| `model` | Um de `models/gemini-2.5-flash`, `models/gemini-1.5-pro`, `models/gemini-1.5-flash`. Ausente vira `models/gemini-2.5-flash` |
+
+Respostas:
+
+| Situação | HTTP | Corpo |
+| --- | --- | --- |
+| Outro método | 405 | `{ "error": "Method not allowed" }` |
+| JSON inválido | 400 | `{ "error": "Invalid JSON body" }` |
+| Prompt inválido | 400 | `{ "error": "Invalid prompt" }` |
+| Modelo fora da lista | 400 | `{ "error": "Invalid model" }` |
+| Chave ausente | 503 | `{ "error": "API key not configured" }` |
+| Rede até o Google falhou | 502 | `{ "error": "Upstream request failed" }` |
+| Google devolveu erro | status do Google | `{ "error", "status" }` |
+| Texto vazio ou bloqueado | 502 | `{ "error": "Empty response from API", "reason" }` |
+| Sucesso | 200 | `{ "text" }` |
+
+A chave vai no header `x-goog-api-key` da chamada servidor a servidor. O timeout é 30 segundos. O corpo não inclui a chave.
+
+## O que o browser faz com `text`
+
+- Remove cercas Markdown.
+- Em PHP, normaliza `$` colado ao nome e recusa `$` seguido de espaço ou dígito. Código que falha nessa checagem não entra no cartão.
+- Sucesso mostra o texto e a marca “Fonte: IA”.
+- Erro recuperável (401, 403, 429, 502, 503, quota, chave ausente) mostra o fallback local.
+- Quota (429) grava cooldown em `sessionStorage`. O tempo vem do texto “retry in Ns” quando a mensagem traz isso; senão, 60 segundos, com piso de 20.
+- Erro de modelo (404, 429, “not found”) avança para o próximo item da lista de modelos.
+
+O prompt pede um exemplo curto em tom de piada sobre vibecode, em português falado, sem nome de cliente e sem aula. A carreira do dono do site não é o assunto da piada.
+
+## Critérios de aceite
+
+1. Com JavaScript desligado, o cartão mostra o snippet estático e o nome `DiegoPereira.php`.
+2. `GET /generate-code.php` responde 405.
+3. `POST` com `{"prompt":""}` responde 400.
+4. `POST` com modelo `models/outro` responde 400.
+5. `POST` válido sem `GEMINI_API_KEY` responde 503 e o cartão, depois do gatilho, continua mostrando código (o fallback).
+6. A resposta de sucesso não contém a chave.
+7. Nenhuma request do browser para `generativelanguage.googleapis.com` é necessária para o cartão funcionar. A CSP não libera essa origem em `connect-src`.
+
+## Fora de escopo
+
+Histórico de gerações, escolha de linguagem pelo visitante, streaming.

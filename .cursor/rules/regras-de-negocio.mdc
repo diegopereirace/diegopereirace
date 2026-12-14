@@ -1,0 +1,26 @@
+---
+description: Alteração importante atualiza docs/regras-de-negocio.md no mesmo diff
+alwaysApply: true
+---
+
+# Regras de negócio
+
+Antes de mudar promessa, texto público, contato, menu, segredo ou o que um agente externo pode afirmar, leia `docs/regras-de-negocio.md`.
+
+Fonte única: esse arquivo. SPEC descreve comportamento. ADR registra decisão técnica. Não duplique critério de aceite aqui.
+
+## No mesmo diff
+
+Alteração importante = muda o que o visitante entende como promessa, o que o site pode afirmar, confidencialidade, contato público, destinos do menu, fronteira de segredo, o que um agente externo pode dizer, ou o que está fora de escopo.
+
+1. Edite a RN existente ou acrescente a próxima (`RN-011`, …).
+2. Aponte a SPEC ou o ADR afetado. Atualize essa SPEC se o comportamento vigente mudou.
+3. Atualize a data em `docs/regras-de-negocio.md`.
+
+Bug que só restaura uma RN já escrita: atualize data e ponteiro. Não crie RN nova.
+
+Fora deste arquivo: estilo, refactor, bump de cache, correção que não muda a regra.
+
+## Exemplo
+
+Trocar o e-mail de contato atualiza a RN-003 (valor e onde aparece) e a SPEC de site público no mesmo diff. O endereço novo não fica só no PHP.

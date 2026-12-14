@@ -1,0 +1,67 @@
+# SPEC: Entrega, cache e SEO
+
+- **Status:** Vigente
+- **Data:** 2026-12-14
+- **ADRs:** [0003](../adr/0003-ui-sem-cdn-de-runtime.md), [0005](../adr/0005-trabalho-adiado-no-cliente.md), [0006](../adr/0006-pwa-com-cache-versionado.md)
+
+## Objetivo
+
+A home chega com CSS, fonte e logo locais, cache longo nos assets e HTML sempre revalidado na rede quando o service worker está ativo.
+
+## CSS e fonte
+
+- Comando: `npm run build:css` (Tailwind 3, entrada `assets/css/input.css`, saída minificada `assets/css/app.css`).
+- A home carrega `assets/css/app.css?v=15`.
+- Preload de `assets/fonts/space-grotesk.woff2` e `assets/fonts/outfit.woff2`.
+- JetBrains Mono usa `font-display: optional`. Outfit e Space Grotesk usam `swap`.
+- Paleta dourada em `:root` (`--gold-main` `#E5B85B` e variantes). O Tailwind estende `gold` e `slate.950`.
+
+Classe usada no PHP e ausente do `app.css` não aparece até o próximo build. O conteúdo do Tailwind inclui `index.php`, `includes/**/*.php`, `main.js` e `code-generator.js`.
+
+## Imagens
+
+Logo do header: AVIF, depois WebP, depois PNG, com largura e altura 40. Favicon: AVIF e PNG em `/assets/imgs/favicon.*`. MIME `image/webp` e `image/avif` estão no `.htaccess`. Scripts `convert-images.ps1` e `convert-images.sh` geram os derivados.
+
+## Cache HTTP
+
+Quando `mod_expires` e `mod_headers` estão ativos:
+
+| Tipo | Vida |
+| --- | --- |
+| Imagem e fonte | 1 ano, `immutable` no `Cache-Control` de imagem, svg, ícone e fonte |
+| CSS e JS | 1 mês (`Cache-Control`) / expires de 1 mês |
+| PHP | expires desligado |
+
+`mod_deflate` comprime HTML, CSS, JS, JSON e SVG quando o módulo existe.
+
+A query `?v=` é o invalidação manual junto com `CACHE_VERSION` do service worker. Os dois hoje apontam a mesma geração de `main.js` e `app.css` (`v=15`, cache `diego-pereira-v1.0.9`).
+
+## Service worker
+
+Registro só em HTTPS, `localhost`, `127.0.0.1`, host contendo `.ddev.site` ou `.local`, e só depois do gatilho adiado.
+
+Precache: logos PNG, WebP e AVIF, `main.js?v=15`, `app.css?v=15`, Outfit e Space Grotesk. Instalação usa `skipWaiting`. Ativação apaga caches `portfolio-*` antigos e faz `clients.claim()`.
+
+Mesma origem: estático em cache first; `.html`, `.php` e `/api/` em network first; o restante stale while revalidate. Outra origem não é interceptada.
+
+`manifest.json`: nome curto `DiegoPereira{dev}`, `start_url` `/`, `display` `standalone`, `lang` `pt-BR`.
+
+## SEO
+
+- Canonical da home: `https://diegopereirace.com.br/`.
+- `robots.txt` permite `/`, bloqueia includes, dados, git, `node_modules`, `.env` e `*.md`, e cita o sitemap.
+- `sitemap.xml` lista `/`, `/#about`, `/#skills` e `/#contact`.
+- Analytics: gtag `G-V8Q40NWWTR`, carregado no mesmo gatilho adiado. A CSP autoriza `googletagmanager.com` e os hosts de coleta do Analytics.
+
+## Critérios de aceite
+
+1. A home referencia `app.css` e não um script de Tailwind em CDN.
+2. As três famílias de fonte resolvem para arquivos em `/assets/fonts/`.
+3. Resposta de CSS e JS traz cache de um mês quando o Apache aplica `mod_headers`.
+4. Resposta PHP da home não herda o expires de asset.
+5. Com o worker ativo, um refresh online de `/` busca a rede antes de servir HTML cacheado.
+6. `robots.txt` e `sitemap.xml` respondem 200 e o sitemap cita a home.
+
+## Fora de escopo
+
+Nota de PageSpeed como requisito. O README antigo citava pontuações; elas não são contrato deste repositório.

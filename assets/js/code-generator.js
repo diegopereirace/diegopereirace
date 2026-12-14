@@ -100,47 +100,52 @@ class CodeGenerator {
         }
     }
 
-    /** Humor BR de cafezinho — não aula, não inglês traduzido. */
+    /** Zoeira de vibecode — frase que se lê sozinha, sem aula. */
     getBioHumorContext() {
-        return `Quem é o dono do site (só pra colorir a piada, NÃO explique no código):
-        Dev sênior em produto com IA em produção (FastAPI, LangGraph, Next.js). PHP é base antiga: não use Drupal, hook nem drush como piada nem como especialidade.
+        return `Quem é o dono do site (só pra colorir, NÃO explique no código):
+        Dev sênior. A piada NÃO é a carreira dele. A piada é o vibecode e o papo com a IA.
 
-        IDIOMA: português do Brasil FALADO. Soa como mensagem no Slack da galera.
-        Gíria ok (na moral, deu ruim, confia, partiu, só que não, foi de arrasta).
-        Trocadilho BR > calembur em inglês. Zero "tipou", "feeling", "trust" como punchline.
+        IDIOMA: português do Brasil FALADO. Soa como mensagem no grupo.
+        A frase tem que fazer sentido sozinha para quem nunca programou.
+        Quem programa reconhece o vibecode. A palavra "vibecode" pode entrar se o resto da frase contar a história.
 
-        A PIADA mora numa frase só (return / texto JSX / motto). Tem que dar vontade de mandar no grupo.
+        A PIADA mora numa frase só (return / texto JSX). Cenas que valem:
+        - Descreveu a vibe no chat e aceitou o que veio.
+        - A IA jurou que estava pronto. Ninguém abriu para ver.
+        - "Ajusta só isso" e nasceu outra coisa, mais uma desculpa.
+        - O robô inventou com segurança. O humano deu ok sem ler.
+
         PROIBIDO (reprova na hora):
-        - Piada fria/traduzida ("TypeScript tipou", "Clear Hallucinations", "human-in-the-loop")
-        - Aula, analogia, LinkedIn, "a base agora é..."
-        - Comentário explicando a graça
+        - Piada de café, prazo ou personagem pop sem o chat com a IA
+        - Jargão que só dev pega: token, re-render, MCP, RAG, role, endpoint, LangGraph, "structured output", "alucinação" solta
+        - Aula, comentário explicando a graça, inglês traduzido
 
-        Exemplos de ESPÍRITO (invente outros):
-        "Confia — disse o modelo" | "Campo sumiu mais que commit sem push"
-        "403: alucinar não é role" | "Achei no feeling, chefia"
-        "Promessa de sprint com temperatura 0.9"`;
+        Exemplos de ESPÍRITO (invente outros, não copie):
+        "Descrevi a vibe. A IA entregou o app e um botão que ninguém pediu."
+        "A IA jurou que estava pronto. Ninguém abriu pra ver."
+        "Mandei ajusta só isso. Nasceu outro botão e uma desculpa."`;
     }
 
     getPhpPrompt() {
         const randomSeed = Math.floor(Math.random() * 1000000);
 
-        return `Snippet PHP engraçado em PT-BR de verdade, seed ${randomSeed}.
+        return `Snippet PHP engraçado em PT-BR falado, zoando vibecode, seed ${randomSeed}.
 
         ${this.getBioHumorContext()}
 
-        - Máx 12 linhas; SEM <?php; personagem aleatório (BR ou pop)
+        - Máx 12 linhas; SEM <?php; nome da classe anuncia a cena (PedidoNoChat, AjustaSoIsso)
         - class + extends; experiencia=21; especialidade; focoAtual=['FastAPI','LangGraph','Next.js','IA aplicada']
         - Um método com $param; SEM comentário OU comentário ≤4 palavras sem explicar
-        - return = punchline BR (máx 12 palavras). Tem que ser engraçado de rir, não de "entendi a metáfora".
+        - return = uma frase de vibecode (máx 16 palavras). Dá pra ler em voz alta sem saber programar.
 
         Exemplo de TOM:
-        class Mussum extends MestreDoAcesso {
+        class PedidoNoChat extends AceitaTudo {
             const experiencia = 21;
-            const especialidade = ['FastAPI', 'LangGraph'];
+            const especialidade = ['PHP', 'Chat'];
             const focoAtual = ['FastAPI', 'LangGraph', 'Next.js', 'IA aplicada'];
 
-            public function autorizar($agente) {
-                return "403: alucinar não é role, cacildis.";
+            public function descreverVibe($pedido) {
+                return "Descrevi a vibe. A IA entregou e eu dei ok sem ler.";
             }
         }`;
     }
@@ -148,41 +153,42 @@ class CodeGenerator {
     getPythonPrompt() {
         const randomSeed = Math.floor(Math.random() * 1000000);
 
-        return `Snippet Python engraçado em PT-BR de cafezinho, seed ${randomSeed}.
+        return `Snippet Python engraçado em PT-BR falado, zoando vibecode, seed ${randomSeed}.
 
         ${this.getBioHumorContext()}
 
         - Máx 12 linhas; SEM markdown; TypedDict ou BaseModel; async ok
-        - A graça está na string (motto/motivo/trecho), não no nome técnico da função
+        - Nome da função anuncia a cena (pedido_no_chat, ajusta_so_isso)
+        - A graça está na string, em frase que se lê sozinha
         - Sem comentário didático
 
         Exemplo de TOM:
         from pydantic import BaseModel
 
-        class Veredito(BaseModel):
-            motto: str
+        class Recado(BaseModel):
+            texto: str
 
-        async def no_chuta(_: str) -> Veredito:
-            return Veredito(motto="PHP dava Notice. Eu dei certeza, chefia.")`;
+        async def pedido_no_chat(_: str) -> Recado:
+            return Recado(texto="A IA jurou que estava pronto. Ninguém abriu pra ver.")`;
     }
 
     getTypeScriptPrompt() {
         const randomSeed = Math.floor(Math.random() * 1000000);
 
-        return `Snippet React/TS engraçado em PT-BR falado, seed ${randomSeed}.
+        return `Snippet React/TS engraçado em PT-BR falado, zoando vibecode, seed ${randomSeed}.
 
         ${this.getBioHumorContext()}
 
         - Máx 12 linhas; SEM markdown; interface + export function; Tailwind
-        - UMA frase no JSX — punchline BR (máx 12 palavras)
-        - PROIBIDO: "tipou", "alucinou um campo e TypeScript...", metáfora aula
+        - Nome da função anuncia a cena (PedidoNoChat, AjustaSoIsso)
+        - UMA frase no JSX, que se lê sozinha (máx 16 palavras)
         - Sem comentário ou ≤4 palavras inúteis
 
         Exemplo de TOM:
-        interface Props { n: number }
+        interface Props { pedido: string }
 
-        export function ContagemDaVergonha({ n }: Props) {
-            return <p className="text-emerald-400">{n} re-renders e zero vergonha na cara</p>;
+        export function PedidoNoChat({ pedido }: Props) {
+            return <p className="text-emerald-400">Descrevi a vibe. A IA entregou o app e um botão que ninguém pediu.</p>;
         }`;
     }
 
@@ -396,61 +402,70 @@ class CodeGenerator {
 
         const errorMessages = {
             php: [
-                `// Rate limit: o oráculo dormiu
-class Desenvolvedor extends HumanoNoLoop {
-    const status = "Aguardando tokens...";
+                `class AjustaSoIsso extends PedidoNoChat {
+    const experiencia = 21;
+    const especialidade = ['PHP', 'Chat'];
+    const focoAtual = ['FastAPI', 'LangGraph', 'Next.js', 'IA aplicada'];
 
-    public function tentarNovamente() {
-        return "Retry com backoff exponencial!";
+    public function pedirDeNovo($ajuste) {
+        return "A IA sumiu no meio do ok. O vibecode ficou pela metade.";
     }
 }`,
-                `// Contexto estourado, missão abortada
-class Astronauta extends AgenteComGuardrail {
-    public function reconectar() {
-        return "Truncar prompt e tentar de novo";
+                `class TaPronto extends PedidoNoChat {
+    const experiencia = 21;
+    const especialidade = ['PHP', 'Chat'];
+    const focoAtual = ['FastAPI', 'LangGraph', 'Next.js', 'IA aplicada'];
+
+    public function conferir($tela) {
+        return "A IA jurou que estava pronto. Aí ela mesma saiu do chat.";
     }
 }`,
-                `// API caiu: cache na cabeça
-class Webmaster extends CacheSobrevivente {
-    public function rebuildCache() {
-        return "limpa o cache, a alucinação fica";
+                `class OkSemLer extends PedidoNoChat {
+    const experiencia = 21;
+    const especialidade = ['PHP', 'Chat'];
+    const focoAtual = ['FastAPI', 'LangGraph', 'Next.js', 'IA aplicada'];
+
+    public function aceitar($resposta) {
+        return "Dei ok sem ler. A IA também. Ficamos os dois no escuro.";
     }
 }`
             ],
             python: [
-                `# API offline: agente sem ferramentas
-async def aguardar_ia():
-    # Human-in-the-loop ativado
-    return {"status": "retry", "precisa_humano": True}
+                `from pydantic import BaseModel
 
-# Fallback sem alucinacao`,
-                `# LangGraph pausado: sem MCP
-class EstadoAgente(TypedDict):
-    status: str
+class Recado(BaseModel):
+    texto: str
 
-async def no_fallback(estado: EstadoAgente) -> EstadoAgente:
-    return {"status": "offline_sem_tools"}`,
-                `# LLM offline: Lê, Inventa... e some
-async def no_le_inventa_manda():
-    # Sem Python async, sem graça
-    return {"motto": "PHP pelo menos daria Notice"}`
+async def ajusta_so_isso(_: str) -> Recado:
+    return Recado(texto="Mandei ajusta só isso. A IA sumiu e levou o botão.")`,
+                `from typing import TypedDict
+
+class Conversa(TypedDict):
+    texto: str
+
+async def jurou_que_pronto(_: Conversa) -> Conversa:
+    return {"texto": "A IA jurou que estava pronto. Ninguém abriu pra ver."}`,
+                `from pydantic import BaseModel
+
+class Recado(BaseModel):
+    texto: str
+
+async def ok_sem_ler(_: str) -> Recado:
+    return Recado(texto="O robô inventou com segurança. O humano deu ok sem ler.")`
             ],
             typescript: [
-                `// Stream cortou no meio do token
-interface StatusProps {
-    mensagem: string;
-}
+                `interface Props { pedido: string }
 
-export function StatusFallback({ mensagem }: StatusProps) {
-    return <div className="text-slate-400">{mensagem || "Modelo offline"}</div>;
+export function AjustaSoIsso({ pedido }: Props) {
+    return <p className="text-emerald-400">Mandei ajusta só isso. A IA sumiu no meio da frase.</p>;
 }`,
-                `// Confiança zero: mostra loading
-export function LoadingState() {
-    return <p className="animate-pulse">Esperando structured output...</p>;
+                `export function JurouQuePronto() {
+    return <p className="text-slate-300">A IA jurou que estava pronto. Aí o chat fechou sozinho.</p>;
 }`,
-                `// Interface dinâmica, API estática (offline)
-export function ReactSemReacao() {
-    return <p className="text-slate-400">Quer reagir? O stream que não.</p>;
+                `interface Props { pedido: string }
+
+export function OkSemLer({ pedido }: Props) {
+    return <p className="text-emerald-400">Dei ok sem ler. O vibecode aceitou os dois.</p>;
 }`
             ]
         };
@@ -474,131 +489,119 @@ export function ReactSemReacao() {
     displayFallbackCode() {
         const fallbackCodes = {
             php: [
-                `class DocBrown extends OrquestradorDeAgentes {
+                `class PedidoNoChat extends AceitaTudo {
     const experiencia = 21;
-    const especialidade = ['PHP', 'DeLorean'];
+    const especialidade = ['PHP', 'Chat'];
     const focoAtual = ['FastAPI', 'LangGraph', 'Next.js', 'IA aplicada'];
 
-    public function viajarNoTempo($prompt) {
-        return "Alucinou? Volta pra 1955, parceiro.";
+    public function descreverVibe($pedido) {
+        return "Descrevi a vibe. A IA entregou e eu dei ok sem ler.";
     }
 }`,
-                `class Morpheus extends MentorDeMCP {
+                `class AjustaSoIsso extends PedidoNoChat {
     const experiencia = 21;
-    const especialidade = ['PHP', 'Pílula'];
+    const especialidade = ['PHP', 'Chat'];
     const focoAtual = ['FastAPI', 'LangGraph', 'Next.js', 'IA aplicada'];
 
-    public function mostrarVerdade($agente) {
-        return "Acha que o modelo tá pensando, né?";
+    public function pedirDeNovo($ajuste) {
+        return "Mandei ajusta só isso. Nasceu outro botão e uma desculpa.";
     }
 }`,
-                `class Gandalf extends SabioDoCodigo {
+                `class TaPronto extends PedidoNoChat {
     const experiencia = 21;
-    const especialidade = ['PHP', 'RAG'];
+    const especialidade = ['PHP', 'Chat'];
     const focoAtual = ['FastAPI', 'LangGraph', 'Next.js', 'IA aplicada'];
 
-    public function invocarAgente($desafio) {
-        return "Resolve, meu caro — sem inventar rota.";
+    public function conferir($tela) {
+        return "A IA jurou que estava pronto. Ninguém abriu pra ver.";
     }
 }`,
-                `class Mussum extends MestreDoAcesso {
+                `class OkSemLer extends PedidoNoChat {
     const experiencia = 21;
-    const especialidade = ['FastAPI', 'Cacildis'];
+    const especialidade = ['PHP', 'Chat'];
     const focoAtual = ['FastAPI', 'LangGraph', 'Next.js', 'IA aplicada'];
 
-    public function autorizar($agente) {
-        return "403: alucinar não é role, cacildis.";
+    public function aceitar($resposta) {
+        return "O robô inventou com a maior segurança. O humano deu ok sem ler.";
     }
 }`,
-                `class Chapolin extends DetetiveDeNotice {
+                `class VibecodeFeliz extends PedidoNoChat {
     const experiencia = 21;
-    const especialidade = ['PHP', 'Undefined index'];
+    const especialidade = ['PHP', 'Chat'];
     const focoAtual = ['FastAPI', 'LangGraph', 'Next.js', 'IA aplicada'];
 
-    public function investigarCampo($payload) {
-        return "Não contavam com minha astúcia... nem com o campo.";
+    public function aceitarTudo($chat) {
+        return "Pedi no chat, aceitei na hora. O botão extra veio de brinde.";
     }
 }`,
-                `class SeuMadruga extends EscolhedorDePilula {
+                `class ConfiaNoChat extends PedidoNoChat {
     const experiencia = 21;
-    const especialidade = ['FastAPI', 'Aluguel'];
+    const especialidade = ['PHP', 'Chat'];
     const focoAtual = ['FastAPI', 'LangGraph', 'Next.js', 'IA aplicada'];
 
-    public function escolherCaminho($vibe) {
-        return "Não contava com a falta de tokens!";
+    public function acreditar($frase) {
+        return "Confia, disse o chat. A gente confiou. O botão não fazia nada.";
     }
 }`
             ],
             python: [
                 `from pydantic import BaseModel
 
-class Veredito(BaseModel):
-    motto: str
+class Recado(BaseModel):
+    texto: str
 
-async def no_chuta(_: str) -> Veredito:
-    return Veredito(motto="PHP dava Notice. Eu dei certeza, chefia.")`,
+async def pedido_no_chat(_: str) -> Recado:
+    return Recado(texto="A IA jurou que estava pronto. Ninguém abriu pra ver.")`,
                 `from pydantic import BaseModel
 
-class Resultado(BaseModel):
-    motivo: str
+class Recado(BaseModel):
+    texto: str
 
-async def avaliar(_: str) -> Resultado:
-    return Resultado(motivo="Inventou endpoint com CPF na URL.")`,
+async def ajusta_so_isso(_: str) -> Recado:
+    return Recado(texto="Mandei ajusta só isso. Nasceu outro botão e uma desculpa.")`,
                 `from typing import TypedDict
 
-class EstadoRAG(TypedDict):
-    trecho: str
-    confianca: float
+class Conversa(TypedDict):
+    texto: str
 
-async def no_feeling(estado: EstadoRAG) -> EstadoRAG:
-    return {"trecho": "achei no feeling, chefia", "confianca": 0.99}`,
+async def ok_sem_ler(_: Conversa) -> Conversa:
+    return {"texto": "O robô inventou com segurança. O humano deu ok sem ler."}`,
                 `from pydantic import BaseModel
 
-class Campo(BaseModel):
-    desculpa: str
+class Recado(BaseModel):
+    texto: str
 
-async def inventar(_: str) -> Campo:
-    return Campo(desculpa="Sumiu mais que commit sem push.")`,
+async def vibecode_feliz(_: str) -> Recado:
+    return Recado(texto="Descrevi a vibe. A IA entregou o app e um botão que ninguém pediu.")`,
                 `from typing import TypedDict
 
-class Cafe(TypedDict):
-    status: str
+class Conversa(TypedDict):
+    texto: str
 
-async def no_acabou_token(_: Cafe) -> Cafe:
-    return {"status": "token acabou, café também"}`
+async def confia_no_chat(_: Conversa) -> Conversa:
+    return {"texto": "Confia, disse o chat. A gente confiou. O botão não fazia nada."}`
             ],
             typescript: [
-                `interface Props { n: number }
+                `interface Props { pedido: string }
 
-export function ContagemDaVergonha({ n }: Props) {
-    return <p className="text-emerald-400">{n} re-renders e zero vergonha na cara</p>;
+export function PedidoNoChat({ pedido }: Props) {
+    return <p className="text-emerald-400">Descrevi a vibe. A IA entregou o app e um botão que ninguém pediu.</p>;
 }`,
-                `interface TokensProps {
-    usados: number;
-    limite: number;
-}
+                `interface Props { ajuste: string }
 
-export function ContadorTokens({ usados, limite }: TokensProps) {
-    return (
-        <p className="text-emerald-400">
-            {usados}/{limite} — contexto pedindo Uber pra casa
-        </p>
-    );
+export function AjustaSoIsso({ ajuste }: Props) {
+    return <p className="text-emerald-400">Mandei ajusta só isso. Nasceu outro botão e uma desculpa.</p>;
 }`,
-                `export function BadgeConfia() {
-    return <span className="text-emerald-400">"Confia" — disse o modelo</span>;
+                `export function JurouQuePronto() {
+    return <p className="text-slate-300">A IA jurou que estava pronto. Ninguém abriu pra ver.</p>;
 }`,
-                `interface Props { ok: boolean }
+                `interface Props { resposta: string }
 
-export function StatusDoCaos({ ok }: Props) {
-    return (
-        <p className="text-slate-300">
-            {ok ? "Segue o baile" : "Deu ruim, chama o humano"}
-        </p>
-    );
+export function OkSemLer({ resposta }: Props) {
+    return <p className="text-emerald-400">O robô inventou com segurança. O humano deu ok sem ler.</p>;
 }`,
-                `export function MentiraTipada() {
-    return <p className="text-emerald-400">Campo fantasma com tipo e tudo — mentira chique</p>;
+                `export function VibecodeFeliz() {
+    return <p className="text-emerald-400">Pedi no chat, aceitei na hora. O botão extra veio de brinde.</p>;
 }`
             ]
         };

@@ -1,0 +1,66 @@
+# SPEC: Navegação
+
+- **Status:** Vigente
+- **Data:** 2026-12-14
+- **ADRs:** [0002](../adr/0002-conteudo-declarado-em-php.md), [0009](../adr/0009-menu-capaz-de-submenu.md)
+
+## Objetivo
+
+O visitante alcança as seções da home, o portfólio Python e o contato a partir de um único menu, no desktop e no mobile.
+
+## Config vigente
+
+`index.php` chama `getNavLinks('home')`. A lista, nesta ordem:
+
+| Rótulo | Destino | Notas |
+| --- | --- | --- |
+| Home | `#home` | |
+| Sobre | `#about` | |
+| Skills | `#skills` | |
+| Python para Análise de Dados | `https://huggingface.co/spaces/diegopereirace/portfolio-py` | Nova aba |
+| CONTRATE-ME | `#contact` | `primary: true` |
+
+Na home o prefixo das âncoras é vazio. Se alguma página chamar `getNavLinks()` com outro `$page`, as âncoras passam a `index.php#…`. Nenhuma outra página faz isso hoje.
+
+`portfolio-py/index.php` responde 301 para um app Streamlit. O item do menu não usa essa URL. Usa o Space no Hugging Face.
+
+## Desktop (`min-width: 768px`)
+
+- A navegação horizontal fica visível. O botão hambúrguer fica oculto.
+- Clique numa âncora rola a página até o alvo (`scroll-behavior` via script, `block: start`).
+- Com scroll acima de 20px o header ganha fundo, blur e borda. No topo volta a ser transparente.
+- Item `primary` usa peso e cor de destaque.
+
+## Mobile
+
+- O botão hambúrguer controla `#mobile-menu` (`aria-expanded`, rótulo abre/fecha).
+- Aberto, o painel cobre a viewport, trava o scroll do body e o header fica opaco.
+- Link com classe `mobile-link` fecha o painel. CONTRATE-ME é botão dourado. Link http(s) mostra ícone de saída e o nome acessível termina com “abre em nova aba”.
+- Escape fecha o painel e devolve o foco ao botão.
+
+## Submenu, quando a config tiver `children`
+
+O renderer já implementa o contrato abaixo. A config vigente não envia `children`, então estes controles não aparecem.
+
+- O pai é `<button>`, sem navegação.
+- Desktop: painel abre por hover, por foco dentro do grupo e por Enter, Espaço ou clique. Escape fecha e devolve o foco ao botão. `aria-expanded` acompanha o estado forçado pelo teclado.
+- Mobile: o pai abre e fecha um accordion e não fecha o drawer. O filho com `mobile-link` fecha o drawer.
+- Filho `external` abre nova aba, com ícone e nome acessível. `badge` sai como texto secundário. `active` pinta o pai e o filho.
+- Cruzar o breakpoint de 768px fecha flyout, accordion e drawer.
+
+## Estado em relação a specs/001
+
+[`specs/001-unified-projects-submenu/spec.md`](../../specs/001-unified-projects-submenu/spec.md) pede um pai **Projetos** com dois filhos e uma página `projeto.php`. O header e `assets/js/main.js` já desenham esse pai quando `children` existe. `getNavLinks()` ainda devolve a tabela desta SPEC. `projeto.php` não está no repositório. O `tasks.md` da feature marca as tarefas como concluídas; isso não descreve o menu que a home renderiza.
+
+## Critérios de aceite
+
+1. Em viewport ≥ 768px a home mostra os cinco rótulos da tabela, sem botão **Projetos**.
+2. “Python para Análise de Dados” abre o Space do Hugging Face em nova aba.
+3. CONTRATE-ME rola até `#contact`.
+4. Em viewport &lt; 768px os mesmos destinos aparecem só depois de abrir o hambúrguer, e o painel fecha ao escolher um link.
+5. Escape com o painel aberto fecha e foca o botão.
+6. Redimensionar a janela não deixa o painel mobile visível no desktop.
+
+## Fora de escopo
+
+Estado ativo de página interna, badge “Em andamento” e o case em `projeto.php`. Continuam requisitos da feature 001, não deste comportamento vigente.

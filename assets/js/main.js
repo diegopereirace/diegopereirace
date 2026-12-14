@@ -181,6 +181,82 @@ function animateCount(el) {
 
 document.querySelectorAll('[data-count]').forEach(animateCount);
 
+function bindHeroStain() {
+    const hero = document.getElementById('home');
+    const stain = hero && hero.querySelector('.hero-stain');
+    if (!hero || !stain) return;
+
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const coarse = window.matchMedia('(pointer: coarse)');
+    const narrow = window.matchMedia('(max-width: 1023px)');
+    const canFollow = () => !reduce.matches && !coarse.matches && !narrow.matches;
+
+    let x = 0;
+    let y = 0;
+    let tx = 0;
+    let ty = 0;
+    let raf = 0;
+    let tracking = false;
+
+    const paint = () => {
+        stain.style.transform = 'translate3d(' + x + 'px, ' + y + 'px, 0) translate(-50%, -50%)';
+    };
+
+    const park = () => {
+        if (raf) cancelAnimationFrame(raf);
+        raf = 0;
+        tracking = false;
+        stain.style.left = '';
+        stain.style.top = '';
+        stain.style.transform = '';
+    };
+
+    const arm = () => {
+        const heroBox = hero.getBoundingClientRect();
+        const stainBox = stain.getBoundingClientRect();
+        x = stainBox.left - heroBox.left + stainBox.width / 2;
+        y = stainBox.top - heroBox.top + stainBox.height / 2;
+        tx = x;
+        ty = y;
+        stain.style.left = '0px';
+        stain.style.top = '0px';
+        paint();
+        tracking = true;
+    };
+
+    const tick = () => {
+        x += (tx - x) * 0.08;
+        y += (ty - y) * 0.08;
+        paint();
+        if (Math.abs(tx - x) > 0.5 || Math.abs(ty - y) > 0.5) {
+            raf = requestAnimationFrame(tick);
+        } else {
+            raf = 0;
+        }
+    };
+
+    hero.addEventListener('pointermove', (event) => {
+        if (!canFollow()) {
+            if (tracking) park();
+            return;
+        }
+        if (!tracking) arm();
+        const box = hero.getBoundingClientRect();
+        tx = event.clientX - box.left;
+        ty = event.clientY - box.top;
+        if (!raf) raf = requestAnimationFrame(tick);
+    }, { passive: true });
+
+    const onMode = () => {
+        if (!canFollow()) park();
+    };
+    reduce.addEventListener('change', onMode);
+    coarse.addEventListener('change', onMode);
+    narrow.addEventListener('change', onMode);
+}
+
+bindHeroStain();
+
 // Smooth scroll
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
@@ -212,7 +288,7 @@ function registerServiceWorker() {
 
 function loadCodeGenerator() {
     const script = document.createElement('script');
-    script.src = 'assets/js/code-generator.js?v=11';
+    script.src = 'assets/js/code-generator.js?v=12';
     script.async = true;
     document.body.appendChild(script);
 }

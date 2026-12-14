@@ -17,6 +17,13 @@ export default {
         slate: {
           950: '#0f172a',
         },
+        gold: {
+          light: '#F3D27A',
+          main: '#E5B85B',
+          dark: '#B88933',
+          surface: 'rgba(229, 184, 91, 0.12)',
+          line: 'rgba(229, 184, 91, 0.34)',
+        },
       },
     },
   },

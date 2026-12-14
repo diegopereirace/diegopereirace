@@ -1,0 +1,99 @@
+# Regras de negócio
+
+Fonte única do que o site promete e do que uma alteração importante precisa respeitar ou reescrever aqui. A SPEC descreve o comportamento observado. O ADR registra a decisão técnica. Esta página é a regra.
+
+Data de referência: 2026-12-14.
+
+## Como atualizar
+
+Uma alteração é importante quando muda o que o visitante entende como promessa, o que o site pode afirmar, a confidencialidade, o contato público, os destinos do menu, a fronteira de segredo, o que um agente externo pode dizer, ou o que está fora de escopo.
+
+No mesmo diff:
+
+1. Edite a RN existente ou acrescente a próxima (`RN-011`, `RN-012`, …).
+2. Aponte a SPEC ou o ADR. Não copie o critério de aceite para cá.
+3. Atualize a data desta página e a data da regra tocada.
+
+Bug que só restaura uma regra já escrita não ganha RN nova: atualize a data e o ponteiro. Estilo, refactor e bump de cache ficam de fora.
+
+## Regras
+
+### RN-001 Confidencialidade do texto público
+
+Copy visível, metadados, `llms.txt` e a instrução do modelo no hero descrevem engenharia e trajetória. Não citam cliente, produto interno, persona, vertical confidencial, regra interna de cliente, gateway de pagamento nem convite de venda.
+
+Um case com nome real só entra com página e rótulo revisados antes do menu. O gerador pode inventar exemplo genérico. Não recebe fato confidencial para enriquecer a resposta.
+
+- SPEC: [site-publico.md](spec/site-publico.md), [agentes.md](spec/agentes.md), [geracao-de-codigo.md](spec/geracao-de-codigo.md)
+- ADR: [0008](adr/0008-texto-publico-sem-confidencial.md)
+
+### RN-002 Identidade e números públicos
+
+O site é de Diego Pereira, em `pt-BR`. Marca: `DiegoPereira{dev}` / `DIEGO PEREIRA {dev}`. Canônico: `https://diegopereirace.com.br/`.
+
+Números e formação fixos: 21 anos em tecnologia, 15 em engenharia de software, pós-graduação em Análise, Projeto e Gerência de Sistemas. Fronteira atual: IA, Python e React, com base em PHP e Drupal.
+
+- SPEC: [site-publico.md](spec/site-publico.md)
+
+### RN-003 Contato público
+
+| Canal | Valor | Onde |
+| --- | --- | --- |
+| LinkedIn | `https://linkedin.com/in/diegopereirace` | Home e `llms.txt` |
+| E-mail | `atendimento@diegopereirace.com.br` | Home e `llms.txt` |
+| WhatsApp | `https://wa.me/558591966144` | Só na home |
+
+`llms.txt` não publica o WhatsApp. LinkedIn e WhatsApp abrem em nova aba.
+
+- SPEC: [site-publico.md](spec/site-publico.md), [agentes.md](spec/agentes.md)
+
+### RN-004 Uma página de conteúdo
+
+A home é a página pública. Não há blog, CMS em runtime, área logada nem formulário além dos links de contato. `projeto.php` não existe.
+
+- SPEC: [site-publico.md](spec/site-publico.md)
+- ADR: [0001](adr/0001-site-php-sem-cms.md)
+
+### RN-005 Menu vigente
+
+Cinco destinos, nesta ordem: Home, Sobre, Skills, Python para Análise de Dados (Space no Hugging Face, nova aba), CONTRATE-ME (`#contact`).
+
+Submenu só aparece quando `getNavLinks()` enviar `children`. A feature `specs/001` pede o pai **Projetos** e `projeto.php`; isso não está ligado na config. Não tratar o `tasks.md` dessa feature como o menu que a home renderiza.
+
+- SPEC: [navegacao.md](spec/navegacao.md)
+- ADR: [0009](adr/0009-menu-capaz-de-submenu.md)
+
+### RN-006 Segredo fica no servidor
+
+`GEMINI_API_KEY` não sai para o browser, para o HTML, para o health check nem para o Git. `.env` e `.env.local` não são publicados. O browser não precisa chamar `generativelanguage.googleapis.com` para o cartão do hero funcionar.
+
+- SPEC: [seguranca.md](spec/seguranca.md)
+- ADR: [0004](adr/0004-gemini-so-no-servidor.md), [0007](adr/0007-borda-apache.md)
+
+### RN-007 O terminal mostra código mesmo sem IA
+
+Sem JavaScript, o cartão mostra o snippet estático `DiegoPereira.php`. Se o proxy falhar ou a cota estourar, entra o código local de reserva. O exemplo pedido ao modelo é curto, em português, sem nome de cliente e sem usar a carreira como assunto.
+
+- SPEC: [geracao-de-codigo.md](spec/geracao-de-codigo.md)
+
+### RN-008 O que um agente externo pode afirmar
+
+O resumo público é `llms.txt`, apontado por `/.well-known/ard.json`. Se o arquivo não estiver no disco, a URL responde 404 e não a home.
+
+SPECs, ADRs e este arquivo são contrato interno. Não são a ficha pública. `robots.txt` pede para não indexar `*.md`.
+
+- SPEC: [agentes.md](spec/agentes.md)
+- ADR: [0010](adr/0010-descoberta-para-agentes.md)
+
+### RN-009 Entrega sem CDN de runtime
+
+CSS, fonte e ícone vêm do próprio site. A home não carrega Tailwind, fonte ou ícone de CDN.
+
+- SPEC: [entrega.md](spec/entrega.md)
+- ADR: [0003](adr/0003-ui-sem-cdn-de-runtime.md)
+
+### RN-010 Acessibilidade mínima da home
+
+Skip link antes da marca, landmarks no header, no main e no footer, nome acessível em menu, ícone funcional e link externo. `prefers-reduced-motion: reduce` desliga animação de hero e contador; 15 e 21 já estão no HTML.
+
+- SPEC: [site-publico.md](spec/site-publico.md)
