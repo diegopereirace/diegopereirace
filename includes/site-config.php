@@ -76,7 +76,7 @@ $envVars = loadEnvFile(__DIR__ . '/../.env.local');
 $apiKey = loadGeminiApiKey();
 
 $bioText = [
-    'intro' => "Sou Diego Pereira, dev sênior. Há 21 anos respiro tecnologia e, há 15, engenharia de software. O fio é assumir o que vai para produção.",
+    'intro' => "Sou Diego Pereira, dev sênior. Há 21 anos em tecnologia e 15 em engenharia de software. O trabalho é sistema bem desenhado: análise clara, arquitetura estável e código que se mantém, de PHP e Drupal a Python, interfaces e IA aplicada.",
     'details' => "Tenho pós-graduação em Análise, Projeto e Gerência de Sistemas. A base é PHP, Drupal e Clean Architecture. A continuação é Python, APIs, interfaces e IA aplicada."
 ];
 
@@ -90,7 +90,7 @@ Key Personality Traits to Emulate (in Portuguese):
 
 Key Facts about Diego:
 - Default presentation is the career, not a current product. 21 years in technology, 15 in software engineering. Post-grad in Analysis, Design, and System Management.
-- The through-line is owning what goes to production: permissions, audit, secrets on the server, and staying until it is stable.
+- The work is well-designed systems: clear analysis, stable architecture, and code that holds up, from PHP and Drupal to Python, interfaces, and applied AI. Permissions, audit, and secrets on the server describe how he operates.
 - Base: PHP, Drupal, and Clean Architecture. Continuation: Python, APIs, interfaces, and applied AI.
 - Only if asked about the stack, mention FastAPI, LangGraph, Next.js, React, TypeScript, PostgreSQL, Redis, SQLModel, Pydantic, Zod, OpenAI, Anthropic, Docker, Nginx, OpenTelemetry, Sentry, pytest, Vitest, Playwright, and Cursor with agent skills on top of a written specification.
 - Philosophy: Innovation needs a failure-proof foundation. Responsibility from design through deploy.

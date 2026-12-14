@@ -14,11 +14,7 @@
                         "Pós-graduado em <span class="text-emerald-400 font-bold">Análise, Projeto e Gerência de Sistemas</span>."
                     </p>
                     <p>
-                        Com <span class="text-emerald-400 font-bold">21 anos</span> de trajetória em tecnologia e os últimos <span class="text-emerald-400 font-bold">15</span> dedicados à engenharia de software, o fio é assumir o que vai para produção.
-                    </p>
-                    <p>
-                        A base é <span class="text-emerald-400 font-bold">PHP</span>, <span class="text-emerald-400 font-bold">Drupal</span> e <span class="text-emerald-400 font-bold">Clean Architecture</span>.
-                        A continuação é Python, APIs, interfaces e IA aplicada.
+                        Há <span class="text-emerald-400 font-bold">21 anos</span> em tecnologia e <span class="text-emerald-400 font-bold">15</span> em engenharia de software. O trabalho é sistema bem desenhado: análise clara, arquitetura estável e código que se mantém, de <span class="text-emerald-400 font-bold">PHP</span> e <span class="text-emerald-400 font-bold">Drupal</span> a <span class="text-emerald-400 font-bold">Python</span>, interfaces e <span class="text-emerald-400 font-bold">IA aplicada</span>.
                     </p>
                 </div>
 
