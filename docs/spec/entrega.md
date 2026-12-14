@@ -11,9 +11,9 @@ A home chega com CSS, fonte e logo locais, cache longo nos assets e HTML sempre 
 ## CSS e fonte
 
 - Comando: `npm run build:css` (Tailwind 3, entrada `assets/css/input.css`, saída minificada `assets/css/app.css`).
-- A home carrega `assets/css/app.css?v=15`.
-- Preload de `assets/fonts/space-grotesk.woff2` e `assets/fonts/outfit.woff2`.
-- JetBrains Mono usa `font-display: optional`. Outfit e Space Grotesk usam `swap`.
+- A home carrega `assets/css/app.css?v=17`.
+- Preload de `assets/fonts/fraunces.woff2` e `assets/fonts/source-sans-3.woff2`.
+- JetBrains Mono usa `font-display: optional`. Fraunces e Source Sans 3 usam `swap`.
 - Paleta dourada em `:root` (`--gold-main` `#E5B85B` e variantes). O Tailwind estende `gold` e `slate.950`.
 
 Classe usada no PHP e ausente do `app.css` não aparece até o próximo build. O conteúdo do Tailwind inclui `index.php`, `includes/**/*.php`, `main.js` e `code-generator.js`.
@@ -34,13 +34,13 @@ Quando `mod_expires` e `mod_headers` estão ativos:
 
 `mod_deflate` comprime HTML, CSS, JS, JSON e SVG quando o módulo existe.
 
-A query `?v=` é o invalidação manual junto com `CACHE_VERSION` do service worker. Os dois hoje apontam a mesma geração de `main.js` e `app.css` (`v=15`, cache `diego-pereira-v1.0.9`).
+A query `?v=` é o invalidação manual junto com `CACHE_VERSION` do service worker. Os dois hoje apontam a mesma geração de `main.js` e `app.css` (`main.js?v=18`, `app.css?v=17`, cache `diego-pereira-v1.0.13`).
 
 ## Service worker
 
 Registro só em HTTPS, `localhost`, `127.0.0.1`, host contendo `.ddev.site` ou `.local`, e só depois do gatilho adiado.
 
-Precache: logos PNG, WebP e AVIF, `main.js?v=15`, `app.css?v=15`, Outfit e Space Grotesk. Instalação usa `skipWaiting`. Ativação apaga caches `portfolio-*` antigos e faz `clients.claim()`.
+Precache: logos PNG, WebP e AVIF, `main.js?v=18`, `app.css?v=17`, Fraunces e Source Sans 3. Instalação usa `skipWaiting`. Ativação apaga caches `portfolio-*` antigos e faz `clients.claim()`.
 
 Mesma origem: estático em cache first; `.html`, `.php` e `/api/` em network first; o restante stale while revalidate. Outra origem não é interceptada.
 

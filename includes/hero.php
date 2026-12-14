@@ -15,8 +15,8 @@
                 IA · Python &amp; React · Arquiteto Drupal
             </p>
             <p class="text-lg text-slate-400 mb-8 max-w-2xl mx-auto lg:mx-0 leading-relaxed animate-fade-in-up delay-300">
-                <span class="text-gold-metallic font-bold">21 anos</span> em tecnologia e <span class="text-gold-metallic font-bold">15</span> em engenharia de software, na fronteira da <span class="text-accent-green font-bold">Inteligência Artificial</span>, <span class="text-accent-green font-bold">Python</span> e <span class="text-accent-green font-bold">React</span> — LLMs, dados e interfaces dinâmicas.
-                Com base sólida em <span class="text-accent-green font-bold">PHP</span> e <span class="text-accent-green font-bold">Drupal</span> para sistemas de <span class="text-accent-green font-bold">alta segurança</span>, escalabilidade e responsabilidade em produção.
+                <span class="text-gold-metallic font-bold">21 anos</span> em tecnologia e <span class="text-gold-metallic font-bold">15</span> em engenharia de software, na fronteira da <span class="text-gold-metallic font-bold">Inteligência Artificial</span>, <span class="text-gold-metallic font-bold">Python</span> e <span class="text-gold-metallic font-bold">React</span> — LLMs, dados e interfaces dinâmicas.
+                Com base sólida em <span class="text-gold-metallic font-bold">PHP</span> e <span class="text-gold-metallic font-bold">Drupal</span> para sistemas de <span class="text-gold-metallic font-bold">alta segurança</span>, escalabilidade e responsabilidade em produção.
             </p>
             <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 animate-fade-in-up delay-400">
                 <a href="#about" class="px-8 py-4 bg-slate-800 hover:bg-gold-surface text-white hover:text-gold-light font-semibold rounded-lg border border-slate-700 hover:border-gold-line transition-all duration-300">

@@ -9,8 +9,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Outfit', 'sans-serif'],
-        heading: ['Space Grotesk', 'sans-serif'],
+        sans: ['Source Sans 3', 'sans-serif'],
+        heading: ['Fraunces', 'serif'],
         mono: ['JetBrains Mono', 'monospace'],
       },
       colors: {

@@ -10,7 +10,7 @@ A política de conteúdo (`Content-Security-Policy`) limita script, estilo e fon
 ## Decisão
 
 - Tailwind 3 compila `assets/css/input.css` para `assets/css/app.css` (`npm run build:css`). A página referencia o CSS gerado, com query `?v=` para cache.
-- Outfit, Space Grotesk e JetBrains Mono são arquivos `.woff2` em `assets/fonts/`, declarados com `@font-face` no CSS de entrada.
+- Fraunces, Source Sans 3 e JetBrains Mono são arquivos `.woff2` em `assets/fonts/`, declarados com `@font-face` no CSS de entrada.
 - Ícones são SVG do Lucide embutidos em `includes/icons.php` (`icon()`), com comentário de licença ISC. Não há request de ícone em runtime.
 - A logo do header usa `<picture>` com AVIF, WebP e PNG.
 

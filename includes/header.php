@@ -4,16 +4,7 @@
         <div class="flex justify-between items-center">
             <div class="flex items-center gap-2">
                 <a href="index.php" class="flex items-center gap-2" aria-label="Ir para a página inicial">
-                    <div class="p-1.5 rounded-lg">
-                        <picture>
-                            <source srcset="assets/imgs/logo-header.avif" type="image/avif">
-                            <source srcset="assets/imgs/logo-header.webp" type="image/webp">
-                            <img src="assets/imgs/logo-header.png" alt="Logo Diego Pereira" draggable="false" width="40" height="40" loading="eager" class="w-10 h-10 object-contain select-none" />
-                        </picture>
-                    </div>
-                    <span class="text-2xl font-bold tracking-tighter text-white">
-                        DIEGO PEREIRA <span class="text-accent-green">{dev}</span>
-                    </span>
+                    <?php include __DIR__ . '/brand-mark.php'; ?>
                 </a>
             </div>
 

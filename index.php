@@ -62,9 +62,9 @@ $ogDescription = $metaDescription;
 
     <title><?php echo htmlspecialchars($pageTitle, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?></title>
     
-    <link rel="preload" href="assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="assets/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/css/app.css?v=16">
+    <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/css/app.css?v=17">
     <style>
         :root {
             --accent-green: #34d399;
@@ -79,7 +79,7 @@ $ogDescription = $metaDescription;
         }
         .btn-accent-green:hover { background-color: var(--accent-green-hover); }
         #home { isolation: isolate; }
-        .hero-glow { background: var(--accent-green); }
+        .hero-glow { background: var(--gold-main); }
         .hero-stain {
             --stain-x: 18vw;
             --stain-y: 8rem;
@@ -96,11 +96,14 @@ $ogDescription = $metaDescription;
             transform: translate3d(var(--stain-x), var(--stain-y), 0) translate(-50%, -50%);
         }
         body { 
-            font-family: 'Outfit', sans-serif; 
+            font-family: 'Source Sans 3', sans-serif; 
         }
         h1, h2, h3, h4, h5, h6 {
-            font-family: 'Space Grotesk', sans-serif;
+            font-family: 'Fraunces', serif;
             letter-spacing: -0.02em;
+        }
+        .brand-name {
+            font-family: 'Source Sans 3', sans-serif;
         }
         .font-mono { 
             font-family: 'JetBrains Mono', monospace; 
@@ -198,7 +201,7 @@ $ogDescription = $metaDescription;
         }
         .hover-lift:hover {
             transform: translateY(-4px);
-            box-shadow: 0 12px 24px rgba(229, 184, 91, 0.2);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
         }
         
         .delay-100 { animation-delay: 0.1s; }

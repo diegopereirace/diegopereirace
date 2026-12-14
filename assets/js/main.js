@@ -321,7 +321,7 @@ function bindSkillsCarousel() {
         } else {
             const mid = track.scrollLeft + track.clientWidth / 2;
             slides.forEach((slide) => {
-                const dist = (centerOf(slide) - mid) / slide.offsetWidth;
+                const dist = (centerOf(slide) - mid) / (slide.offsetWidth * 1.35);
                 const clamped = Math.max(-1, Math.min(1, dist));
                 const abs = Math.abs(clamped);
                 const rotate = (clamped * -12).toFixed(2);
