@@ -24,6 +24,7 @@ $metaKeywords = 'Dev Sênior, Inteligência Artificial, FastAPI, LangGraph, Next
 $canonicalUrl = 'https://diegopereirace.com.br/';
 $ogTitle = 'DiegoPereira{dev} · IA · Python & React · 21 anos em tecnologia';
 $ogDescription = $metaDescription;
+$ogImage = 'https://diegopereirace.com.br/assets/imgs/og.jpg';
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -51,14 +52,17 @@ $ogDescription = $metaDescription;
     <meta property="og:title" content="<?php echo htmlspecialchars($ogTitle, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>" />
     <meta property="og:description" content="<?php echo htmlspecialchars($ogDescription, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>" />
     <meta property="og:url" content="<?php echo htmlspecialchars($canonicalUrl, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>" />
-    <meta property="og:image" content="https://diegopereirace.com.br/assets/imgs/logo-header.avif?v=2" />
-    <meta property="og:image:type" content="image/avif" />
+    <meta property="og:image" content="<?php echo htmlspecialchars($ogImage, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="DiegoPereira{dev}" />
 
     <!-- Twitter Cards (compatibilidade extra) -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="<?php echo htmlspecialchars($ogTitle, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>" />
     <meta name="twitter:description" content="<?php echo htmlspecialchars($ogDescription, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>" />
-    <meta name="twitter:image" content="https://diegopereirace.com.br/assets/imgs/logo-header.avif?v=2" />
+    <meta name="twitter:image" content="<?php echo htmlspecialchars($ogImage, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>" />
 
     <title><?php echo htmlspecialchars($pageTitle, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?></title>
     

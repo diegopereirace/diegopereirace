@@ -42,7 +42,7 @@ A página não nomeia cliente, produto interno nem vertical confidencial.
 
 ## Metadados
 
-A home envia description, keywords, canonical, Open Graph e Twitter Card. A imagem de preview é `https://diegopereirace.com.br/assets/imgs/logo-header.avif?v=2`. `theme-color` é `#0f172a`.
+A home envia description, keywords, canonical, Open Graph e Twitter Card. A imagem de preview é `https://diegopereirace.com.br/assets/imgs/og.jpg` (JPEG, 1200×630, menos de 600 KB). Os atributos dessas metatags saem com aspas: o filtro `remove_quotes` do PageSpeed fica desligado, porque o leitor do WhatsApp não lê a tag sem elas. `theme-color` é `#0f172a`.
 
 ## Acessibilidade
 
@@ -60,6 +60,7 @@ A home envia description, keywords, canonical, Open Graph e Twitter Card. A imag
 4. LinkedIn e WhatsApp abrem em nova aba com `rel="noopener noreferrer"`. O e-mail é `mailto:atendimento@diegopereirace.com.br`.
 5. Tab a partir do topo alcança o skip link antes da marca.
 6. Nenhum texto renderizado cita nome de cliente ou de produto confidencial.
+7. O HTML da home traz `og:title`, `og:description`, `og:url` e `og:image` com aspas nos atributos. `og:image` aponta para `https://diegopereirace.com.br/assets/imgs/og.jpg`.
 
 ## Fora de escopo
 
