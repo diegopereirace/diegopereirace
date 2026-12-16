@@ -120,7 +120,7 @@ function geminiPost(string $url, string $body, string $apiKey): array
                 'method' => 'POST',
                 'header' => "Content-Type: application/json\r\nx-goog-api-key: {$apiKey}\r\n",
                 'content' => $body,
-                'timeout' => 5,
+                'timeout' => 8,
                 'ignore_errors' => true,
             ],
         ]);
@@ -142,7 +142,7 @@ function geminiPost(string $url, string $body, string $apiKey): array
         ],
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_CONNECTTIMEOUT => 2,
-        CURLOPT_TIMEOUT => 5,
+        CURLOPT_TIMEOUT => 8,
     ]);
     $raw = curl_exec($ch);
     $statusCode = (int) curl_getinfo($ch, CURLINFO_RESPONSE_CODE);

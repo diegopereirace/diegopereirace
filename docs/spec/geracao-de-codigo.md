@@ -16,7 +16,7 @@ O hero mostra um cartão no formato de terminal. A primeira pintura é a animaç
 
 `index.php` inclui `assets/js/code-generator.js` com `defer`, antes de `main.js`. Assim que o script executa, o gerador sorteia `php`, `python` ou `typescript`, troca o nome no chrome para `PHP desta vez`, `Python desta vez` ou `TypeScript desta vez`, e chama o proxy. O título marca a linguagem sorteada nesta visita e não apresenta o bloco como exclusivo de uma delas. Não espera o evento `load`, clique nem rolagem. Analytics e o service worker continuam no gatilho adiado de [0005](../adr/0005-trabalho-adiado-no-cliente.md).
 
-A animação sai quando entra o texto da IA, o fallback ou a mensagem de erro. Se o POST passa de 9 segundos, o browser aborta e entra o reserva local.
+A animação sai quando entra o texto da IA, o fallback ou a mensagem de erro. Se o POST passa de 12 segundos, o browser aborta e entra o reserva local.
 
 Se `sessionStorage` tiver `diego_code_gen_quota_until` no futuro, não chama a rede e troca a animação pelo código local de reserva.
 
@@ -45,14 +45,14 @@ Respostas:
 | Texto vazio ou bloqueado | 502 | `{ "error": "Empty response from API", "reason" }` |
 | Sucesso | 200 | `{ "text" }` |
 
-A chave vai no header `x-goog-api-key` da chamada servidor a servidor. O PHP fala com o Google por cURL e espera 5 segundos, uma vez. Para `models/gemini-2.5-flash` o corpo pede `thinkingBudget` 0 e no máximo 1024 tokens de saída. O browser aborta aos 9 segundos. O corpo não inclui a chave.
+A chave vai no header `x-goog-api-key` da chamada servidor a servidor. O PHP fala com o Google por cURL e espera 8 segundos, uma vez. Para `models/gemini-2.5-flash` o corpo pede `thinkingBudget` 0 e no máximo 1024 tokens de saída. O browser aborta aos 12 segundos. O corpo não inclui a chave.
 
 ## O que o browser faz com `text`
 
 - Remove cercas Markdown.
 - Em PHP, normaliza `$` colado ao nome e recusa `$` seguido de espaço ou dígito. Código que falha nessa checagem não entra no cartão.
 - Sucesso mostra o texto e a marca “Fonte: IA”.
-- Erro recuperável (401, 403, 429, 502, 503, quota, chave ausente, abort em 9 segundos) mostra o fallback local.
+- Erro recuperável (401, 403, 429, 502, 503, quota, chave ausente, abort em 12 segundos) mostra o fallback local.
 - Quota (429) grava cooldown em `sessionStorage`. O tempo vem do texto “retry in Ns” quando a mensagem traz isso; senão, 60 segundos, com piso de 20.
 - Erro de modelo (404, 429, “not found”) avança para o próximo item da lista de modelos.
 

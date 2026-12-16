@@ -15,7 +15,7 @@ class CodeGenerator {
             typescript: 'TypeScript desta vez'
         };
         this.quotaCooldownKey = 'diego_code_gen_quota_until';
-        this.requestTimeoutMs = 9000;
+        this.requestTimeoutMs = 12000;
 
         this.init();
     }
