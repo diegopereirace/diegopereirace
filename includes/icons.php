@@ -17,9 +17,10 @@ function icon(string $name, string $attrs = ''): string
 
   <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
   <rect x="2" y="4" width="20" height="16" rx="2" />',
-        'message-circle' => '<!-- @license lucide-static v0.511.0 - ISC -->
+        'whatsapp' => '<!-- @license @tabler/icons - MIT -->
 
-  <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />',
+  <path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9" />
+  <path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1" />',
         'external-link' => '<!-- @license lucide-static v0.511.0 - ISC -->
 
   <path d="M15 3h6v6" />

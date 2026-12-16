@@ -14,7 +14,7 @@ O hero mostra um cartão no formato de terminal. A primeira pintura é a animaç
 
 ## Quando a geração começa
 
-`index.php` inclui `assets/js/code-generator.js` com `defer`, antes de `main.js`. Assim que o script executa, o gerador sorteia `php`, `python` ou `typescript`, troca o nome no chrome para `Exemplo em PHP`, `Exemplo em Python` ou `Exemplo em TypeScript`, e chama o proxy. Não espera o evento `load`, clique nem rolagem. Analytics e o service worker continuam no gatilho adiado de [0005](../adr/0005-trabalho-adiado-no-cliente.md).
+`index.php` inclui `assets/js/code-generator.js` com `defer`, antes de `main.js`. Assim que o script executa, o gerador sorteia `php`, `python` ou `typescript`, troca o nome no chrome para `PHP desta vez`, `Python desta vez` ou `TypeScript desta vez`, e chama o proxy. O título marca a linguagem sorteada nesta visita e não apresenta o bloco como exclusivo de uma delas. Não espera o evento `load`, clique nem rolagem. Analytics e o service worker continuam no gatilho adiado de [0005](../adr/0005-trabalho-adiado-no-cliente.md).
 
 A animação sai quando entra o texto da IA, o fallback ou a mensagem de erro. Se o POST passa de 9 segundos, o browser aborta e entra o reserva local.
 
@@ -56,7 +56,7 @@ A chave vai no header `x-goog-api-key` da chamada servidor a servidor. O PHP fal
 - Quota (429) grava cooldown em `sessionStorage`. O tempo vem do texto “retry in Ns” quando a mensagem traz isso; senão, 60 segundos, com piso de 20.
 - Erro de modelo (404, 429, “not found”) avança para o próximo item da lista de modelos.
 
-O prompt pede um exemplo curto em tom de piada sobre vibecode, em português falado, sem nome de cliente e sem aula. A carreira do dono do site não é o assunto da piada.
+O prompt pede um exemplo curto, na linguagem sorteada, em tom de piada sobre vibecode, em português falado, sem nome de cliente e sem aula. A graça cabe na frase e pode aparecer na estrutura (tipo, `match`, validador, prop padrão). A carreira do dono do site não é o assunto da piada, e o snippet não leva anos de experiência nem lista de stack.
 
 ## Critérios de aceite
 

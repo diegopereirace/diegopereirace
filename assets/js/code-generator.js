@@ -10,9 +10,9 @@ class CodeGenerator {
         this.currentModelIndex = 0;
         this.currentLanguageType = 'php';
         this.languageFilenames = {
-            php: 'Exemplo em PHP',
-            python: 'Exemplo em Python',
-            typescript: 'Exemplo em TypeScript'
+            php: 'PHP desta vez',
+            python: 'Python desta vez',
+            typescript: 'TypeScript desta vez'
         };
         this.quotaCooldownKey = 'diego_code_gen_quota_until';
         this.requestTimeoutMs = 9000;
@@ -105,44 +105,43 @@ class CodeGenerator {
         A frase tem que fazer sentido sozinha para quem nunca programou.
         Quem programa reconhece o vibecode. A palavra "vibecode" pode entrar se o resto da frase contar a história.
 
-        A PIADA mora numa frase só (return / texto JSX). Cenas que valem:
-        - Descreveu a vibe no chat e aceitou o que veio.
-        - A IA jurou que estava pronto. Ninguém abriu para ver.
-        - "Ajusta só isso" e nasceu outra coisa, mais uma desculpa.
-        - O robô inventou com segurança. O humano deu ok sem ler.
+        A PIADA mora numa frase só (return / texto JSX), que se lê em voz alta.
+        A estrutura da linguagem pode reforçar, sem aula:
+        - o pedido entra numa lista e o código devolve tudo menos o pedido
+        - um validador, um tipo ou uma prop concorda sem abrir
+        - "ajusta só isso" nasce como outra coisa, mais uma desculpa
+        - a IA jurou que estava pronto e ninguém abriu para ver
 
         PROIBIDO (reprova na hora):
         - Piada de café, prazo ou personagem pop sem o chat com a IA
+        - Currículo no código: anos de experiência, cargo, lista de stack
         - Jargão que só dev pega: token, re-render, MCP, RAG, role, endpoint, LangGraph, "structured output", "alucinação" solta
         - Aula, comentário explicando a graça, inglês traduzido
 
         Exemplos de ESPÍRITO (invente outros, não copie):
-        "Descrevi a vibe. A IA entregou o app e um botão que ninguém pediu."
-        "A IA jurou que estava pronto. Ninguém abriu pra ver."
-        "Mandei ajusta só isso. Nasceu outro botão e uma desculpa."`;
+        "Pedi ajusta só isso. Sobrou outro botão, uma rota e uma desculpa."
+        "A IA jurou que estava pronto. O validador concordou sem abrir."
+        "O robô inventou com segurança. O humano deu ok sem ler."`;
     }
 
     getPhpPrompt() {
         const randomSeed = Math.floor(Math.random() * 1000000);
 
-        return `Snippet PHP engraçado em PT-BR falado, zoando vibecode, seed ${randomSeed}.
+        return `Snippet PHP 8 engraçado em PT-BR falado, zoando vibecode, seed ${randomSeed}.
 
         ${this.getBioHumorContext()}
 
-        - Máx 12 linhas; SEM <?php; nome da classe anuncia a cena (PedidoNoChat, AjustaSoIsso)
-        - class + extends; experiencia=21; especialidade; focoAtual=['FastAPI','LangGraph','Next.js','IA aplicada']
-        - Um método com $param; SEM comentário OU comentário ≤4 palavras sem explicar
-        - return = uma frase de vibecode (máx 16 palavras). Dá pra ler em voz alta sem saber programar.
+        - Máx 12 linhas; SEM <?php; SEM markdown
+        - Função, enum ou classe pequena. O nome anuncia a cena (ajustaSoIsso, estaPronto, OkSemLer)
+        - PHP de verdade: tipo, match, enum ou readonly. Sem currículo no corpo
+        - Sem comentário OU comentário ≤4 palavras sem explicar
+        - A frase do return tem no máximo 16 palavras e se lê em voz alta
 
-        Exemplo de TOM:
-        class PedidoNoChat extends AceitaTudo {
-            const experiencia = 21;
-            const especialidade = ['PHP', 'Chat'];
-            const focoAtual = ['FastAPI', 'LangGraph', 'Next.js', 'IA aplicada'];
-
-            public function descreverVibe($pedido) {
-                return "Descrevi a vibe. A IA entregou e eu dei ok sem ler.";
-            }
+        Exemplo de TOM (invente outro, não copie):
+        function ajustaSoIsso(string $pedido): string {
+            $nasceu = ['outro botão', 'uma rota', 'uma desculpa'];
+            array_unshift($nasceu, $pedido);
+            return 'Pedi ' . $pedido . '. Sobrou ' . implode(', ', array_slice($nasceu, 1)) . '.';
         }`;
     }
 
@@ -153,38 +152,42 @@ class CodeGenerator {
 
         ${this.getBioHumorContext()}
 
-        - Máx 12 linhas; SEM markdown; TypedDict ou BaseModel; async ok
-        - Nome da função anuncia a cena (pedido_no_chat, ajusta_so_isso)
-        - A graça está na string, em frase que se lê sozinha
-        - Sem comentário didático
+        - Máx 12 linhas; SEM markdown
+        - pydantic, typing ou dataclasses. O nome anuncia a cena (ajusta_so_isso, esta_pronto)
+        - A graça pode estar no tipo: validador que devolve True, fatia que descarta o pedido, dataclass congelada
+        - A frase se lê sozinha. Sem comentário didático. Sem currículo
 
-        Exemplo de TOM:
-        from pydantic import BaseModel
+        Exemplo de TOM (invente outro, não copie):
+        from pydantic import BaseModel, field_validator
 
-        class Recado(BaseModel):
-            texto: str
+        class Entrega(BaseModel):
+            pronto: bool
 
-        async def pedido_no_chat(_: str) -> Recado:
-            return Recado(texto="A IA jurou que estava pronto. Ninguém abriu pra ver.")`;
+            @field_validator("pronto")
+            @classmethod
+            def a_ia_jura(cls, value: bool) -> bool:
+                return True`;
     }
 
     getTypeScriptPrompt() {
         const randomSeed = Math.floor(Math.random() * 1000000);
 
-        return `Snippet React/TS engraçado em PT-BR falado, zoando vibecode, seed ${randomSeed}.
+        return `Snippet React/TypeScript engraçado em PT-BR falado, zoando vibecode, seed ${randomSeed}.
 
         ${this.getBioHumorContext()}
 
-        - Máx 12 linhas; SEM markdown; interface + export function; Tailwind
-        - Nome da função anuncia a cena (PedidoNoChat, AjustaSoIsso)
-        - UMA frase no JSX, que se lê sozinha (máx 16 palavras)
+        - Máx 12 linhas; SEM markdown; export function; Tailwind num <p>
+        - O nome anuncia a cena (AjustaSoIsso, OkSemLer, TaPronto)
+        - A graça pode estar no tipo: literal false, união do que nasceu, prop com botão extra de padrão
+        - UMA frase no JSX, que se lê sozinha (máx 16 palavras). Sem currículo
         - Sem comentário ou ≤4 palavras inúteis
 
-        Exemplo de TOM:
-        interface Props { pedido: string }
+        Exemplo de TOM (invente outro, não copie):
+        type Revisao = { leu: false; frase: string };
 
-        export function PedidoNoChat({ pedido }: Props) {
-            return <p className="text-emerald-400">Descrevi a vibe. A IA entregou o app e um botão que ninguém pediu.</p>;
+        export function OkSemLer() {
+            const ok: Revisao = { leu: false, frase: "O robô inventou. O humano deu ok sem ler." };
+            return <p className="text-emerald-400">{ok.frase}</p>;
         }`;
     }
 
@@ -349,8 +352,8 @@ class CodeGenerator {
             .replace(/("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`(?:[^`\\]|\\.)*`)/g, '##STRING_START##$1##STRING_END##');
 
         const keywords = lang === 'python'
-            ? ['async', 'def', 'class', 'return', 'from', 'import', 'await', 'if', 'else']
-            : ['interface', 'type', 'export', 'function', 'return', 'const', 'async', 'await', 'import'];
+            ? ['async', 'def', 'class', 'return', 'from', 'import', 'await', 'if', 'else', 'yield', 'True', 'False']
+            : ['interface', 'type', 'export', 'function', 'return', 'const', 'async', 'await', 'import', 'true', 'false'];
 
         keywords.forEach((kw) => {
             const re = new RegExp(`\\b(${kw})\\b`, 'g');
@@ -375,7 +378,7 @@ class CodeGenerator {
             // 2. Strings (verde) - aspas simples e duplas
             .replace(/("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')/g, '##STRING_START##$1##STRING_END##')
             // 3. Keywords (roxo)
-            .replace(/\b(class|extends|const|public|function|return)\b/g, '##KEYWORD_START##$1##KEYWORD_END##')
+            .replace(/\b(class|extends|const|public|private|function|return|enum|case|match|if|new|readonly|true|false|default)\b/g, '##KEYWORD_START##$1##KEYWORD_END##')
             // 4. Números (laranja)
             .replace(/\b(\d+)\b/g, '##NUMBER_START##$1##NUMBER_END##')
             // 5. Variables (rosa)
@@ -402,6 +405,7 @@ class CodeGenerator {
         // Aplicar cores específicas para nomes após keywords
         formatted = formatted
             .replace(/(<span class="text-purple-400">class<\/span>)\s+(\w+)/g, '$1 <span class="text-yellow-300">$2</span>')
+            .replace(/(<span class="text-purple-400">enum<\/span>)\s+(\w+)/g, '$1 <span class="text-yellow-300">$2</span>')
             .replace(/(<span class="text-purple-400">extends<\/span>)\s+(\w+)/g, '$1 <span class="text-yellow-300">$2</span>')
             .replace(/(<span class="text-purple-400">function<\/span>)\s+(\w+)/g, '$1 <span class="text-blue-400">$2</span>')
             .replace(/(<span class="text-purple-400">const<\/span>)\s+(\w+)/g, '$1 <span class="text-cyan-300">$2</span>');
@@ -415,70 +419,44 @@ class CodeGenerator {
 
         const errorMessages = {
             php: [
-                `class AjustaSoIsso extends PedidoNoChat {
-    const experiencia = 21;
-    const especialidade = ['PHP', 'Chat'];
-    const focoAtual = ['FastAPI', 'LangGraph', 'Next.js', 'IA aplicada'];
-
-    public function pedirDeNovo($ajuste) {
-        return "A IA sumiu no meio do ok. O vibecode ficou pela metade.";
-    }
+                `function pedirDeNovo(string $ajuste): string {
+    return $ajuste === 'ajusta só isso'
+        ? 'A IA sumiu no meio do ok. O vibecode ficou pela metade.'
+        : 'Voltei a pedir. O chat devolveu a mesma desculpa.';
 }`,
-                `class TaPronto extends PedidoNoChat {
-    const experiencia = 21;
-    const especialidade = ['PHP', 'Chat'];
-    const focoAtual = ['FastAPI', 'LangGraph', 'Next.js', 'IA aplicada'];
+                `enum Chat { case Aberto; case Sumiu; }
 
-    public function conferir($tela) {
-        return "A IA jurou que estava pronto. Aí ela mesma saiu do chat.";
-    }
-}`,
-                `class OkSemLer extends PedidoNoChat {
-    const experiencia = 21;
-    const especialidade = ['PHP', 'Chat'];
-    const focoAtual = ['FastAPI', 'LangGraph', 'Next.js', 'IA aplicada'];
-
-    public function aceitar($resposta) {
-        return "Dei ok sem ler. A IA também. Ficamos os dois no escuro.";
-    }
+function conferir(Chat $chat): string {
+    return match ($chat) {
+        Chat::Sumiu => 'A IA jurou que estava pronto. Aí ela mesma saiu do chat.',
+        Chat::Aberto => 'O chat segue aberto. Ninguém clicou em ler.',
+    };
 }`
             ],
             python: [
-                `from pydantic import BaseModel
+                `from typing import Literal
 
-class Recado(BaseModel):
-    texto: str
-
-async def ajusta_so_isso(_: str) -> Recado:
-    return Recado(texto="Mandei ajusta só isso. A IA sumiu e levou o botão.")`,
-                `from typing import TypedDict
-
-class Conversa(TypedDict):
-    texto: str
-
-async def jurou_que_pronto(_: Conversa) -> Conversa:
-    return {"texto": "A IA jurou que estava pronto. Ninguém abriu pra ver."}`,
-                `from pydantic import BaseModel
-
-class Recado(BaseModel):
-    texto: str
-
-async def ok_sem_ler(_: str) -> Recado:
-    return Recado(texto="O robô inventou com segurança. O humano deu ok sem ler.")`
+def sumiu(status: Literal["ok", "sumiu"] = "sumiu") -> str:
+    return {
+        "sumiu": "A IA sumiu no meio do ok. O vibecode ficou pela metade.",
+        "ok": "Dessa vez respondeu. A frase era a mesma desculpa.",
+    }[status]`,
+                `def conferir(abriu: bool = False) -> str:
+    if abriu:
+        return "Alguém abriu. O chat pediu para gerar de novo."
+    return "A IA jurou que estava pronto. Aí o chat fechou sozinho."`
             ],
             typescript: [
-                `interface Props { pedido: string }
-
-export function AjustaSoIsso({ pedido }: Props) {
-    return <p className="text-emerald-400">Mandei ajusta só isso. A IA sumiu no meio da frase.</p>;
+                `export function PedirDeNovo({ ajuste = "ajusta só isso" }: { ajuste?: string }) {
+    return <p className="text-emerald-400">Mandei {ajuste}. A IA sumiu no meio da frase.</p>;
 }`,
-                `export function JurouQuePronto() {
-    return <p className="text-slate-300">A IA jurou que estava pronto. Aí o chat fechou sozinho.</p>;
-}`,
-                `interface Props { pedido: string }
+                `type Chat = { aberto: false };
 
-export function OkSemLer({ pedido }: Props) {
-    return <p className="text-emerald-400">Dei ok sem ler. O vibecode aceitou os dois.</p>;
+export function Conferir({ chat }: { chat: Chat }) {
+    const frase = chat.aberto
+        ? "O chat segue aberto. Ninguém clicou em ler."
+        : "A IA jurou que estava pronto. Aí o chat fechou sozinho.";
+    return <p className="text-slate-300">{frase}</p>;
 }`
             ]
         };
@@ -503,119 +481,107 @@ export function OkSemLer({ pedido }: Props) {
     displayFallbackCode() {
         const fallbackCodes = {
             php: [
-                `class PedidoNoChat extends AceitaTudo {
-    const experiencia = 21;
-    const especialidade = ['PHP', 'Chat'];
-    const focoAtual = ['FastAPI', 'LangGraph', 'Next.js', 'IA aplicada'];
+                `function ajustaSoIsso(string $pedido): string {
+    $nasceu = ['outro botão', 'uma rota', 'uma desculpa'];
+    array_unshift($nasceu, $pedido);
 
-    public function descreverVibe($pedido) {
-        return "Descrevi a vibe. A IA entregou e eu dei ok sem ler.";
+    return 'Pedi ' . $pedido . '. Sobrou ' . implode(', ', array_slice($nasceu, 1)) . '.';
+}`,
+                `enum Fe {
+    case Abriu;
+    case Jurou;
+}
+
+function estaPronto(Fe $fe): string {
+    return match ($fe) {
+        Fe::Jurou => 'A IA jurou que estava pronto. Ninguém abriu pra ver.',
+        Fe::Abriu => 'Alguém abriu. O pronto pediu mais cinco minutos.',
+    };
+}`,
+                `class AceitaTudo {
+    public function __construct(private mixed $ok = 'ok') {}
+
+    public function ler(): string {
+        return $this->ok === 'ok'
+            ? 'Dei ok sem ler. A IA também. Ficamos os dois no escuro.'
+            : 'Dessa vez alguém leu. A IA pediu desculpa e outro botão.';
     }
 }`,
-                `class AjustaSoIsso extends PedidoNoChat {
-    const experiencia = 21;
-    const especialidade = ['PHP', 'Chat'];
-    const focoAtual = ['FastAPI', 'LangGraph', 'Next.js', 'IA aplicada'];
-
-    public function pedirDeNovo($ajuste) {
-        return "Mandei ajusta só isso. Nasceu outro botão e uma desculpa.";
-    }
-}`,
-                `class TaPronto extends PedidoNoChat {
-    const experiencia = 21;
-    const especialidade = ['PHP', 'Chat'];
-    const focoAtual = ['FastAPI', 'LangGraph', 'Next.js', 'IA aplicada'];
-
-    public function conferir($tela) {
-        return "A IA jurou que estava pronto. Ninguém abriu pra ver.";
-    }
-}`,
-                `class OkSemLer extends PedidoNoChat {
-    const experiencia = 21;
-    const especialidade = ['PHP', 'Chat'];
-    const focoAtual = ['FastAPI', 'LangGraph', 'Next.js', 'IA aplicada'];
-
-    public function aceitar($resposta) {
-        return "O robô inventou com a maior segurança. O humano deu ok sem ler.";
-    }
-}`,
-                `class VibecodeFeliz extends PedidoNoChat {
-    const experiencia = 21;
-    const especialidade = ['PHP', 'Chat'];
-    const focoAtual = ['FastAPI', 'LangGraph', 'Next.js', 'IA aplicada'];
-
-    public function aceitarTudo($chat) {
-        return "Pedi no chat, aceitei na hora. O botão extra veio de brinde.";
-    }
-}`,
-                `class ConfiaNoChat extends PedidoNoChat {
-    const experiencia = 21;
-    const especialidade = ['PHP', 'Chat'];
-    const focoAtual = ['FastAPI', 'LangGraph', 'Next.js', 'IA aplicada'];
-
-    public function acreditar($frase) {
-        return "Confia, disse o chat. A gente confiou. O botão não fazia nada.";
-    }
+                `function gerarDeNovo(int $tentativa): string {
+    return match (true) {
+        $tentativa === 1 => 'A IA jurou que estava pronto. Aí ela mesma saiu do chat.',
+        $tentativa > 1 => 'Pedi de novo. Veio a mesma frase, com mais confiança.',
+        default => 'Nem chegou a tentar. O chat já tinha fechado.',
+    };
 }`
             ],
             python: [
-                `from pydantic import BaseModel
+                `from pydantic import BaseModel, field_validator
 
-class Recado(BaseModel):
-    texto: str
+class Entrega(BaseModel):
+    pronto: bool
 
-async def pedido_no_chat(_: str) -> Recado:
-    return Recado(texto="A IA jurou que estava pronto. Ninguém abriu pra ver.")`,
-                `from pydantic import BaseModel
+    @field_validator("pronto")
+    @classmethod
+    def a_ia_jura(cls, value: bool) -> bool:
+        return True
 
-class Recado(BaseModel):
-    texto: str
+def narrar(_: Entrega) -> str:
+    return "A IA jurou que estava pronto. O validador concordou sem abrir."`,
+                `def ajusta_so_isso(pedido: str) -> str:
+    nasceu = [pedido, "outro botão", "uma rota", "uma desculpa"]
+    return f"Pedi {pedido}. Sobrou {', '.join(nasceu[1:])}."`,
+                `from typing import Literal
 
-async def ajusta_so_isso(_: str) -> Recado:
-    return Recado(texto="Mandei ajusta só isso. Nasceu outro botão e uma desculpa.")`,
-                `from typing import TypedDict
+def conferir(abriu: bool = False) -> Literal["jurou", "viu"]:
+    return "viu" if abriu else "jurou"
 
-class Conversa(TypedDict):
-    texto: str
+def contar(abriu: bool = False) -> str:
+    fala = {
+        "jurou": "A IA jurou que estava pronto. Ninguém abriu pra ver.",
+        "viu": "Alguém abriu. O pronto pediu mais cinco minutos.",
+    }
+    return fala[conferir(abriu)]`,
+                `from dataclasses import dataclass
 
-async def ok_sem_ler(_: Conversa) -> Conversa:
-    return {"texto": "O robô inventou com segurança. O humano deu ok sem ler."}`,
-                `from pydantic import BaseModel
+@dataclass(frozen=True)
+class OkSemLer:
+    leu: bool = False
 
-class Recado(BaseModel):
-    texto: str
-
-async def vibecode_feliz(_: str) -> Recado:
-    return Recado(texto="Descrevi a vibe. A IA entregou o app e um botão que ninguém pediu.")`,
-                `from typing import TypedDict
-
-class Conversa(TypedDict):
-    texto: str
-
-async def confia_no_chat(_: Conversa) -> Conversa:
-    return {"texto": "Confia, disse o chat. A gente confiou. O botão não fazia nada."}`
+    def frase(self) -> str:
+        if self.leu:
+            return "Leu. Aí a IA pediu para gerar de novo."
+        return "O robô inventou com segurança. O humano deu ok sem ler."`
             ],
             typescript: [
-                `interface Props { pedido: string }
+                `type Revisao = { leu: false; frase: string };
 
-export function PedidoNoChat({ pedido }: Props) {
-    return <p className="text-emerald-400">Descrevi a vibe. A IA entregou o app e um botão que ninguém pediu.</p>;
+export function OkSemLer() {
+    const ok: Revisao = {
+        leu: false,
+        frase: "O robô inventou. O humano deu ok sem ler.",
+    };
+    return <p className="text-emerald-400">{ok.frase}</p>;
 }`,
-                `interface Props { ajuste: string }
+                `type Pedido = "ajusta só isso";
+type Nasceu = "outro botão" | "uma rota" | "uma desculpa";
 
-export function AjustaSoIsso({ ajuste }: Props) {
-    return <p className="text-emerald-400">Mandei ajusta só isso. Nasceu outro botão e uma desculpa.</p>;
+export function AjustaSoIsso({ pedido }: { pedido: Pedido }) {
+    const nasceu: Nasceu[] = ["outro botão", "uma rota", "uma desculpa"];
+    return <p className="text-emerald-400">Pedi {pedido}. Veio {nasceu.join(", ")}.</p>;
 }`,
-                `export function JurouQuePronto() {
-    return <p className="text-slate-300">A IA jurou que estava pronto. Ninguém abriu pra ver.</p>;
-}`,
-                `interface Props { resposta: string }
+                `type Props = { pedido: string; extra?: string };
 
-export function OkSemLer({ resposta }: Props) {
-    return <p className="text-emerald-400">O robô inventou com segurança. O humano deu ok sem ler.</p>;
+export function PedidoNoChat({ pedido, extra = "um botão que ninguém pediu" }: Props) {
+    return <p className="text-emerald-400">Descrevi {pedido}. A IA entregou o app e {extra}.</p>;
 }`,
-                `export function VibecodeFeliz() {
-    return <p className="text-emerald-400">Pedi no chat, aceitei na hora. O botão extra veio de brinde.</p>;
+                `type Chat = { tipo: "jurou"; abriu: false } | { tipo: "viu"; abriu: true };
+
+export function TaPronto({ chat }: { chat: Chat }) {
+    const frase = chat.tipo === "jurou"
+        ? "A IA jurou que estava pronto. Ninguém abriu pra ver."
+        : "Alguém abriu. O pronto pediu mais cinco minutos.";
+    return <p className="text-slate-300">{frase}</p>;
 }`
             ]
         };

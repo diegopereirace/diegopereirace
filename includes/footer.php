@@ -21,7 +21,7 @@
                     <?php echo icon('mail', 'style="width: 24px; height: 24px;"'); ?>
                 </a>
                 <a href="https://wa.me/558591966144" class="text-slate-400 hover-accent-green transition-colors" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp de Diego Pereira">
-                    <?php echo icon('message-circle', 'style="width: 24px; height: 24px;"'); ?>
+                    <?php echo icon('whatsapp', 'style="width: 24px; height: 24px;"'); ?>
                 </a>
             </div>
         </div>
