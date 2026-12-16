@@ -246,6 +246,94 @@ class CodeGenerator {
                 nomePhp: 'meiaAMeia',
                 nomePy: 'meia_a_meia',
                 nomeTs: 'MeiaAMeia'
+            },
+            {
+                titulo: 'Wifi que só funciona na calçada',
+                situacao: 'Dentro de casa o wifi some. Na calçada do vizinho, voa. Sair de casa é o que devolve a internet.',
+                estrutura: 'Booleano em casa. O ramo verdadeiro é o wifi que some.',
+                nomePhp: 'wifiDeCasa',
+                nomePy: 'wifi_de_casa',
+                nomeTs: 'WifiDeCasa'
+            },
+            {
+                titulo: 'Teclado que manda outra frase',
+                situacao: 'A pessoa escreveu já cheguei. O teclado trocou por já te amo. A troca está visível no código.',
+                estrutura: 'Troca de palavra visível. O return lê o que foi escrito e o que saiu.',
+                nomePhp: 'autocorretor',
+                nomePy: 'autocorretor',
+                nomeTs: 'Autocorretor'
+            },
+            {
+                titulo: 'Nuvem devolveu terça',
+                situacao: 'Salvou o arquivo certo. A nuvem devolve a versão de terça. O nome salvo não muda o que volta.',
+                estrutura: 'Parâmetro com o arquivo certo. O return entrega a versão antiga.',
+                nomePhp: 'nuvem',
+                nomePy: 'nuvem',
+                nomeTs: 'Nuvem'
+            },
+            {
+                titulo: 'Captcha do semáforo',
+                situacao: 'Marcou que é humano e o site pede o semáforo de novo. Errar a figura deixa passar.',
+                estrutura: 'Booleano sou humano. O ramo verdadeiro é o que pede de novo.',
+                nomePhp: 'captcha',
+                nomePy: 'captcha',
+                nomeTs: 'Captcha'
+            },
+            {
+                titulo: 'Backup do arquivo errado',
+                situacao: 'Quem fez backup deixou o arquivo certo de fora. Quem não fez perdeu justamente o que prestava.',
+                estrutura: 'Booleano fiz. Os dois ramos perdem o arquivo que importava.',
+                nomePhp: 'backup',
+                nomePy: 'backup',
+                nomeTs: 'Backup'
+            },
+            {
+                titulo: 'Um por cento e um vídeo de gato',
+                situacao: 'Com um por cento o celular acha um vídeo de gato. Quase cheio, morre no meio do pix.',
+                estrutura: 'match pela porcentagem. O braço mais vazio é o do vídeo. O mais cheio é o que morre.',
+                nomePhp: 'bateria',
+                nomePy: 'bateria',
+                nomeTs: 'Bateria'
+            },
+            {
+                titulo: 'Uma página virou romance',
+                situacao: 'Pediu uma página. A impressora imprimiu um romance. Pedir várias devolve uma folha em branco.',
+                estrutura: 'Número de páginas com padrão 1. O ramo do um é o romance.',
+                nomePhp: 'impressora',
+                nomePy: 'impressora',
+                nomeTs: 'Impressora'
+            },
+            {
+                titulo: 'Alarme no domingo',
+                situacao: 'Marcou para segunda. Tocou no domingo, em volume de show. O dia pedido não é o dia que toca.',
+                estrutura: 'Parâmetro com o dia certo. O return entrega o domingo.',
+                nomePhp: 'alarme',
+                nomePy: 'alarme',
+                nomeTs: 'Alarme'
+            },
+            {
+                titulo: 'Busca que abre outra vida',
+                situacao: 'Buscou receita de bolo. O primeiro link é a vida de um desconhecido. O termo não escolhe o resultado.',
+                estrutura: 'Parâmetro com a busca. O return entrega outra coisa.',
+                nomePhp: 'busca',
+                nomePy: 'busca',
+                nomeTs: 'Busca'
+            },
+            {
+                titulo: 'Bluetooth do vizinho',
+                situacao: 'Escolheu a caixa da sala. O som saiu na caixa do vizinho. A escolha não manda no destino.',
+                estrutura: 'Parâmetro com a caixa escolhida. O return entrega a do vizinho.',
+                nomePhp: 'bluetooth',
+                nomePy: 'bluetooth',
+                nomeTs: 'Bluetooth'
+            },
+            {
+                titulo: 'Baixou o contrato, abriu a viagem',
+                situacao: 'Baixou o contrato. Abriu a foto da viagem antiga. O nome do arquivo não decide o que abre.',
+                estrutura: 'Parâmetro com o arquivo pedido. O return abre outra coisa.',
+                nomePhp: 'download',
+                nomePy: 'download',
+                nomeTs: 'Download'
             }
         ];
     }
@@ -262,7 +350,7 @@ No máximo 16 palavras na frase falada. Invente a frase. Não devolva a situaç�
 Código completo e fechado, com return. Não escreva o seed dentro do snippet.
 Tom de mensagem em grupo de família: leve, sem palavrão e sem grosseria.
 
-Humor leve, assunto do cotidiano ou do momento. Sem política, sem tragédia, sem marca como se fosse cliente.
+Humor leve que faz dizer putz: a frase se lê em voz alta e o resultado surpreende. Assunto do cotidiano, da comida, do momento ou da tecnologia do dia a dia, como wifi, teclado, bateria, nuvem ou impressora. Sem política, sem tragédia, sem marca como se fosse cliente.
 Proibido: outra cena; currículo; anos de carreira; cargo; lista de stack; nome de cliente; aula; markdown.
 Proibido repetir estas fórmulas: "ajusta só isso", "jurou que estava pronto", "ok sem ler", "outro botão", "uma rota e uma desculpa".
 Não use estas palavras: token, re-render, endpoint, alucinação, RAG, MCP, vibecode.`;
@@ -687,6 +775,80 @@ function pixACaminho(Pix $pix): string {
     return $minutos <= 30
         ? 'A receita dizia vinte minutos. O forno levou duas horas.'
         : 'Avisou que demora. O forno ainda assim atrasou.';
+}`,
+                `function ata(array $presentes = []): string {
+    return $presentes === []
+        ? 'Ninguém entrou. A ata trouxe decisão, prazo e responsável.'
+        : 'Teve gente. A ata inventou um responsável mesmo assim.';
+}`,
+                `function apontarQr(string $promete = 'cardápio', string $abre = 'o Instagram'): string {
+    return 'Apontei no ' . $promete . '. Abriu ' . $abre . '.';
+}`,
+                `function cancelar(string $clique = 'cancelar'): string {
+    $viu = match ($clique) {
+        'cancelar' => 'uma pausa que cobra',
+        'pausar' => 'a cobrança de sempre',
+        default => 'continuar quietinho',
+    };
+
+    return 'Apertei ' . $clique . '. O app entendeu ' . $viu . '.';
+}`,
+                `function aindaAi(int $segundos = 8): string {
+    return $segundos < 3
+        ? 'Pisquei. O chat já tinha me dado falta.'
+        : 'Eu estava lendo. O chat perguntou se eu ainda estava aí.';
+}`,
+                `function retrato(int $dedos = 6, bool $confiante = true): string {
+    return $dedos === 5 && $confiante
+        ? 'Foto normal. Quase desconfiei.'
+        : 'Pedi uma foto simples. Vieram ' . $dedos . ' dedos, muito segura.';
+}`,
+                `function wifiDeCasa(bool $emCasa = true): string {
+    return $emCasa
+        ? 'Em casa o wifi some. Na calçada do vizinho, voa.'
+        : 'Saí de casa. A internet voltou na hora.';
+}`,
+                `function autocorretor(string $quis = 'já cheguei'): string {
+    $saiu = str_replace('já cheguei', 'já te amo', $quis);
+
+    return 'Escrevi ' . $quis . '. O teclado mandou ' . $saiu . '.';
+}`,
+                `function nuvem(string $arquivo = 'o certo'): string {
+    return 'Salvei ' . $arquivo . '. A nuvem devolveu a versão de terça.';
+}`,
+                `function captcha(bool $souHumano = true): string {
+    return $souHumano
+        ? 'Marquei que sou humano. Pediu o semáforo outra vez.'
+        : 'Errei o ônibus. Entrei de primeira.';
+}`,
+                `function backup(bool $fiz = false): string {
+    return $fiz
+        ? 'Fiz backup. O arquivo certo ficou de fora.'
+        : 'Não fiz. O único que sumiu era o que prestava.';
+}`,
+                `function bateria(int $porcento = 1): string {
+    return match (true) {
+        $porcento <= 1 => 'Um por cento. Achou um vídeo de gato.',
+        $porcento >= 80 => 'Quase cheio. Morreu no meio do pix.',
+        default => 'Tinha carga. A tela apagou para economizar.',
+    };
+}`,
+                `function impressora(int $paginas = 1): string {
+    return $paginas === 1
+        ? 'Pedi uma página. A impressora imprimiu o romance.'
+        : 'Pedi várias. Saiu uma, em branco.';
+}`,
+                `function alarme(string $dia = 'segunda'): string {
+    return 'Marquei para ' . $dia . '. Tocou no domingo, em volume de show.';
+}`,
+                `function busca(string $termo = 'receita de bolo'): string {
+    return 'Busquei ' . $termo . '. O primeiro link era a vida de um desconhecido.';
+}`,
+                `function bluetooth(string $escolhi = 'a caixa da sala'): string {
+    return 'Escolhi ' . $escolhi . '. Tocou na caixa do vizinho.';
+}`,
+                `function download(string $arquivo = 'o contrato'): string {
+    return 'Baixei ' . $arquivo . '. Abriu a foto da viagem antiga.';
 }`
             ],
             python: [
@@ -718,7 +880,67 @@ function pixACaminho(Pix $pix): string {
     return f"Era só mais {pedaco}. O prato já conta {pedaco + 2}."`,
                 `def acai(copo: list[str] | None = None) -> str:
     copo = copo or ["granola", "banana", "leite em pó", "um boato de açaí"]
-    return f"Pedi açaí. O copo trouxe {', '.join(copo)}."`
+    return f"Pedi açaí. O copo trouxe {', '.join(copo)}."`,
+                `def pix_a_caminho(estado: str = "enviando") -> str:
+    desculpa = {
+        "enviando": "O app ainda está pensando.",
+        "processando": "O banco pediu um minutinho.",
+        "caiu": "Era o pix de outro assunto.",
+    }.get(estado, "O app ainda está pensando.")
+    return f"Te mando agora. {desculpa}"`,
+                `def senha_nova(senha: str = "Certo!2026") -> str:
+    forte = len(senha) >= 8 and any(c in senha for c in "!@#")
+    if forte:
+        return "Símbolo, número e maiúscula. O site disse que já foi usada."
+    return "Falhou a regra. A de sempre também não entra."`,
+                `def o_que_vestir(graus: int = 40) -> str:
+    if graus >= 35:
+        return "Quarenta graus. Leva um casaquinho, vai que esfria."
+    if graus >= 28:
+        return "Calor. A previsão pediu guarda-chuva e fé."
+    return "Esfriou nada. Continua verão."`,
+                `def discursar(microfone_aberto: bool = True) -> str:
+    if microfone_aberto:
+        return "Falei cinco minutos. O botão dizia mutado."
+    return "Abri o microfone. A frase boa já tinha passado."`,
+                `def legenda(falou: str = "manda o pix") -> str:
+    escreveu = falou.replace("pix", "peixe").replace("Pix", "peixe")
+    return f"Eu disse {falou}. A legenda serviu {escreveu}."`,
+                `def wifi_de_casa(em_casa: bool = True) -> str:
+    if em_casa:
+        return "Em casa o wifi some. Na calçada do vizinho, voa."
+    return "Saí de casa. A internet voltou na hora."`,
+                `def autocorretor(quis: str = "já cheguei") -> str:
+    saiu = quis.replace("já cheguei", "já te amo")
+    return f"Escrevi {quis}. O teclado mandou {saiu}."`,
+                `def nuvem(arquivo: str = "o certo") -> str:
+    return f"Salvei {arquivo}. A nuvem devolveu a versão de terça."`,
+                `def captcha(sou_humano: bool = True) -> str:
+    if sou_humano:
+        return "Marquei que sou humano. Pediu o semáforo outra vez."
+    return "Errei o ônibus. Entrei de primeira."`,
+                `def backup(fiz: bool = False) -> str:
+    if fiz:
+        return "Fiz backup. O arquivo certo ficou de fora."
+    return "Não fiz. O único que sumiu era o que prestava."`,
+                `def bateria(porcento: int = 1) -> str:
+    if porcento <= 1:
+        return "Um por cento. Achou um vídeo de gato."
+    if porcento >= 80:
+        return "Quase cheio. Morreu no meio do pix."
+    return "Tinha carga. A tela apagou para economizar."`,
+                `def impressora(paginas: int = 1) -> str:
+    if paginas == 1:
+        return "Pedi uma página. A impressora imprimiu o romance."
+    return "Pedi várias. Saiu uma, em branco."`,
+                `def alarme(dia: str = "segunda") -> str:
+    return f"Marquei para {dia}. Tocou no domingo, em volume de show."`,
+                `def busca(termo: str = "receita de bolo") -> str:
+    return f"Busquei {termo}. O primeiro link era a vida de um desconhecido."`,
+                `def bluetooth(escolhi: str = "a caixa da sala") -> str:
+    return f"Escolhi {escolhi}. Tocou na caixa do vizinho."`,
+                `def download(arquivo: str = "o contrato") -> str:
+    return f"Baixei {arquivo}. Abriu a foto da viagem antiga."`
             ],
             typescript: [
                 `export function Filtro({ ligado = true }: { ligado?: boolean }) {
@@ -759,6 +981,88 @@ export function FotoDoPrato({ prato }: { prato: Prato }) {
 }`,
                 `export function MeiaAMeia({ pedi = "meia e meia" }: { pedi?: string }) {
     return <p className="text-slate-300">Pedi {pedi}. Veio a pizza inteira de um sabor só.</p>;
+}`,
+                `export function OuvirAudio({ audio = "quatro minutos" }: { audio?: string }) {
+    const frase = audio
+        ? "Veio áudio longo. Não ouvi. Manda texto."
+        : "Nem áudio veio. A resposta segue: manda texto.";
+    return <p className="text-emerald-400">{frase}</p>;
+}`,
+                `export function PixACaminho({ estado = "enviando" }: { estado?: string }) {
+    const desculpa = estado === "caiu"
+        ? "Era o pix de outro assunto."
+        : "O app ainda está pensando.";
+    return <p className="text-emerald-400">Te mando agora. {desculpa}</p>;
+}`,
+                `export function SenhaNova({ senha = "Certo!2026" }: { senha?: string }) {
+    const forte = senha.length >= 8 && /[!@#]/.test(senha);
+    const frase = forte
+        ? "Símbolo, número e maiúscula. O site disse que já foi usada."
+        : "Falhou a regra. A de sempre também não entra.";
+    return <p className="text-emerald-400">{frase}</p>;
+}`,
+                `export function Ata({ presentes = [] }: { presentes?: string[] }) {
+    const frase = presentes.length
+        ? "Teve gente. A ata inventou um responsável mesmo assim."
+        : "Ninguém entrou. A ata trouxe decisão, prazo e responsável.";
+    return <p className="text-emerald-400">{frase}</p>;
+}`,
+                `export function AindaAi({ segundos = 8 }: { segundos?: number }) {
+    const frase = segundos < 3
+        ? "Pisquei. O chat já tinha me dado falta."
+        : "Eu estava lendo. O chat perguntou se eu ainda estava aí.";
+    return <p className="text-slate-300">{frase}</p>;
+}`,
+                `export function WifiDeCasa({ emCasa = true }: { emCasa?: boolean }) {
+    const frase = emCasa
+        ? "Em casa o wifi some. Na calçada do vizinho, voa."
+        : "Saí de casa. A internet voltou na hora.";
+    return <p className="text-slate-300">{frase}</p>;
+}`,
+                `export function Autocorretor({ quis = "já cheguei" }: { quis?: string }) {
+    const saiu = quis.replace("já cheguei", "já te amo");
+    return <p className="text-emerald-400">Escrevi {quis}. O teclado mandou {saiu}.</p>;
+}`,
+                `export function Nuvem({ arquivo = "o certo" }: { arquivo?: string }) {
+    return <p className="text-emerald-400">Salvei {arquivo}. A nuvem devolveu a versão de terça.</p>;
+}`,
+                `export function Captcha({ souHumano = true }: { souHumano?: boolean }) {
+    const frase = souHumano
+        ? "Marquei que sou humano. Pediu o semáforo outra vez."
+        : "Errei o ônibus. Entrei de primeira.";
+    return <p className="text-emerald-400">{frase}</p>;
+}`,
+                `export function Backup({ fiz = false }: { fiz?: boolean }) {
+    const frase = fiz
+        ? "Fiz backup. O arquivo certo ficou de fora."
+        : "Não fiz. O único que sumiu era o que prestava.";
+    return <p className="text-slate-300">{frase}</p>;
+}`,
+                `export function Bateria({ porcento = 1 }: { porcento?: number }) {
+    const frase = porcento <= 1
+        ? "Um por cento. Achou um vídeo de gato."
+        : porcento >= 80
+            ? "Quase cheio. Morreu no meio do pix."
+            : "Tinha carga. A tela apagou para economizar.";
+    return <p className="text-emerald-400">{frase}</p>;
+}`,
+                `export function Impressora({ paginas = 1 }: { paginas?: number }) {
+    const frase = paginas === 1
+        ? "Pedi uma página. A impressora imprimiu o romance."
+        : "Pedi várias. Saiu uma, em branco.";
+    return <p className="text-emerald-400">{frase}</p>;
+}`,
+                `export function Alarme({ dia = "segunda" }: { dia?: string }) {
+    return <p className="text-slate-300">Marquei para {dia}. Tocou no domingo, em volume de show.</p>;
+}`,
+                `export function Busca({ termo = "receita de bolo" }: { termo?: string }) {
+    return <p className="text-emerald-400">Busquei {termo}. O primeiro link era a vida de um desconhecido.</p>;
+}`,
+                `export function Bluetooth({ escolhi = "a caixa da sala" }: { escolhi?: string }) {
+    return <p className="text-emerald-400">Escolhi {escolhi}. Tocou na caixa do vizinho.</p>;
+}`,
+                `export function Download({ arquivo = "o contrato" }: { arquivo?: string }) {
+    return <p className="text-emerald-400">Baixei {arquivo}. Abriu a foto da viagem antiga.</p>;
 }`
             ]
         };

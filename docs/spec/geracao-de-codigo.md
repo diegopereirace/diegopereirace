@@ -57,7 +57,7 @@ A chave vai no header `x-goog-api-key` da chamada servidor a servidor. O PHP fal
 - Quota (429) grava cooldown em `sessionStorage`. O tempo vem do texto “retry in Ns” quando a mensagem traz isso; senão, 60 segundos, com piso de 20.
 - Erro de modelo (404, 429, “not found”) avança para o próximo item da lista de modelos.
 
-O prompt sorteia uma cena por visita e pede um exemplo curto, na linguagem sorteada, em português falado. A cena vem do cotidiano e do momento (pix, áudio, senha, fim de ano, call, legenda, entrega, comida), com humor que se lê em voz alta e uma estrutura que muda com a cena (tipo, `match`, validador, prop padrão, dado que entra e não muda o resultado). Sem nome de cliente, sem aula e sem usar a carreira como assunto. O snippet não leva anos de experiência nem lista de stack. A visita seguinte pede outra cena, para o cartão não repetir a mesma piada. O reserva local também alterna cenas, e não repete a anterior na mesma aba.
+O prompt sorteia uma cena por visita e pede um exemplo curto, na linguagem sorteada, em português falado. A cena vem do cotidiano, da comida, do momento ou da tecnologia do dia a dia (pix, áudio, senha, fim de ano, call, legenda, entrega, comida, wifi, teclado, bateria, nuvem, impressora), com humor que se lê em voz alta, um twist que surpreende e uma estrutura que muda com a cena (tipo, `match`, validador, prop padrão, dado que entra e não muda o resultado). Sem nome de cliente, sem aula e sem usar a carreira como assunto. O snippet não leva anos de experiência nem lista de stack. A visita seguinte pede outra cena, para o cartão não repetir a mesma piada. O reserva local tem um banco largo em cada linguagem, no mesmo tom, e não repete a cena anterior na mesma aba.
 
 ## Critérios de aceite
 
