@@ -80,7 +80,7 @@
     align-items: stretch;
     gap: 0.75rem;
     overflow-x: auto;
-    overflow-y: hidden;
+    overflow-y: clip;
     scroll-snap-type: x mandatory;
     overscroll-behavior-x: contain;
     scrollbar-width: none;
@@ -203,10 +203,11 @@
 }
 
 /*
- * Reveal na rolagem. Repouso visível.
- * ponytail: no mobile o trilho é scrollport horizontal, então o card não usa
- * view() ali — a seção Skills inteira entra. No desktop cada card entra.
- * Upgrade: animar o card no eixo da página mesmo dentro do carrossel.
+ * Reveal na rolagem da página. Repouso visível.
+ * ponytail: no celular o card vive num trilho horizontal, então a faixa do
+ * carrossel é que entra no scroll. O card em si não anima ali, senão o
+ * view() prende na faixa e o texto some. No largo, a faixa não anima e os
+ * itens da mesma linha entram em sequência pelo animation-range.
  */
 .reveal-on-scroll {
   opacity: 1;
@@ -222,14 +223,60 @@
     }
 
     @media (max-width: 767px) {
+      .reveal-on-scroll {
+        animation-range: entry 0% entry 30%;
+      }
+
       .skills-card.reveal-on-scroll {
         animation: none;
       }
     }
 
     @media (min-width: 768px) {
-      #skills.reveal-on-scroll {
+      .reveal-on-scroll {
+        animation-range: entry 0% entry 65%;
+      }
+
+      [data-skills-carousel].reveal-on-scroll {
         animation: none;
+      }
+
+      .skills-track > .skills-slide:nth-child(1) .skills-card.reveal-on-scroll {
+        animation-range: entry 0% entry 50%;
+      }
+
+      .skills-track > .skills-slide:nth-child(2) .skills-card.reveal-on-scroll {
+        animation-range: entry 12% entry 62%;
+      }
+
+      .skills-track > .skills-slide:nth-child(3) .skills-card.reveal-on-scroll {
+        animation-range: entry 24% entry 74%;
+      }
+
+      .skills-track > .skills-slide:nth-child(4) .skills-card.reveal-on-scroll {
+        animation-range: entry 36% entry 86%;
+      }
+
+      .reveal-row > .reveal-on-scroll:nth-child(1) {
+        animation-range: entry 0% entry 50%;
+      }
+
+      .reveal-row > .reveal-on-scroll:nth-child(2) {
+        animation-range: entry 12% entry 62%;
+      }
+
+      .reveal-row > .reveal-on-scroll:nth-child(3) {
+        animation-range: entry 24% entry 74%;
+      }
+
+      .reveal-row > .reveal-on-scroll:nth-child(4) {
+        animation-range: entry 36% entry 86%;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      #about .order-1.reveal-on-scroll {
+        animation-range: entry 16% entry 70%;
       }
     }
   }

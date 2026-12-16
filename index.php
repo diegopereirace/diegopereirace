@@ -68,7 +68,7 @@ $ogImage = 'https://diegopereirace.com.br/assets/imgs/og.jpg';
     
     <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/css/app.css?v=19">
+    <link rel="stylesheet" href="assets/css/app.css?v=21">
     <style>
         :root {
             --accent-green: #34d399;
