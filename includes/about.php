@@ -20,10 +20,10 @@
 
                 <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div class="flex items-start gap-3">
-                        <?php echo icon('shield-check', 'class="text-accent-green mt-1 shrink-0" style="width: 20px; height: 20px;"'); ?>
+                        <?php echo icon('list-checks', 'class="text-accent-green mt-1 shrink-0" style="width: 20px; height: 20px;"'); ?>
                         <div>
                             <h4 class="font-semibold text-white">Responsabilidade</h4>
-                            <p class="text-sm text-slate-400">Permissão, auditoria e chave no servidor.</p>
+                            <p class="text-sm text-slate-400">Do desenho ao deploy.</p>
                         </div>
                     </div>
                     <div class="flex items-start gap-3">

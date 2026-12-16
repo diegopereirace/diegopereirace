@@ -9,7 +9,7 @@
                     </a>
                 </h2>
                 <p class="text-slate-400 mt-2 max-w-md">
-                    Dev Sênior em <span class="text-accent-green font-bold">IA</span>, <span class="text-accent-green font-bold">Python</span> e <span class="text-accent-green font-bold">React</span>, com 21 anos em tecnologia e base em <span class="text-accent-green font-bold">Drupal</span> para alta segurança.
+                    Dev Sênior em <span class="text-accent-green font-bold">IA</span>, <span class="text-accent-green font-bold">Python</span> e <span class="text-accent-green font-bold">React</span>, com 21 anos em tecnologia e base em <span class="text-accent-green font-bold">Drupal</span>.
                 </p>
             </div>
 

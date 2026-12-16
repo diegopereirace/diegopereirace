@@ -1,7 +1,7 @@
 # SPEC: Descoberta para agentes
 
 - **Status:** Vigente
-- **Data:** 2026-12-14
+- **Data:** 2026-12-16
 - **ADRs:** [0008](../adr/0008-texto-publico-sem-confidencial.md), [0010](../adr/0010-descoberta-para-agentes.md)
 
 ## Objetivo
@@ -14,11 +14,11 @@ Fica na raiz e responde `200` como texto. O conteúdo afirma:
 
 - Diego Pereira, dev sênior em IA, Python e React.
 - 21 anos em tecnologia e 15 em engenharia de software.
-- Base em PHP e Drupal para sistemas de alta segurança.
+- Base em PHP e Drupal.
 - Experiência de produto com IA conversacional: FastAPI, LangGraph e Next.js, regras no backend e failover entre provedores.
 - Links: `https://diegopereirace.com.br/`, `https://linkedin.com/in/diegopereirace`, `mailto:atendimento@diegopereirace.com.br`.
 
-Não cita cliente, produto interno nem o número de WhatsApp. O WhatsApp está no rodapé da home, não neste resumo.
+Não cita cliente, produto interno nem o número de WhatsApp. O WhatsApp está no rodapé da home, não neste resumo. O resumo não atribui a Diego garantia ou especialização em segurança.
 
 ## `/.well-known/ard.json`
 

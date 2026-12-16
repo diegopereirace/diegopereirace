@@ -33,6 +33,8 @@ O site é de Diego Pereira, em `pt-BR`. Marca: `DiegoPereira{dev}` / `DIEGO PERE
 
 Números e formação fixos: 21 anos em tecnologia, 15 em engenharia de software, pós-graduação em Análise, Projeto e Gerência de Sistemas. Fronteira atual: IA, Python e React, com base em PHP e Drupal.
 
+O site não apresenta Diego como especialista em segurança e não afirma que ele garante a segurança de um sistema. Drupal entra como experiência de CMS e arquitetura. A expressão "alta segurança" não aparece no texto visível, nos metadados, em `llms.txt` nem na instrução do modelo.
+
 Nos metadados de compartilhamento, PHP é a experiência principal: entra no título e no começo da description, à frente de IA, Python e React.
 
 - SPEC: [site-publico.md](spec/site-publico.md)

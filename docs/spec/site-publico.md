@@ -1,7 +1,7 @@
 # SPEC: Site público
 
 - **Status:** Vigente
-- **Data:** 2026-12-14
+- **Data:** 2026-12-16
 - **ADRs:** [0001](../adr/0001-site-php-sem-cms.md), [0002](../adr/0002-conteudo-declarado-em-php.md), [0008](../adr/0008-texto-publico-sem-confidencial.md)
 
 ## Objetivo
@@ -34,6 +34,7 @@ Não há segunda página de conteúdo. `projeto.php` não existe.
 - 21 anos em tecnologia e 15 em engenharia de software.
 - Pós-graduação em Análise, Projeto e Gerência de Sistemas.
 - Fronteira atual: IA, Python e React, com base em PHP e Drupal.
+- Drupal é a base de CMS, junto com PHP. A página não diz que Diego garante segurança e não usa a expressão “alta segurança”.
 - Grupos de skill, nesta ordem: IA em produção, Backend, Interface, Plataforma. Os itens são os de `$skills` em `includes/site-config.php`.
 - Contato: LinkedIn `https://linkedin.com/in/diegopereirace`, e-mail `atendimento@diegopereirace.com.br`, WhatsApp `https://wa.me/558591966144`.
 - O rodapé mostra o ano corrente.
@@ -62,6 +63,7 @@ A home envia description, keywords, canonical, Open Graph e Twitter Card. O tít
 6. Nenhum texto renderizado cita nome de cliente ou de produto confidencial.
 7. O HTML da home traz `og:title`, `og:description`, `og:url` e `og:image` com aspas nos atributos. `og:image` aponta para `https://diegopereirace.com.br/assets/imgs/og.jpg`.
 8. `og:title` contém `PHP`. A description começa com `Dev Sênior em PHP`.
+9. O HTML da home não contém `alta segurança` nem `Alta Segurança`. O cartão Responsabilidade não contém `auditoria`.
 
 ## Fora de escopo
 
