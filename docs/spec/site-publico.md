@@ -51,7 +51,7 @@ A home envia description, keywords, canonical, Open Graph e Twitter Card. O tít
 - Header, main e footer têm papéis de banner, main e contentinfo.
 - Seções têm heading associado por `aria-labelledby`.
 - Menu, ícones funcionais e links externos têm nome acessível. Ícone decorativo sai com `aria-hidden="true"`.
-- `prefers-reduced-motion: reduce` desliga as animações do hero e dos contadores. O número final permanece no HTML antes de qualquer script.
+- `prefers-reduced-motion: reduce` desliga as animações do hero, o crossfade do terminal, a entrada de Sobre, Skills e Contato, a rolagem suave das âncoras e a contagem. O número final permanece no HTML antes de qualquer script. Com movimento permitido, Sobre, os cards de Skills no desktop e Contato entram na rolagem por opacidade e um deslocamento curto; sem suporte a essa entrada, ficam visíveis.
 
 ## Critérios de aceite
 

@@ -1,7 +1,7 @@
 # SPEC: Navegação
 
 - **Status:** Vigente
-- **Data:** 2026-12-14
+- **Data:** 2026-12-16
 - **ADRs:** [0002](../adr/0002-conteudo-declarado-em-php.md), [0009](../adr/0009-menu-capaz-de-submenu.md)
 
 ## Objetivo
@@ -27,7 +27,7 @@ Na home o prefixo das âncoras é vazio. Se alguma página chamar `getNavLinks()
 ## Desktop (`min-width: 768px`)
 
 - A navegação horizontal fica visível. O botão hambúrguer fica oculto.
-- Clique numa âncora rola a página até o alvo (`scroll-behavior` via script, `block: start`).
+- Clique numa âncora rola até o alvo (`block: start`). Com movimento permitido a rolagem é suave; com `prefers-reduced-motion: reduce` o salto é imediato. O título da seção fica abaixo do cabeçalho fixo.
 - Com scroll acima de 20px o header ganha fundo, blur e borda. No topo volta a ser transparente.
 - Item `primary` usa peso e cor de destaque.
 
@@ -37,6 +37,12 @@ Na home o prefixo das âncoras é vazio. Se alguma página chamar `getNavLinks()
 - Aberto, o painel cobre a viewport, trava o scroll do body e o header fica opaco.
 - Link com classe `mobile-link` fecha o painel. CONTRATE-ME é botão dourado. Link http(s) mostra ícone de saída e o nome acessível termina com “abre em nova aba”.
 - Escape fecha o painel e devolve o foco ao botão.
+
+## Seção atual na home
+
+Com script, exatamente um item entre Home, Sobre, Skills e CONTRATE-ME fica marcado nas duas barras, a desktop e a do menu mobile. No topo é Home. Depois, é a seção cuja borda superior já cruzou a linha logo abaixo do cabeçalho fixo. O item do Hugging Face não é seção atual. O link marcado expõe `aria-current="true"`. Sem script, as âncoras seguem utilizáveis e nenhuma marca é obrigatória.
+
+No desktop, “Python para Análise de Dados” mostra ícone de saída e o nome acessível termina com “abre em nova aba”, como no mobile.
 
 ## Submenu, quando a config tiver `children`
 
@@ -60,6 +66,8 @@ O renderer já implementa o contrato abaixo. A config vigente não envia `childr
 4. Em viewport &lt; 768px os mesmos destinos aparecem só depois de abrir o hambúrguer, e o painel fecha ao escolher um link.
 5. Escape com o painel aberto fecha e foca o botão.
 6. Redimensionar a janela não deixa o painel mobile visível no desktop.
+7. Ao rolar a home, a marca de seção segue Home, Sobre, Skills e CONTRATE-ME na barra larga e no menu mobile. O item do Hugging Face não recebe `aria-current`.
+8. Com movimento reduzido, o clique numa âncora chega sem deslize e o título permanece visível abaixo do cabeçalho.
 
 ## Fora de escopo
 

@@ -154,26 +154,40 @@ window.matchMedia('(min-width: 768px)').addEventListener('change', resetNavSubme
 function animateCount(el) {
     const target = Number(el.dataset.count);
     if (!Number.isFinite(target)) return;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce || !('IntersectionObserver' in window)) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const showFinal = () => { el.textContent = String(target); };
+    if (reduce.matches || !('IntersectionObserver' in window)) return;
 
     const duration = 800;
-    let started = false;
+    let started = 0;
+    let raf = 0;
+
+    const stop = () => {
+        if (raf) cancelAnimationFrame(raf);
+        raf = 0;
+        showFinal();
+    };
+
+    reduce.addEventListener('change', () => {
+        if (reduce.matches) stop();
+    });
 
     const run = (ts) => {
-        if (!started) {
-            started = ts;
-            el.textContent = '0';
+        if (reduce.matches) {
+            stop();
+            return;
         }
+        if (!started) started = ts;
         const progress = Math.min(1, (ts - started) / duration);
         el.textContent = String(Math.round(target * progress));
-        if (progress < 1) requestAnimationFrame(run);
+        if (progress < 1) raf = requestAnimationFrame(run);
     };
 
     const observer = new IntersectionObserver((entries) => {
         if (!entries.some((entry) => entry.isIntersecting)) return;
         observer.disconnect();
-        requestAnimationFrame(run);
+        if (reduce.matches) return;
+        raf = requestAnimationFrame(run);
     }, { threshold: 0.4 });
 
     observer.observe(el);
@@ -387,19 +401,66 @@ function bindSkillsCarousel() {
 
 bindSkillsCarousel();
 
-// Smooth scroll
+// Smooth scroll. Com movimento reduzido o salto é imediato.
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
-        e.preventDefault();
         const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-            target.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
-            });
-        }
+        if (!target) return;
+        e.preventDefault();
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        target.scrollIntoView({
+            behavior: reduce ? 'auto' : 'smooth',
+            block: 'start'
+        });
     });
 });
+
+function bindSectionSpy() {
+    const ids = ['home', 'about', 'skills', 'contact'];
+    const sections = ids.map((id) => document.getElementById(id)).filter(Boolean);
+    const links = [...document.querySelectorAll('#main-header a[href^="#"]')].filter((link) => {
+        return ids.includes(link.getAttribute('href').slice(1));
+    });
+    if (sections.length === 0 || links.length === 0) return;
+
+    const paint = (id) => {
+        links.forEach((link) => {
+            const on = link.getAttribute('href') === '#' + id;
+            if (on) link.setAttribute('aria-current', 'true');
+            else link.removeAttribute('aria-current');
+        });
+    };
+
+    const currentId = () => {
+        const line = (document.getElementById('main-header')?.offsetHeight || 0) + 1;
+        let best = sections[0];
+        let bestDist = Infinity;
+        sections.forEach((section) => {
+            const dist = Math.abs(section.getBoundingClientRect().top - line);
+            if (dist < bestDist) {
+                best = section;
+                bestDist = dist;
+            }
+        });
+        return best.id;
+    };
+
+    if (!('IntersectionObserver' in window)) {
+        paint(sections[0].id);
+        return;
+    }
+
+    const observer = new IntersectionObserver(() => {
+        paint(currentId());
+    }, { threshold: [0, 0.25, 0.5, 0.75, 1] });
+
+    sections.forEach((section) => observer.observe(section));
+    paint(currentId());
+    window.addEventListener('hashchange', () => paint(currentId()));
+    window.addEventListener('load', () => paint(currentId()));
+}
+
+bindSectionSpy();
 
 function registerServiceWorker() {
     if (!('serviceWorker' in navigator)) return;

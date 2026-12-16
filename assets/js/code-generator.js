@@ -1089,11 +1089,41 @@ export function FotoDoPrato({ prato }: { prato: Prato }) {
     hideLoading() {
         const display = document.getElementById('code-display');
         const loading = document.getElementById('code-loading');
-        if (loading) {
-            loading.classList.remove('flex');
-            loading.classList.add('hidden');
-        }
+        const content = document.getElementById('code-content');
         if (display) display.removeAttribute('aria-busy');
+        if (!loading || loading.classList.contains('hidden') || loading.dataset.leaving === '1') return;
+
+        const finish = () => {
+            loading.dataset.leaving = '0';
+            loading.classList.remove('flex', 'is-leaving');
+            loading.classList.add('hidden');
+        };
+
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+        if (reduce.matches) {
+            finish();
+            return;
+        }
+
+        loading.dataset.leaving = '1';
+        loading.classList.add('is-leaving');
+        if (content) content.classList.add('is-entering');
+
+        let settled = false;
+        const done = () => {
+            if (settled) return;
+            settled = true;
+            reduce.removeEventListener('change', onReduce);
+            finish();
+        };
+        const onReduce = () => {
+            if (reduce.matches) done();
+        };
+        reduce.addEventListener('change', onReduce);
+        loading.addEventListener('transitionend', (event) => {
+            if (event.propertyName === 'opacity') done();
+        });
+        window.setTimeout(done, 280);
     }
 
     updateTimestamp() {

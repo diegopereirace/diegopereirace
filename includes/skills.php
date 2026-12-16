@@ -1,5 +1,5 @@
 
-<section id="skills" class="py-20 bg-slate-950 border-t border-slate-800" aria-labelledby="skills-heading">
+<section id="skills" class="reveal-on-scroll py-20 bg-slate-950 border-t border-slate-800" aria-labelledby="skills-heading">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-16">
             <h2 id="skills-heading" class="text-gold-metallic font-bold tracking-wide uppercase mb-2">Tecnologias</h2>
@@ -14,8 +14,8 @@
             <div class="skills-track -mx-4 sm:-mx-6 md:mx-0 md:grid md:grid-cols-2 lg:grid-cols-4 md:gap-6" data-skills-track>
                 <?php foreach ($skills as $index => $skill): ?>
                     <div class="skills-slide<?php echo $index === 0 ? ' is-active' : ''; ?>" data-skills-slide>
-                        <div class="skills-card h-full bg-slate-800/50 rounded-xl p-6 border border-slate-700 md:hover:border-gold-main/50 transition-colors duration-300 group">
-                            <div class="w-12 h-12 bg-slate-900 rounded-lg flex items-center justify-center mb-4 border border-slate-700 group-hover:border-gold-main/30">
+                        <div class="skills-card surface-lift reveal-on-scroll h-full bg-slate-800/50 rounded-xl p-6 border border-slate-700 group" tabindex="0">
+                            <div class="w-12 h-12 bg-slate-900 rounded-lg flex items-center justify-center mb-4 border border-slate-700 group-hover:border-gold-main/30 group-focus-visible:border-gold-main/30">
                                 <?php echo icon($skill['icon'], 'class="text-gold-main"'); ?>
                             </div>
                             <h4 class="text-xl font-bold text-white mb-4"><?php echo htmlspecialchars($skill['category'], ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?></h4>

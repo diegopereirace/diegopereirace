@@ -68,10 +68,15 @@
                             $isPrimary = !empty($link['primary']);
                         ?>
                         <a href="<?php echo htmlspecialchars($href, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>"
-                           class="<?php echo $isPrimary
-                               ? 'text-accent-green font-bold transition-colors text-sm uppercase tracking-wide'
-                               : 'text-slate-300 hover:text-gold-main font-medium transition-colors text-sm uppercase tracking-wide'; ?>"<?php if ($isExternal): ?> target="_blank" rel="noopener noreferrer"<?php endif; ?>>
+                           class="<?php echo $isExternal
+                               ? 'inline-flex items-center gap-1.5 text-slate-300 hover:text-gold-main font-medium transition-colors text-sm uppercase tracking-wide'
+                               : ($isPrimary
+                                   ? 'text-accent-green font-bold transition-colors text-sm uppercase tracking-wide'
+                                   : 'text-slate-300 hover:text-gold-main font-medium transition-colors text-sm uppercase tracking-wide'); ?>"<?php if ($isExternal): ?> target="_blank" rel="noopener noreferrer" aria-label="<?php echo htmlspecialchars($name . ' (abre em nova aba)', ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>"<?php endif; ?>>
                             <?php echo htmlspecialchars($name, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>
+                            <?php if ($isExternal): ?>
+                                <?php echo icon('external-link', 'class="w-3.5 h-3.5 shrink-0"'); ?>
+                            <?php endif; ?>
                         </a>
                     <?php endif; ?>
                 <?php endforeach; ?>

@@ -68,7 +68,7 @@ $ogImage = 'https://diegopereirace.com.br/assets/imgs/og.jpg';
     
     <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/css/app.css?v=17">
+    <link rel="stylesheet" href="assets/css/app.css?v=19">
     <style>
         :root {
             --accent-green: #34d399;
@@ -303,7 +303,7 @@ $ogImage = 'https://diegopereirace.com.br/assets/imgs/og.jpg';
     
     <?php include 'includes/footer.php'; ?>
     
-    <script src="assets/js/code-generator.js?v=27" defer></script>
-    <script src="assets/js/main.js?v=22" defer></script>
+    <script src="assets/js/code-generator.js?v=28" defer></script>
+    <script src="assets/js/main.js?v=24" defer></script>
 </body>
 </html>

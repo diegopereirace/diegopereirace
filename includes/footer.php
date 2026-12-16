@@ -1,5 +1,5 @@
 
-<footer id="contact" class="bg-slate-800 py-12 border-t border-slate-700" role="contentinfo" aria-labelledby="footer-heading">
+<footer id="contact" class="reveal-on-scroll bg-slate-800 py-12 border-t border-slate-700" role="contentinfo" aria-labelledby="footer-heading">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col md:flex-row justify-between items-center">
             <div class="mb-6 md:mb-0">
@@ -14,13 +14,13 @@
             </div>
 
             <div class="flex space-x-6" aria-label="Links de redes sociais">
-                <a href="https://linkedin.com/in/diegopereirace" class="text-slate-400 hover:text-blue-400 transition-colors" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Diego Pereira">
+                <a href="https://linkedin.com/in/diegopereirace" class="contact-link text-slate-400 hover:text-blue-400" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Diego Pereira">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
                 </a>
-                <a href="mailto:atendimento@diegopereirace.com.br" class="text-slate-400 hover:text-red-400 transition-colors" aria-label="Enviar e-mail para Diego Pereira">
+                <a href="mailto:atendimento@diegopereirace.com.br" class="contact-link text-slate-400 hover:text-red-400" aria-label="Enviar e-mail para Diego Pereira">
                     <?php echo icon('mail', 'style="width: 24px; height: 24px;"'); ?>
                 </a>
-                <a href="https://wa.me/558591966144" class="text-slate-400 hover-accent-green transition-colors" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp de Diego Pereira">
+                <a href="https://wa.me/558591966144" class="contact-link text-slate-400 hover-accent-green" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp de Diego Pereira">
                     <?php echo icon('whatsapp', 'style="width: 24px; height: 24px;"'); ?>
                 </a>
             </div>
