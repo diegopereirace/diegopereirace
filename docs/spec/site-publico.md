@@ -51,7 +51,7 @@ A home envia description, keywords, canonical, Open Graph e Twitter Card. O tít
 - Header, main e footer têm papéis de banner, main e contentinfo.
 - Seções têm heading associado por `aria-labelledby`.
 - Menu, ícones funcionais e links externos têm nome acessível. Ícone decorativo sai com `aria-hidden="true"`.
-- `prefers-reduced-motion: reduce` desliga as animações do hero, o crossfade do terminal, a entrada de Sobre, Skills e Contato, a rolagem suave das âncoras e a contagem. O número final permanece no HTML antes de qualquer script. Com movimento permitido, Sobre, Skills e Contato entram na rolagem por opacidade e um deslocamento curto, no celular e no desktop. No celular cada bloco empilhado entra na sua vez e a faixa de Skills entra junta. No desktop as colunas entram também, e os cards, os princípios, os chips e os itens de entrega da mesma linha chegam em sequência. Sem suporte a essa entrada, ficam visíveis.
+- `prefers-reduced-motion: reduce` desliga as animações do hero, o crossfade do terminal, a entrada de Sobre, Skills e Contato, a rolagem suave das âncoras e a contagem. O número final permanece no HTML antes de qualquer script. Com movimento permitido, ao entrar na vista esses blocos ganham opacidade e sobem 12px em menos de um segundo, no celular e no desktop. O que já está na vista permanece visível, também ao mudar a largura. No celular cada bloco empilhado entra na sua vez e a faixa de Skills entra junta. No desktop os itens da mesma linha seguem em sequência, no ritmo das colunas daquela faixa. Sem o script, ficam visíveis.
 
 ## Critérios de aceite
 

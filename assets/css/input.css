@@ -203,81 +203,67 @@
 }
 
 /*
- * Reveal na rolagem da página. Repouso visível.
- * ponytail: no celular o card vive num trilho horizontal, então a faixa do
- * carrossel é que entra no scroll. O card em si não anima ali, senão o
- * view() prende na faixa e o texto some. No largo, a faixa não anima e os
- * itens da mesma linha entram em sequência pelo animation-range.
+ * Reveal na rolagem. Repouso visível.
+ * ponytail: a entrada é animation, não transition — senão o shorthand apaga
+ * o hover de .surface-lift. O atraso é o da linha visível (2, 3 ou 4 colunas).
+ * Sem script, no card do trilho ou na faixa larga, o conteúdo fica sólido.
  */
 .reveal-on-scroll {
   opacity: 1;
   translate: 0 0;
 }
 
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .reveal-on-scroll {
-      animation: reveal-rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 40%;
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-on-scroll.will-reveal {
+    opacity: 0;
+    translate: 0 12px;
+  }
+
+  .reveal-on-scroll.will-reveal.is-in {
+    animation: reveal-rise 720ms ease both;
+  }
+
+  @media (max-width: 767px) {
+    .skills-card.reveal-on-scroll.will-reveal {
+      opacity: 1;
+      translate: 0 0;
+      animation: none;
+    }
+  }
+
+  @media (min-width: 768px) {
+    [data-skills-carousel].reveal-on-scroll.will-reveal {
+      opacity: 1;
+      translate: 0 0;
+      animation: none;
     }
 
-    @media (max-width: 767px) {
-      .reveal-on-scroll {
-        animation-range: entry 0% entry 30%;
-      }
-
-      .skills-card.reveal-on-scroll {
-        animation: none;
-      }
+    .skills-track > .skills-slide:nth-child(2) .skills-card.reveal-on-scroll.will-reveal.is-in,
+    .skills-track > .skills-slide:nth-child(4) .skills-card.reveal-on-scroll.will-reveal.is-in,
+    .reveal-row.grid-cols-2 > .reveal-on-scroll.will-reveal.is-in:nth-child(2),
+    .reveal-row.grid-cols-2 > .reveal-on-scroll.will-reveal.is-in:nth-child(4),
+    #about .reveal-row > .reveal-on-scroll.will-reveal.is-in:nth-child(2),
+    #about .reveal-row > .reveal-on-scroll.will-reveal.is-in:nth-child(4),
+    #skills .reveal-row.grid-cols-1 > .reveal-on-scroll.will-reveal.is-in:nth-child(2) {
+      animation-delay: 120ms;
     }
 
-    @media (min-width: 768px) {
-      .reveal-on-scroll {
-        animation-range: entry 0% entry 65%;
-      }
+    #skills .reveal-row.grid-cols-1 > .reveal-on-scroll.will-reveal.is-in:nth-child(3) {
+      animation-delay: 240ms;
+    }
+  }
 
-      [data-skills-carousel].reveal-on-scroll {
-        animation: none;
-      }
-
-      .skills-track > .skills-slide:nth-child(1) .skills-card.reveal-on-scroll {
-        animation-range: entry 0% entry 50%;
-      }
-
-      .skills-track > .skills-slide:nth-child(2) .skills-card.reveal-on-scroll {
-        animation-range: entry 12% entry 62%;
-      }
-
-      .skills-track > .skills-slide:nth-child(3) .skills-card.reveal-on-scroll {
-        animation-range: entry 24% entry 74%;
-      }
-
-      .skills-track > .skills-slide:nth-child(4) .skills-card.reveal-on-scroll {
-        animation-range: entry 36% entry 86%;
-      }
-
-      .reveal-row > .reveal-on-scroll:nth-child(1) {
-        animation-range: entry 0% entry 50%;
-      }
-
-      .reveal-row > .reveal-on-scroll:nth-child(2) {
-        animation-range: entry 12% entry 62%;
-      }
-
-      .reveal-row > .reveal-on-scroll:nth-child(3) {
-        animation-range: entry 24% entry 74%;
-      }
-
-      .reveal-row > .reveal-on-scroll:nth-child(4) {
-        animation-range: entry 36% entry 86%;
-      }
+  @media (min-width: 1024px) {
+    .skills-track > .skills-slide:nth-child(3) .skills-card.reveal-on-scroll.will-reveal.is-in {
+      animation-delay: 240ms;
     }
 
-    @media (min-width: 1024px) {
-      #about .order-1.reveal-on-scroll {
-        animation-range: entry 16% entry 70%;
-      }
+    .skills-track > .skills-slide:nth-child(4) .skills-card.reveal-on-scroll.will-reveal.is-in {
+      animation-delay: 360ms;
+    }
+
+    #about .order-1.reveal-on-scroll.will-reveal.is-in {
+      animation-delay: 160ms;
     }
   }
 }
@@ -285,7 +271,7 @@
 @keyframes reveal-rise {
   from {
     opacity: 0;
-    translate: 0 10px;
+    translate: 0 12px;
   }
   to {
     opacity: 1;
@@ -342,6 +328,13 @@
   #code-content.is-entering,
   .reveal-on-scroll {
     animation: none;
+  }
+
+  .reveal-on-scroll,
+  .reveal-on-scroll.will-reveal {
+    opacity: 1;
+    translate: 0 0;
+    transition: none;
   }
 
   .surface-lift:hover,

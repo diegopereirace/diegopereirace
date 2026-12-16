@@ -4,7 +4,8 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "build:css": "tailwindcss -i ./assets/css/input.css -o ./assets/css/app.css --minify"
+    "build:css": "tailwindcss -i ./assets/css/input.css -o ./assets/css/app.css --minify",
+    "check:reveal": "node scripts/check-reveal-plays.mjs"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.5",

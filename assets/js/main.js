@@ -400,6 +400,94 @@ function bindSkillsCarousel() {
 }
 
 bindSkillsCarousel();
+bindScrollReveal();
+
+function revealPlays(kind, narrow) {
+    if (narrow) return kind !== 'card';
+    return kind !== 'band';
+}
+
+function assertRevealPlays() {
+    const cases = [
+        ['card', true, false],
+        ['band', true, true],
+        ['block', true, true],
+        ['card', false, true],
+        ['band', false, false],
+        ['block', false, true],
+    ];
+    cases.forEach(([kind, narrow, expected]) => {
+        if (revealPlays(kind, narrow) !== expected) {
+            throw new Error('revealPlays(' + kind + ', ' + narrow + ')');
+        }
+    });
+}
+
+function bindScrollReveal() {
+    assertRevealPlays();
+    const nodes = [...document.querySelectorAll('.reveal-on-scroll')];
+    if (!nodes.length || !('IntersectionObserver' in window)) return;
+
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const narrow = window.matchMedia('(max-width: 767px)');
+    const kindOf = (el) => {
+        if (el.classList.contains('skills-card')) return 'card';
+        if (el.hasAttribute('data-skills-carousel')) return 'band';
+        return 'block';
+    };
+    const finish = (el) => {
+        el.dataset.revealed = '1';
+        el.classList.add('is-in');
+    };
+    const showAll = () => {
+        nodes.forEach((el) => {
+            el.classList.remove('will-reveal');
+            finish(el);
+        });
+    };
+
+    if (reduce.matches) return;
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            finish(entry.target);
+            observer.unobserve(entry.target);
+        });
+    }, { threshold: 0 });
+
+    const arm = (el) => {
+        if (el.dataset.revealed === '1') {
+            el.classList.remove('will-reveal');
+            el.classList.add('is-in');
+            return;
+        }
+        el.classList.remove('will-reveal');
+        if (!revealPlays(kindOf(el), narrow.matches)) {
+            el.classList.add('is-in');
+            return;
+        }
+        const box = el.getBoundingClientRect();
+        if (box.top < window.innerHeight && box.bottom > 0) {
+            finish(el);
+            return;
+        }
+        el.classList.remove('is-in');
+        el.classList.add('will-reveal');
+        observer.observe(el);
+    };
+
+    nodes.forEach(arm);
+
+    reduce.addEventListener('change', () => {
+        if (reduce.matches) showAll();
+    });
+
+    narrow.addEventListener('change', () => {
+        observer.disconnect();
+        nodes.forEach(arm);
+    });
+}
 
 // Smooth scroll. Com movimento reduzido o salto é imediato.
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
