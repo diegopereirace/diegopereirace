@@ -34,15 +34,15 @@ Quando `mod_expires` e `mod_headers` estão ativos:
 
 `mod_deflate` comprime HTML, CSS, JS, JSON e SVG quando o módulo existe.
 
-A query `?v=` é o invalidação manual junto com `CACHE_VERSION` do service worker. Os dois hoje apontam a mesma geração de `main.js` e `app.css` (`main.js?v=21`, `app.css?v=17`, cache `diego-pereira-v1.0.16`).
+A query `?v=` é o invalidação manual junto com `CACHE_VERSION` do service worker. Os dois hoje apontam a mesma geração de `main.js` e `app.css` (`main.js?v=22`, `code-generator.js?v=18`, `app.css?v=17`, cache `diego-pereira-v1.0.19`).
 
 ## Service worker
 
 Registro só em HTTPS, `localhost`, `127.0.0.1`, host contendo `.ddev.site` ou `.local`, e só depois do gatilho adiado.
 
-Precache: logos PNG, WebP e AVIF, `main.js?v=21`, `app.css?v=17`, Fraunces e Source Sans 3. Instalação usa `skipWaiting`. Ativação apaga caches `portfolio-*` antigos e faz `clients.claim()`.
+Precache: logos PNG, WebP e AVIF, `main.js?v=22`, `code-generator.js?v=18`, `app.css?v=17`, Fraunces e Source Sans 3. Instalação usa `skipWaiting`. Ativação apaga caches `portfolio-*` antigos e faz `clients.claim()`.
 
-Mesma origem: estático em cache first; `.html`, `.php` e `/api/` em network first; o restante stale while revalidate. Outra origem não é interceptada.
+Mesma origem e só GET: estático em cache first; `.html`, `.php` e `/api/` em network first; o restante stale while revalidate. Outra origem e qualquer método que não seja GET não são interceptados.
 
 `manifest.json`: nome curto `DiegoPereira{dev}`, `start_url` `/`, `display` `standalone`, `lang` `pt-BR`.
 

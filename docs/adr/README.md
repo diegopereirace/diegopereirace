@@ -15,5 +15,6 @@ Registro retrospectivo. Cada ADR descreve uma decisão que o código já aplica.
 | [0009](0009-menu-capaz-de-submenu.md) | O menu sabe renderizar submenu; a config atual é plana | Aceito |
 | [0010](0010-descoberta-para-agentes.md) | Agentes leem `llms.txt` e `ard.json`, com 404 se o arquivo sumir | Aceito |
 | [0011](0011-terminal-sem-snippet-fixo.md) | O terminal abre na animação, sem snippet fixo | Aceito |
+| [0012](0012-gerador-comeca-no-parse.md) | O gerador do hero começa no parse | Aceito |
 
 Formato: contexto, decisão, consequências, evidência no código. Uma decisão nova entra como o próximo número. Não reescrever um ADR aceito; substituir com outro ADR que aponte o anterior.

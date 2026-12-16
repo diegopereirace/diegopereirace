@@ -15,17 +15,13 @@ class CodeGenerator {
             typescript: 'Exemplo em TypeScript'
         };
         this.quotaCooldownKey = 'diego_code_gen_quota_until';
+        this.requestTimeoutMs = 9000;
 
         this.init();
     }
 
     init() {
-        const start = () => this.generateCode();
-        if (document.readyState === 'complete') {
-            start();
-            return;
-        }
-        window.addEventListener('load', start, { once: true });
+        this.generateCode();
     }
 
     async generateCode() {
@@ -214,6 +210,9 @@ class CodeGenerator {
     }
 
     isRecoverableApiError(error) {
+        if (error?.name === 'AbortError' || error?.name === 'TimeoutError') {
+            return true;
+        }
         const message = error?.message || '';
         return /403|401|503|502|429|permission denied|not configured|suspended|quota|rate limit|too many requests|exceeded your current quota/i.test(message);
     }
@@ -244,6 +243,7 @@ class CodeGenerator {
         try {
             const response = await fetch('/generate-code.php', {
                 method: 'POST',
+                priority: 'high',
                 headers: {
                     'Content-Type': 'application/json',
                 },
@@ -251,6 +251,7 @@ class CodeGenerator {
                     prompt,
                     model: endpoint,
                 }),
+                signal: this.requestSignal(this.requestTimeoutMs),
             });
 
             const data = await response.json().catch(() => ({}));
@@ -281,9 +282,20 @@ class CodeGenerator {
                 
             return code;
         } catch (error) {
-            console.error(`Erro na chamada da API (${endpoint}):`, error);
+            if (error?.name !== 'AbortError' && error?.name !== 'TimeoutError') {
+                console.error(`Erro na chamada da API (${endpoint}):`, error);
+            }
             throw error;
         }
+    }
+
+    requestSignal(ms) {
+        if (typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function') {
+            return AbortSignal.timeout(ms);
+        }
+        const controller = new AbortController();
+        setTimeout(() => controller.abort(), ms);
+        return controller.signal;
     }
 
     sanitizePHPCode(code) {

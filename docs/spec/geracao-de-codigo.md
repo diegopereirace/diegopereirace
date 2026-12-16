@@ -1,8 +1,8 @@
 # SPEC: Terminal do hero e geração de código
 
 - **Status:** Vigente
-- **Data:** 2026-12-14
-- **ADRs:** [0004](../adr/0004-gemini-so-no-servidor.md), [0005](../adr/0005-trabalho-adiado-no-cliente.md), [0011](../adr/0011-terminal-sem-snippet-fixo.md)
+- **Data:** 2026-12-16
+- **ADRs:** [0004](../adr/0004-gemini-so-no-servidor.md), [0005](../adr/0005-trabalho-adiado-no-cliente.md), [0011](../adr/0011-terminal-sem-snippet-fixo.md), [0012](../adr/0012-gerador-comeca-no-parse.md)
 
 ## Objetivo
 
@@ -14,9 +14,9 @@ O hero mostra um cartão no formato de terminal. A primeira pintura é a animaç
 
 ## Quando a geração começa
 
-`main.js` injeta `assets/js/code-generator.js` no primeiro pointerdown, keydown, scroll acima de 40px, ou aos 15 segundos. O gerador então sorteia `php`, `python` ou `typescript`, troca o nome no chrome para `Exemplo em PHP`, `Exemplo em Python` ou `Exemplo em TypeScript`, e chama o proxy.
+`index.php` inclui `assets/js/code-generator.js` com `defer`, antes de `main.js`. Assim que o script executa, o gerador sorteia `php`, `python` ou `typescript`, troca o nome no chrome para `Exemplo em PHP`, `Exemplo em Python` ou `Exemplo em TypeScript`, e chama o proxy. Não espera o evento `load`, clique nem rolagem. Analytics e o service worker continuam no gatilho adiado de [0005](../adr/0005-trabalho-adiado-no-cliente.md).
 
-A animação sai quando entra o texto da IA, o fallback ou a mensagem de erro.
+A animação sai quando entra o texto da IA, o fallback ou a mensagem de erro. Se o POST passa de 9 segundos, o browser aborta e entra o reserva local.
 
 Se `sessionStorage` tiver `diego_code_gen_quota_until` no futuro, não chama a rede e troca a animação pelo código local de reserva.
 
@@ -45,14 +45,14 @@ Respostas:
 | Texto vazio ou bloqueado | 502 | `{ "error": "Empty response from API", "reason" }` |
 | Sucesso | 200 | `{ "text" }` |
 
-A chave vai no header `x-goog-api-key` da chamada servidor a servidor. O timeout é 30 segundos. O corpo não inclui a chave.
+A chave vai no header `x-goog-api-key` da chamada servidor a servidor. O PHP fala com o Google por cURL e espera 5 segundos, uma vez. Para `models/gemini-2.5-flash` o corpo pede `thinkingBudget` 0 e no máximo 1024 tokens de saída. O browser aborta aos 9 segundos. O corpo não inclui a chave.
 
 ## O que o browser faz com `text`
 
 - Remove cercas Markdown.
 - Em PHP, normaliza `$` colado ao nome e recusa `$` seguido de espaço ou dígito. Código que falha nessa checagem não entra no cartão.
 - Sucesso mostra o texto e a marca “Fonte: IA”.
-- Erro recuperável (401, 403, 429, 502, 503, quota, chave ausente) mostra o fallback local.
+- Erro recuperável (401, 403, 429, 502, 503, quota, chave ausente, abort em 9 segundos) mostra o fallback local.
 - Quota (429) grava cooldown em `sessionStorage`. O tempo vem do texto “retry in Ns” quando a mensagem traz isso; senão, 60 segundos, com piso de 20.
 - Erro de modelo (404, 429, “not found”) avança para o próximo item da lista de modelos.
 
@@ -68,6 +68,7 @@ O prompt pede um exemplo curto em tom de piada sobre vibecode, em português fal
 6. A resposta de sucesso não contém a chave.
 7. Nenhuma request do browser para `generativelanguage.googleapis.com` é necessária para o cartão funcionar. A CSP não libera essa origem em `connect-src`.
 8. Ao terminar o pedido, a animação sai e o cartão mostra o código da IA ou o fallback.
+9. Sem clique e sem rolagem, o POST sai depois do parse. A animação não espera o gatilho de 15 segundos do analytics.
 
 ## Fora de escopo
 

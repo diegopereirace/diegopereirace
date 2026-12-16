@@ -50,28 +50,23 @@ if ($apiKey === '') {
 
 $url = 'https://generativelanguage.googleapis.com/v1beta/' . $model . ':generateContent';
 
+$generationConfig = [
+    'maxOutputTokens' => 1024,
+];
+
+// 2.5 Flash pensa antes de responder. Um snippet de 12 linhas não precisa disso.
+if (str_contains($model, '2.5-flash')) {
+    $generationConfig['thinkingConfig'] = ['thinkingBudget' => 0];
+}
+
 $requestBody = json_encode([
     'contents' => [[
         'parts' => [['text' => $prompt]],
     ]],
+    'generationConfig' => $generationConfig,
 ]);
 
-$context = stream_context_create([
-    'http' => [
-        'method' => 'POST',
-        'header' => "Content-Type: application/json\r\nx-goog-api-key: {$apiKey}\r\n",
-        'content' => $requestBody,
-        'timeout' => 30,
-        'ignore_errors' => true,
-    ],
-]);
-
-$response = @file_get_contents($url, false, $context);
-$statusCode = 502;
-
-if (isset($http_response_header[0]) && preg_match('/\s(\d{3})\s/', $http_response_header[0], $matches)) {
-    $statusCode = (int) $matches[1];
-}
+[$response, $statusCode] = geminiPost($url, $requestBody, $apiKey);
 
 if ($response === false) {
     http_response_code(502);
@@ -80,6 +75,12 @@ if ($response === false) {
 }
 
 $data = json_decode($response, true);
+
+if (!is_array($data)) {
+    http_response_code(502);
+    echo json_encode(['error' => 'Upstream request failed']);
+    exit;
+}
 
 if ($statusCode >= 400) {
     http_response_code($statusCode);
@@ -90,7 +91,17 @@ if ($statusCode >= 400) {
     exit;
 }
 
-$text = $data['candidates'][0]['content']['parts'][0]['text'] ?? '';
+$text = '';
+foreach ($data['candidates'][0]['content']['parts'] ?? [] as $part) {
+    if (!is_array($part) || !empty($part['thought'])) {
+        continue;
+    }
+    $partText = (string) ($part['text'] ?? '');
+    if ($partText !== '') {
+        $text = $partText;
+        break;
+    }
+}
 
 if ($text === '') {
     $blockReason = $data['candidates'][0]['finishReason'] ?? ($data['promptFeedback']['blockReason'] ?? 'unknown');
@@ -100,3 +111,46 @@ if ($text === '') {
 }
 
 echo json_encode(['text' => $text]);
+
+function geminiPost(string $url, string $body, string $apiKey): array
+{
+    if (!function_exists('curl_init')) {
+        $context = stream_context_create([
+            'http' => [
+                'method' => 'POST',
+                'header' => "Content-Type: application/json\r\nx-goog-api-key: {$apiKey}\r\n",
+                'content' => $body,
+                'timeout' => 5,
+                'ignore_errors' => true,
+            ],
+        ]);
+        $raw = @file_get_contents($url, false, $context);
+        $statusCode = 502;
+        if (isset($http_response_header[0]) && preg_match('/\s(\d{3})\s/', $http_response_header[0], $statusMatch)) {
+            $statusCode = (int) $statusMatch[1];
+        }
+        return [$raw === false ? false : $raw, $statusCode];
+    }
+
+    $ch = curl_init($url);
+    curl_setopt_array($ch, [
+        CURLOPT_POST => true,
+        CURLOPT_POSTFIELDS => $body,
+        CURLOPT_HTTPHEADER => [
+            'Content-Type: application/json',
+            'x-goog-api-key: ' . $apiKey,
+        ],
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_CONNECTTIMEOUT => 2,
+        CURLOPT_TIMEOUT => 5,
+    ]);
+    $raw = curl_exec($ch);
+    $statusCode = (int) curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+    curl_close($ch);
+
+    if ($raw === false || $statusCode === 0) {
+        return [false, 502];
+    }
+
+    return [$raw, $statusCode];
+}

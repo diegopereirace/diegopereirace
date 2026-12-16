@@ -2,7 +2,7 @@
 
 Fonte única do que o site promete e do que uma alteração importante precisa respeitar ou reescrever aqui. A SPEC descreve o comportamento observado. O ADR registra a decisão técnica. Esta página é a regra.
 
-Data de referência: 2026-12-14.
+Data de referência: 2026-12-16.
 
 ## Como atualizar
 
@@ -74,10 +74,10 @@ Submenu só aparece quando `getNavLinks()` enviar `children`. A feature `specs/0
 
 ### RN-007 O terminal mostra código mesmo sem IA
 
-O cartão abre na animação de carregamento, sem snippet fixo. O código entra quando a IA responde ou quando entra o reserva local. Sem JavaScript, a animação permanece. Se o proxy falhar ou a cota estourar, a animação sai e entra o código local de reserva. Cota já em cooldown troca para o reserva assim que o gerador roda. O exemplo pedido ao modelo é curto, em português, sem nome de cliente e sem usar a carreira como assunto.
+O cartão abre na animação de carregamento, sem snippet fixo. O pedido à IA começa assim que o HTML foi lido, sem esperar clique ou rolagem. O código entra quando a IA responde ou quando entra o reserva local. Sem JavaScript, a animação permanece. Se o proxy falhar, a resposta não chegar a tempo ou a cota estourar, a animação sai e entra o código local de reserva. Cota já em cooldown troca para o reserva assim que o gerador roda. O exemplo pedido ao modelo é curto, em português, sem nome de cliente e sem usar a carreira como assunto.
 
 - SPEC: [geracao-de-codigo.md](spec/geracao-de-codigo.md)
-- ADR: [0005](adr/0005-trabalho-adiado-no-cliente.md), [0011](adr/0011-terminal-sem-snippet-fixo.md)
+- ADR: [0005](adr/0005-trabalho-adiado-no-cliente.md), [0011](adr/0011-terminal-sem-snippet-fixo.md), [0012](adr/0012-gerador-comeca-no-parse.md)
 
 ### RN-008 O que um agente externo pode afirmar
 

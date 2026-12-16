@@ -416,13 +416,6 @@ function registerServiceWorker() {
         });
 }
 
-function loadCodeGenerator() {
-    const script = document.createElement('script');
-    script.src = 'assets/js/code-generator.js?v=15';
-    script.async = true;
-    document.body.appendChild(script);
-}
-
 function loadAnalytics() {
     window.dataLayer = window.dataLayer || [];
     function gtag() { window.dataLayer.push(arguments); }
@@ -439,7 +432,6 @@ function runDeferredWork() {
     if (runDeferredWork.started) return;
     runDeferredWork.started = true;
     loadAnalytics();
-    loadCodeGenerator();
     registerServiceWorker();
 }
 
