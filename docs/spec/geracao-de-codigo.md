@@ -52,11 +52,12 @@ A chave vai no header `x-goog-api-key` da chamada servidor a servidor. O PHP fal
 - Remove cercas Markdown.
 - Em PHP, normaliza `$` colado ao nome e recusa `$` seguido de espaço ou dígito. Código que falha nessa checagem não entra no cartão.
 - Sucesso mostra o texto e a marca “Fonte: IA”.
+- Snippet sem `return`, com parênteses ou chaves abertos, ou com grosseria, não entra no cartão. O browser trata como falha recuperável e mostra o reserva.
 - Erro recuperável (401, 403, 429, 502, 503, quota, chave ausente, abort em 12 segundos) mostra o fallback local.
 - Quota (429) grava cooldown em `sessionStorage`. O tempo vem do texto “retry in Ns” quando a mensagem traz isso; senão, 60 segundos, com piso de 20.
 - Erro de modelo (404, 429, “not found”) avança para o próximo item da lista de modelos.
 
-O prompt pede um exemplo curto, na linguagem sorteada, em tom de piada sobre vibecode, em português falado, sem nome de cliente e sem aula. A graça cabe na frase e pode aparecer na estrutura (tipo, `match`, validador, prop padrão). A carreira do dono do site não é o assunto da piada, e o snippet não leva anos de experiência nem lista de stack.
+O prompt sorteia uma cena por visita e pede um exemplo curto, na linguagem sorteada, em português falado. A cena vem do cotidiano e do momento (pix, áudio, senha, fim de ano, call, legenda, entrega, comida), com humor que se lê em voz alta e uma estrutura que muda com a cena (tipo, `match`, validador, prop padrão, dado que entra e não muda o resultado). Sem nome de cliente, sem aula e sem usar a carreira como assunto. O snippet não leva anos de experiência nem lista de stack. A visita seguinte pede outra cena, para o cartão não repetir a mesma piada. O reserva local também alterna cenas, e não repete a anterior na mesma aba.
 
 ## Critérios de aceite
 

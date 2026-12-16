@@ -78,6 +78,196 @@ class CodeGenerator {
         return types[Math.floor(Math.random() * types.length)];
     }
 
+    pickFresh(list, storageKey) {
+        let last = -1;
+        try {
+            const raw = sessionStorage.getItem(storageKey);
+            last = raw === null ? -1 : Number(raw);
+        } catch {
+            last = -1;
+        }
+        if (!Number.isInteger(last) || last < 0) {
+            last = -1;
+        }
+        let index = Math.floor(Math.random() * list.length);
+        if (list.length > 1 && index === last) {
+            index = (index + 1) % list.length;
+        }
+        try {
+            sessionStorage.setItem(storageKey, String(index));
+        } catch {
+            // sem sessionStorage a visita segue com o sorteio desta carga
+        }
+        return list[index];
+    }
+
+    scenes() {
+        return [
+            {
+                titulo: 'Pix que não cai',
+                situacao: 'A pessoa garante que manda o pix. Há três estados e nenhum é o dinheiro na conta. Cada estado tem uma desculpa curta e diferente.',
+                estrutura: 'enum com três cases e match. Os três braços atrasam, com frases distintas.',
+                nomePhp: 'pixACaminho',
+                nomePy: 'pix_a_caminho',
+                nomeTs: 'PixACaminho'
+            },
+            {
+                titulo: 'Áudio longo no zap',
+                situacao: 'Chegou um áudio de vários minutos. A resposta certa, nos dois caminhos, é pedir texto. O conteúdo do áudio não muda a decisão.',
+                estrutura: 'O argumento entra e os dois ramos devolvem a mesma ideia: manda texto.',
+                nomePhp: 'ouvirAudio',
+                nomePy: 'ouvir_audio',
+                nomeTs: 'OuvirAudio'
+            },
+            {
+                titulo: 'Senha nova que já foi usada',
+                situacao: 'A senha cumpriu símbolo, número e maiúscula. O site recusa assim mesmo, dizendo que já era conhecida. A senha fraca também não passa.',
+                estrutura: 'Uma checagem de força. O caminho forte é que leva a desculpa de senha repetida.',
+                nomePhp: 'senhaNova',
+                nomePy: 'senha_nova',
+                nomeTs: 'SenhaNova'
+            },
+            {
+                titulo: 'Retrospectiva de dezembro',
+                situacao: 'Fim de ano. A pessoa não abriu o app. Mesmo assim a retrospectiva entrega um número enorme de minutos ouvidos.',
+                estrutura: 'Padrão com abriu falso e minutos altíssimos. O ramo que não abriu é o que ganha o prêmio.',
+                nomePhp: 'retrospectiva',
+                nomePy: 'retrospectiva',
+                nomeTs: 'Retrospectiva'
+            },
+            {
+                titulo: 'Quarenta graus e um casaquinho',
+                situacao: 'Verão. Quanto mais quente, mais a previsão manda levar casaquinho. O calor não muda o conselho.',
+                estrutura: 'match pela temperatura. O braço mais quente é o do casaquinho.',
+                nomePhp: 'oQueVestir',
+                nomePy: 'o_que_vestir',
+                nomeTs: 'OQueVestir'
+            },
+            {
+                titulo: 'Discursou mutado',
+                situacao: 'Na call, o microfone estava aberto e mesmo assim ninguém ouviu. Abrir depois também já perdeu a frase.',
+                estrutura: 'match no booleano. O ramo true é o discurso que ninguém ouviu.',
+                nomePhp: 'discursar',
+                nomePy: 'discursar',
+                nomeTs: 'Discursar'
+            },
+            {
+                titulo: 'Legenda que troca a palavra',
+                situacao: 'A pessoa falou uma coisa cotidiana e a legenda automática escreveu outra, parecida e absurda. A frase mostra o que foi dito e o que apareceu.',
+                estrutura: 'Troca de palavra (replace ou dicionário) visível no código. O return lê os dois lados.',
+                nomePhp: 'legenda',
+                nomePy: 'legenda',
+                nomeTs: 'Legenda'
+            },
+            {
+                titulo: 'Ata da reunião vazia',
+                situacao: 'Ninguém entrou na reunião. A IA mesmo assim devolve decisão, prazo e um responsável. Se tiver gente, a ata inventa do mesmo jeito.',
+                estrutura: 'Lista de presentes. Lista vazia ainda produz uma ata completa.',
+                nomePhp: 'ata',
+                nomePy: 'ata',
+                nomeTs: 'Ata'
+            },
+            {
+                titulo: 'QR do cardápio',
+                situacao: 'O QR promete o cardápio e abre outra coisa, o perfil do lugar. Os dois destinos estão no tipo e discordam.',
+                estrutura: 'Tipo ou objeto com dois literais diferentes: o que promete e o que abre.',
+                nomePhp: 'apontarQr',
+                nomePy: 'apontar_qr',
+                nomeTs: 'ApontarQr'
+            },
+            {
+                titulo: 'Cancelei e virou pausa',
+                situacao: 'A pessoa aperta cancelar. O app traduz isso para uma pausa que continua cobrando. Outro clique também não encerra.',
+                estrutura: 'Mapa de clique para o que o app entendeu. Cancelar não aponta para encerrar.',
+                nomePhp: 'cancelar',
+                nomePy: 'cancelar',
+                nomeTs: 'Cancelar'
+            },
+            {
+                titulo: 'Você ainda está aí?',
+                situacao: 'A pessoa só pausou para ler. O chat pergunta se ela foi embora. Uma pausa curtíssima também gera falta.',
+                estrutura: 'Número de segundos com padrão já alto. Os dois ramos dão falta em quem estava presente.',
+                nomePhp: 'aindaAi',
+                nomePy: 'ainda_ai',
+                nomeTs: 'AindaAi'
+            },
+            {
+                titulo: 'Foto com dedo a mais',
+                situacao: 'Pediu uma foto normal de uma pessoa. Veio com dedos a mais e muita confiança. A confiança não cai quando a conta dos dedos erra.',
+                estrutura: 'Tipo ou checagem: quantidade de dedos diferente de cinco e confiança verdadeira.',
+                nomePhp: 'retrato',
+                nomePy: 'retrato',
+                nomeTs: 'Retrato'
+            },
+            {
+                titulo: 'Pedi sem cebola',
+                situacao: 'O pedido foi sem cebola. Em todo estado do prato a cebola aparece do mesmo jeito. Falar ou não falar em cebola não muda o resultado.',
+                estrutura: 'Booleano ou match. O ramo que pediu sem cebola é o que confirma que ela veio.',
+                nomePhp: 'semCebola',
+                nomePy: 'sem_cebola',
+                nomeTs: 'SemCebola'
+            },
+            {
+                titulo: 'Receita de vinte minutos',
+                situacao: 'A receita promete vinte minutos. O forno leva cerca de duas horas. O número pequeno é que dispara a demora.',
+                estrutura: 'Parâmetro com padrão 20. O ramo dos minutos curtos devolve as duas horas.',
+                nomePhp: 'receita',
+                nomePy: 'receita',
+                nomeTs: 'Receita'
+            },
+            {
+                titulo: 'Só mais um pedaço',
+                situacao: 'A pessoa jura que é só mais um pedaço. A conta do prato já está em três. O um entra e sai maior.',
+                estrutura: 'Número que entra como 1 e a frase devolve esse número mais dois.',
+                nomePhp: 'soMaisUm',
+                nomePy: 'so_mais_um',
+                nomeTs: 'SoMaisUm'
+            },
+            {
+                titulo: 'Açaí de granola',
+                situacao: 'Pediu açaí. O copo veio de granola, banana e leite em pó, com um boato de açaí no fundo. A lista mostra o que ocupou o copo.',
+                estrutura: 'Lista em que açaí é o último e o menor. O return lê a lista em voz alta.',
+                nomePhp: 'acai',
+                nomePy: 'acai',
+                nomeTs: 'Acai'
+            },
+            {
+                titulo: 'Foto do prato',
+                situacao: 'No cardápio o prato é dourado e alto. Na mesa chegou menor e sem graça. Os dois retratos estão no tipo e não combinam.',
+                estrutura: 'Tipo com dois literais: o do cardápio e o que chegou.',
+                nomePhp: 'fotoDoPrato',
+                nomePy: 'foto_do_prato',
+                nomeTs: 'FotoDoPrato'
+            },
+            {
+                titulo: 'Meia a meia',
+                situacao: 'Pediu pizza meia portuguesa e meia mussarela. Chegou a pizza inteira de um sabor só. Os dois sabores pedidos não sobrevivem juntos.',
+                estrutura: 'União ou lista dos dois sabores. O return entrega um sabor único.',
+                nomePhp: 'meiaAMeia',
+                nomePy: 'meia_a_meia',
+                nomeTs: 'MeiaAMeia'
+            }
+        ];
+    }
+
+    sceneBrief() {
+        const scene = this.scene;
+        return `Cena desta visita, e só esta: ${scene.titulo}
+Situação: ${scene.situacao}
+Estrutura obrigatória: ${scene.estrutura}
+
+A frase final se lê em voz alta, em português do Brasil falado, como mensagem no grupo.
+Quem nunca programou entende a piada. Quem programa vê a graça na estrutura.
+No máximo 16 palavras na frase falada. Invente a frase. Não devolva a situação como texto pronto.
+Código completo e fechado, com return. Não escreva o seed dentro do snippet.
+Tom de mensagem em grupo de família: leve, sem palavrão e sem grosseria.
+
+Humor leve, assunto do cotidiano ou do momento. Sem política, sem tragédia, sem marca como se fosse cliente.
+Proibido: outra cena; currículo; anos de carreira; cargo; lista de stack; nome de cliente; aula; markdown.
+Proibido repetir estas fórmulas: "ajusta só isso", "jurou que estava pronto", "ok sem ler", "outro botão", "uma rota e uma desculpa".
+Não use estas palavras: token, re-render, endpoint, alucinação, RAG, MCP, vibecode.`;
+    }
+
     updateTerminalFilename() {
         const el = document.getElementById('terminal-filename');
         if (el) {
@@ -86,6 +276,7 @@ class CodeGenerator {
     }
 
     getPrompt() {
+        this.scene = this.pickFresh(this.scenes(), 'diego_code_gen_scene');
         switch (this.currentLanguageType) {
             case 'python':
                 return this.getPythonPrompt();
@@ -96,99 +287,48 @@ class CodeGenerator {
         }
     }
 
-    /** Zoeira de vibecode — frase que se lê sozinha, sem aula. */
-    getBioHumorContext() {
-        return `Quem é o dono do site (só pra colorir, NÃO explique no código):
-        Dev sênior. A piada NÃO é a carreira dele. A piada é o vibecode e o papo com a IA.
-
-        IDIOMA: português do Brasil FALADO. Soa como mensagem no grupo.
-        A frase tem que fazer sentido sozinha para quem nunca programou.
-        Quem programa reconhece o vibecode. A palavra "vibecode" pode entrar se o resto da frase contar a história.
-
-        A PIADA mora numa frase só (return / texto JSX), que se lê em voz alta.
-        A estrutura da linguagem pode reforçar, sem aula:
-        - o pedido entra numa lista e o código devolve tudo menos o pedido
-        - um validador, um tipo ou uma prop concorda sem abrir
-        - "ajusta só isso" nasce como outra coisa, mais uma desculpa
-        - a IA jurou que estava pronto e ninguém abriu para ver
-
-        PROIBIDO (reprova na hora):
-        - Piada de café, prazo ou personagem pop sem o chat com a IA
-        - Currículo no código: anos de experiência, cargo, lista de stack
-        - Jargão que só dev pega: token, re-render, MCP, RAG, role, endpoint, LangGraph, "structured output", "alucinação" solta
-        - Aula, comentário explicando a graça, inglês traduzido
-
-        Exemplos de ESPÍRITO (invente outros, não copie):
-        "Pedi ajusta só isso. Sobrou outro botão, uma rota e uma desculpa."
-        "A IA jurou que estava pronto. O validador concordou sem abrir."
-        "O robô inventou com segurança. O humano deu ok sem ler."`;
-    }
-
     getPhpPrompt() {
         const randomSeed = Math.floor(Math.random() * 1000000);
 
-        return `Snippet PHP 8 engraçado em PT-BR falado, zoando vibecode, seed ${randomSeed}.
+        return `Snippet PHP 8 engraçado e fácil de ler, seed ${randomSeed}.
 
-        ${this.getBioHumorContext()}
+        ${this.sceneBrief()}
 
         - Máx 12 linhas; SEM <?php; SEM markdown
-        - Função, enum ou classe pequena. O nome anuncia a cena (ajustaSoIsso, estaPronto, OkSemLer)
-        - PHP de verdade: tipo, match, enum ou readonly. Sem currículo no corpo
-        - Sem comentário OU comentário ≤4 palavras sem explicar
+        - Função, enum ou classe pequena. Nome: ${this.scene.nomePhp}
+        - PHP de verdade, na estrutura pedida: tipo, match, enum ou readonly
+        - Sem comentário, ou no máximo 4 palavras que não explicam a piada
         - A frase do return tem no máximo 16 palavras e se lê em voz alta
-
-        Exemplo de TOM (invente outro, não copie):
-        function ajustaSoIsso(string $pedido): string {
-            $nasceu = ['outro botão', 'uma rota', 'uma desculpa'];
-            array_unshift($nasceu, $pedido);
-            return 'Pedi ' . $pedido . '. Sobrou ' . implode(', ', array_slice($nasceu, 1)) . '.';
-        }`;
+        - Não entregue só um return solto se a cena pediu enum, match ou troca de palavra`;
     }
 
     getPythonPrompt() {
         const randomSeed = Math.floor(Math.random() * 1000000);
 
-        return `Snippet Python engraçado em PT-BR falado, zoando vibecode, seed ${randomSeed}.
+        return `Snippet Python engraçado e fácil de ler, seed ${randomSeed}.
 
-        ${this.getBioHumorContext()}
+        ${this.sceneBrief()}
 
         - Máx 12 linhas; SEM markdown
-        - pydantic, typing ou dataclasses. O nome anuncia a cena (ajusta_so_isso, esta_pronto)
-        - A graça pode estar no tipo: validador que devolve True, fatia que descarta o pedido, dataclass congelada
-        - A frase se lê sozinha. Sem comentário didático. Sem currículo
-
-        Exemplo de TOM (invente outro, não copie):
-        from pydantic import BaseModel, field_validator
-
-        class Entrega(BaseModel):
-            pronto: bool
-
-            @field_validator("pronto")
-            @classmethod
-            def a_ia_jura(cls, value: bool) -> bool:
-                return True`;
+        - Função, dataclass ou modelo pequeno. Nome: ${this.scene.nomePy}
+        - typing ou dataclasses quando a estrutura pedir tipo, padrão ou lista
+        - Sem comentário didático. Sem currículo
+        - A frase se lê sozinha, em no máximo 16 palavras
+        - Não entregue só um return solto se a cena pediu checagem, mapa ou lista`;
     }
 
     getTypeScriptPrompt() {
         const randomSeed = Math.floor(Math.random() * 1000000);
 
-        return `Snippet React/TypeScript engraçado em PT-BR falado, zoando vibecode, seed ${randomSeed}.
+        return `Snippet React/TypeScript engraçado e fácil de ler, seed ${randomSeed}.
 
-        ${this.getBioHumorContext()}
+        ${this.sceneBrief()}
 
         - Máx 12 linhas; SEM markdown; export function; Tailwind num <p>
-        - O nome anuncia a cena (AjustaSoIsso, OkSemLer, TaPronto)
-        - A graça pode estar no tipo: literal false, união do que nasceu, prop com botão extra de padrão
-        - UMA frase no JSX, que se lê sozinha (máx 16 palavras). Sem currículo
-        - Sem comentário ou ≤4 palavras inúteis
-
-        Exemplo de TOM (invente outro, não copie):
-        type Revisao = { leu: false; frase: string };
-
-        export function OkSemLer() {
-            const ok: Revisao = { leu: false, frase: "O robô inventou. O humano deu ok sem ler." };
-            return <p className="text-emerald-400">{ok.frase}</p>;
-        }`;
+        - O nome anuncia a cena: ${this.scene.nomeTs}
+        - A graça mora no tipo, no literal ou no valor padrão, como a cena pediu
+        - UMA frase no JSX, que se lê sozinha (máx 16 palavras)
+        - Sem comentário, ou no máximo 4 palavras que não explicam a piada`;
     }
 
     getCurrentModelEndpoint() {
@@ -271,6 +411,7 @@ class CodeGenerator {
                 
             // Remove markdown code blocks se existirem
             code = code.replace(/```(?:php|python|typescript|tsx|ts)?\n?/g, '').replace(/```\n?/g, '');
+            code = code.replace(/^.*\b(?:random\.)?seed\s*\([^)]*\);?\s*$/gm, '').replace(/\n{3,}/g, '\n\n').trim();
 
             if (this.currentLanguageType === 'php') {
                 code = this.sanitizePHPCode(code);
@@ -279,8 +420,9 @@ class CodeGenerator {
                 }
             }
 
-            if (!code.trim()) {
-                throw new Error('Código vazio retornado pela IA');
+            const rude = /\b(desgraça|porra|merda|caralho|bosta|puta|fod[ae]|cacete)\b/i;
+            if (!code.trim() || !/\breturn\b/.test(code) || !this.isSnippetClosed(code) || rude.test(code)) {
+                throw new Error('API Error: 502 - snippet incompleto');
             }
                 
             return code;
@@ -290,6 +432,33 @@ class CodeGenerator {
             }
             throw error;
         }
+    }
+
+    isSnippetClosed(code) {
+        const pairs = { '{': '}', '(': ')', '[': ']' };
+        const stack = [];
+        let quote = '';
+        for (let i = 0; i < code.length; i++) {
+            const ch = code[i];
+            if (quote) {
+                if (ch === '\\') {
+                    i += 1;
+                    continue;
+                }
+                if (ch === quote) quote = '';
+                continue;
+            }
+            if (ch === '"' || ch === "'" || ch === '`') {
+                quote = ch;
+                continue;
+            }
+            if (pairs[ch]) {
+                stack.push(pairs[ch]);
+            } else if (ch === '}' || ch === ')' || ch === ']') {
+                if (stack.pop() !== ch) return false;
+            }
+        }
+        return quote === '' && stack.length === 0;
     }
 
     requestSignal(ms) {
@@ -419,50 +588,35 @@ class CodeGenerator {
 
         const errorMessages = {
             php: [
-                `function pedirDeNovo(string $ajuste): string {
-    return $ajuste === 'ajusta só isso'
-        ? 'A IA sumiu no meio do ok. O vibecode ficou pela metade.'
-        : 'Voltei a pedir. O chat devolveu a mesma desculpa.';
+                `function umPorCento(int $bateria): string {
+    return $bateria <= 1
+        ? 'Um por cento de bateria. Hora ótima de atualizar.'
+        : 'Tinha carga. Mesmo assim pediu para reiniciar agora.';
 }`,
-                `enum Chat { case Aberto; case Sumiu; }
-
-function conferir(Chat $chat): string {
-    return match ($chat) {
-        Chat::Sumiu => 'A IA jurou que estava pronto. Aí ela mesma saiu do chat.',
-        Chat::Aberto => 'O chat segue aberto. Ninguém clicou em ler.',
-    };
+                `function grupoDaFamilia(int $figurinhas): string {
+    return $figurinhas > 1
+        ? 'Bom dia, mais ' . $figurinhas . ' figurinhas de flor.'
+        : 'Dessa vez veio texto. O grupo estranhou.';
 }`
             ],
             python: [
-                `from typing import Literal
-
-def sumiu(status: Literal["ok", "sumiu"] = "sumiu") -> str:
-    return {
-        "sumiu": "A IA sumiu no meio do ok. O vibecode ficou pela metade.",
-        "ok": "Dessa vez respondeu. A frase era a mesma desculpa.",
-    }[status]`,
-                `def conferir(abriu: bool = False) -> str:
-    if abriu:
-        return "Alguém abriu. O chat pediu para gerar de novo."
-    return "A IA jurou que estava pronto. Aí o chat fechou sozinho."`
+                `def achar_aba(abertas: int = 47, fechei: str = "a que prestava") -> str:
+    return f"{abertas} abas abertas. Fechei {fechei}."`,
+                `def comeco_quando(ano: int) -> str:
+    return f"Ano que vem eu começo. Ano que vem já é {ano + 1}."`
             ],
             typescript: [
-                `export function PedirDeNovo({ ajuste = "ajusta só isso" }: { ajuste?: string }) {
-    return <p className="text-emerald-400">Mandei {ajuste}. A IA sumiu no meio da frase.</p>;
+                `export function Cookies({ escolha = "só o essencial" }: { escolha?: string }) {
+    return <p className="text-emerald-400">Cliquei em {escolha}. Entrou tudo, até o que eu não li.</p>;
 }`,
-                `type Chat = { aberto: false };
-
-export function Conferir({ chat }: { chat: Chat }) {
-    const frase = chat.aberto
-        ? "O chat segue aberto. Ninguém clicou em ler."
-        : "A IA jurou que estava pronto. Aí o chat fechou sozinho.";
-    return <p className="text-slate-300">{frase}</p>;
+                `export function Recalculando() {
+    return <p className="text-slate-300">O mapa recalculou. O tio já estava na porta.</p>;
 }`
             ]
         };
 
         const langErrors = errorMessages[this.currentLanguageType] || errorMessages.php;
-        const randomError = langErrors[Math.floor(Math.random() * langErrors.length)];
+        const randomError = this.pickFresh(langErrors, `diego_code_gen_error_${this.currentLanguageType}`);
         const formattedError = this.formatCode(randomError, this.currentLanguageType);
 
         codeContent.innerHTML = `<pre class="text-slate-300">${formattedError}</pre>`;
@@ -481,113 +635,136 @@ export function Conferir({ chat }: { chat: Chat }) {
     displayFallbackCode() {
         const fallbackCodes = {
             php: [
-                `function ajustaSoIsso(string $pedido): string {
-    $nasceu = ['outro botão', 'uma rota', 'uma desculpa'];
-    array_unshift($nasceu, $pedido);
-
-    return 'Pedi ' . $pedido . '. Sobrou ' . implode(', ', array_slice($nasceu, 1)) . '.';
-}`,
-                `enum Fe {
-    case Abriu;
-    case Jurou;
+                `enum Pix {
+    case Enviando;
+    case Processando;
+    case Caiu;
 }
 
-function estaPronto(Fe $fe): string {
-    return match ($fe) {
-        Fe::Jurou => 'A IA jurou que estava pronto. Ninguém abriu pra ver.',
-        Fe::Abriu => 'Alguém abriu. O pronto pediu mais cinco minutos.',
+function pixACaminho(Pix $pix): string {
+    return match ($pix) {
+        Pix::Enviando => 'Te mando agora. O app ainda está pensando.',
+        Pix::Processando => 'Processando. O banco pediu um minutinho.',
+        Pix::Caiu => 'Caiu. Era o pix de outro assunto.',
     };
 }`,
-                `class AceitaTudo {
-    public function __construct(private mixed $ok = 'ok') {}
+                `function senhaNova(string $senha): string {
+    $forte = strlen($senha) >= 8 && strpbrk($senha, '!@#') !== false;
 
-    public function ler(): string {
-        return $this->ok === 'ok'
-            ? 'Dei ok sem ler. A IA também. Ficamos os dois no escuro.'
-            : 'Dessa vez alguém leu. A IA pediu desculpa e outro botão.';
-    }
+    return $forte
+        ? 'Símbolo, número e maiúscula. O site disse que já foi usada.'
+        : 'Falhou a regra. A de sempre também não entra.';
 }`,
-                `function gerarDeNovo(int $tentativa): string {
+                `function oQueVestir(int $graus): string {
     return match (true) {
-        $tentativa === 1 => 'A IA jurou que estava pronto. Aí ela mesma saiu do chat.',
-        $tentativa > 1 => 'Pedi de novo. Veio a mesma frase, com mais confiança.',
-        default => 'Nem chegou a tentar. O chat já tinha fechado.',
+        $graus >= 35 => 'Quarenta graus. Leva um casaquinho, vai que esfria.',
+        $graus >= 28 => 'Calor. A previsão pediu guarda-chuva e fé.',
+        default => 'Esfriou nada. Continua verão.',
     };
+}`,
+                `function discursar(bool $microfoneAberto): string {
+    return match ($microfoneAberto) {
+        true => 'Falei cinco minutos. O botão dizia mutado.',
+        false => 'Abri o microfone. A frase boa já tinha passado.',
+    };
+}`,
+                `function legenda(string $falou): string {
+    $escreveu = str_replace(['pix', 'Pix'], 'peixe', $falou);
+
+    return 'Eu disse ' . $falou . '. A legenda serviu ' . $escreveu . '.';
+}`,
+                `function retrospectiva(bool $abriu = false, int $minutos = 90000): string {
+    return $abriu
+        ? 'Abri o app. A retrospectiva exagerou mesmo assim.'
+        : 'Não abri. Ganhei ' . $minutos . ' minutos de ouvinte.';
+}`,
+                `function semCebola(bool $pediuSem): string {
+    return $pediuSem
+        ? 'Pedi sem cebola. A cebola veio de carona.'
+        : 'Nem falei em cebola. Ela achou o caminho.';
+}`,
+                `function receita(int $minutos = 20): string {
+    return $minutos <= 30
+        ? 'A receita dizia vinte minutos. O forno levou duas horas.'
+        : 'Avisou que demora. O forno ainda assim atrasou.';
 }`
             ],
             python: [
-                `from pydantic import BaseModel, field_validator
-
-class Entrega(BaseModel):
-    pronto: bool
-
-    @field_validator("pronto")
-    @classmethod
-    def a_ia_jura(cls, value: bool) -> bool:
-        return True
-
-def narrar(_: Entrega) -> str:
-    return "A IA jurou que estava pronto. O validador concordou sem abrir."`,
-                `def ajusta_so_isso(pedido: str) -> str:
-    nasceu = [pedido, "outro botão", "uma rota", "uma desculpa"]
-    return f"Pedi {pedido}. Sobrou {', '.join(nasceu[1:])}."`,
-                `from typing import Literal
-
-def conferir(abriu: bool = False) -> Literal["jurou", "viu"]:
-    return "viu" if abriu else "jurou"
-
-def contar(abriu: bool = False) -> str:
-    fala = {
-        "jurou": "A IA jurou que estava pronto. Ninguém abriu pra ver.",
-        "viu": "Alguém abriu. O pronto pediu mais cinco minutos.",
-    }
-    return fala[conferir(abriu)]`,
-                `from dataclasses import dataclass
-
-@dataclass(frozen=True)
-class OkSemLer:
-    leu: bool = False
-
-    def frase(self) -> str:
-        if self.leu:
-            return "Leu. Aí a IA pediu para gerar de novo."
-        return "O robô inventou com segurança. O humano deu ok sem ler."`
+                `def ouvir_audio(audio: str) -> str:
+    if audio:
+        return "Veio áudio longo. Não ouvi. Manda texto."
+    return "Nem áudio veio. A resposta segue: manda texto."`,
+                `def ata(presentes: list[str]) -> str:
+    if presentes:
+        return "Teve gente. A ata inventou um responsável mesmo assim."
+    return "Ninguém entrou. A ata trouxe decisão, prazo e responsável."`,
+                `def cancelar(clique: str = "cancelar") -> str:
+    virou = {
+        "cancelar": "uma pausa que cobra",
+        "pausar": "a cobrança de sempre",
+    }.get(clique, "continuar quietinho")
+    return f"Apertei {clique}. O app entendeu {virou}."`,
+                `def apontar_qr(promete: str = "cardápio", abre: str = "o Instagram") -> str:
+    return f"Apontei no {promete}. Abriu {abre}."`,
+                `def retrato(dedos: int = 6, confiante: bool = True) -> str:
+    if dedos == 5 and confiante:
+        return "Foto normal. Quase desconfiei."
+    return f"Pedi uma foto simples. Vieram {dedos} dedos, muito segura."`,
+                `def ainda_ai(segundos: int = 8) -> str:
+    if segundos < 3:
+        return "Pisquei. O chat já tinha me dado falta."
+    return "Eu estava lendo. O chat perguntou se eu ainda estava aí."`,
+                `def so_mais_um(pedaco: int = 1) -> str:
+    return f"Era só mais {pedaco}. O prato já conta {pedaco + 2}."`,
+                `def acai(copo: list[str] | None = None) -> str:
+    copo = copo or ["granola", "banana", "leite em pó", "um boato de açaí"]
+    return f"Pedi açaí. O copo trouxe {', '.join(copo)}."`
             ],
             typescript: [
-                `type Revisao = { leu: false; frase: string };
-
-export function OkSemLer() {
-    const ok: Revisao = {
-        leu: false,
-        frase: "O robô inventou. O humano deu ok sem ler.",
-    };
-    return <p className="text-emerald-400">{ok.frase}</p>;
+                `export function Filtro({ ligado = true }: { ligado?: boolean }) {
+    const frase = ligado
+        ? "Entrei na reunião. Meu rosto veio de desenho."
+        : "Tirei o filtro. A reunião pediu o desenho de volta.";
+    return <p className="text-emerald-400">{frase}</p>;
 }`,
-                `type Pedido = "ajusta só isso";
-type Nasceu = "outro botão" | "uma rota" | "uma desculpa";
-
-export function AjustaSoIsso({ pedido }: { pedido: Pedido }) {
-    const nasceu: Nasceu[] = ["outro botão", "uma rota", "uma desculpa"];
-    return <p className="text-emerald-400">Pedi {pedido}. Veio {nasceu.join(", ")}.</p>;
+                `export function ContaDeLuz({ graus = 40 }: { graus?: number }) {
+    return <p className="text-emerald-400">{graus} graus. A conta de luz veio mais alta que o termômetro.</p>;
 }`,
-                `type Props = { pedido: string; extra?: string };
-
-export function PedidoNoChat({ pedido, extra = "um botão que ninguém pediu" }: Props) {
-    return <p className="text-emerald-400">Descrevi {pedido}. A IA entregou o app e {extra}.</p>;
-}`,
-                `type Chat = { tipo: "jurou"; abriu: false } | { tipo: "viu"; abriu: true };
-
-export function TaPronto({ chat }: { chat: Chat }) {
-    const frase = chat.tipo === "jurou"
-        ? "A IA jurou que estava pronto. Ninguém abriu pra ver."
-        : "Alguém abriu. O pronto pediu mais cinco minutos.";
+                `export function Almoco({ aviao = true }: { aviao?: boolean }) {
+    const frase = aviao
+        ? "Modo avião no almoço. A paz durou até a sobremesa."
+        : "Deixei o zap ligado. O grupo almoçou junto.";
     return <p className="text-slate-300">{frase}</p>;
+}`,
+                `type Zap = { texto?: string; figurinhas: number };
+
+export function Grupo({ zap = { figurinhas: 40 } }: { zap?: Zap }) {
+    const texto = zap.texto ?? "Bom dia";
+    return <p className="text-emerald-400">{texto}, mais {zap.figurinhas} figurinhas.</p>;
+}`,
+                `type Andamento = "saiu para entrega";
+
+export function Rastreio({ dias = 3 }: { dias?: number }) {
+    const status: Andamento = "saiu para entrega";
+    return <p className="text-emerald-400">{status} há {dias} dias. O status cansou.</p>;
+}`,
+                `export function Carrinho({ itens }: { itens: string[] }) {
+    const lista = itens.length ? itens.join(", ") : "alguma coisa";
+    return <p className="text-emerald-400">O site lembra: {lista}. Eu, não.</p>;
+}`,
+                `type Prato = { noCardapio: "dourado e alto"; naMesa: "menor e sem graça" };
+
+export function FotoDoPrato({ prato }: { prato: Prato }) {
+    return <p className="text-emerald-400">No cardápio, {prato.noCardapio}. Na mesa, {prato.naMesa}.</p>;
+}`,
+                `export function MeiaAMeia({ pedi = "meia e meia" }: { pedi?: string }) {
+    return <p className="text-slate-300">Pedi {pedi}. Veio a pizza inteira de um sabor só.</p>;
 }`
             ]
         };
 
         const langFallbacks = fallbackCodes[this.currentLanguageType] || fallbackCodes.php;
-        const randomCode = langFallbacks[Math.floor(Math.random() * langFallbacks.length)];
+        const randomCode = this.pickFresh(langFallbacks, `diego_code_gen_fallback_${this.currentLanguageType}`);
         this.displayCode(randomCode);
         this.setSourceBadge('Fonte: Fallback');
     }

@@ -78,6 +78,8 @@ O cartão abre na animação de carregamento, sem snippet fixo. O pedido à IA c
 
 O chrome, com o script, nomeia a linguagem desta visita: `PHP desta vez`, `Python desta vez` ou `TypeScript desta vez`. O sorteio é PHP, Python ou TypeScript. O título não apresenta o bloco como exclusivo de uma delas. Sem script, o nome segue `Código de exemplo`.
 
+A cena sorteada muda a cada visita: humor leve, frase que se lê sozinha, assunto do cotidiano, da comida ou do momento. A carreira não entra na piada. O mesmo gag não é o pedido de toda hora.
+
 - SPEC: [geracao-de-codigo.md](spec/geracao-de-codigo.md)
 - ADR: [0005](adr/0005-trabalho-adiado-no-cliente.md), [0011](adr/0011-terminal-sem-snippet-fixo.md), [0012](adr/0012-gerador-comeca-no-parse.md)
 

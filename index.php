@@ -303,7 +303,7 @@ $ogImage = 'https://diegopereirace.com.br/assets/imgs/og.jpg';
     
     <?php include 'includes/footer.php'; ?>
     
-    <script src="assets/js/code-generator.js?v=20" defer></script>
+    <script src="assets/js/code-generator.js?v=26" defer></script>
     <script src="assets/js/main.js?v=22" defer></script>
 </body>
 </html>
