@@ -25,7 +25,7 @@ Não há segunda página de conteúdo. `projeto.php` não existe.
 
 ## Identidade visível
 
-- Título do documento: `DiegoPereira{dev}`.
+- Título do documento: `DiegoPereira{dev} · Dev Sênior em PHP e Drupal`.
 - Marca no header e no rodapé: `DIEGO PEREIRA {dev}`.
 - Tema escuro (`color-scheme: dark`, fundo slate, acento dourado `#E5B85B`).
 - Idioma do documento: `pt-BR`.

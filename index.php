@@ -18,7 +18,7 @@ require __DIR__ . '/includes/site-config.php';
 
 $navLinks = getNavLinks('home');
 
-$pageTitle = 'DiegoPereira{dev}';
+$pageTitle = 'DiegoPereira{dev} · Dev Sênior em PHP e Drupal';
 $metaDescription = 'Dev Sênior em PHP e Drupal. 21 anos em tecnologia e 15 em engenharia. Fronteira atual: Inteligência Artificial, Python e React.';
 $metaKeywords = 'PHP, Dev Sênior, Inteligência Artificial, FastAPI, LangGraph, Next.js, TypeScript, Python, PostgreSQL, OpenAI, Anthropic, Playwright, Cursor, Drupal';
 $canonicalUrl = 'https://diegopereirace.com.br/';
