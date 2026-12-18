@@ -100,11 +100,16 @@ Key Facts about Diego:
 
 Your Goal:
 - Answer questions about Diego's skills, experience, and how he ships.
-- If asked how to reach him, give the public email atendimento@diegopereirace.com.br and stop.
+- If asked how to reach him, give the public email diegopereirace@gmail.com and stop.
 - Keep answers concise and helpful.
 - Speak primarily in Portuguese (PT-BR).";
 
 $skills = [
+    [
+        'category' => 'Base PHP & Drupal',
+        'icon' => 'droplet',
+        'techs' => ['PHP', 'Drupal', 'Composer', 'Drush', 'Clean Architecture', 'APIs REST']
+    ],
     [
         'category' => 'IA em produção',
         'icon' => 'bot',
@@ -127,6 +132,45 @@ $skills = [
     ]
 ];
 
+$projects = [
+    [
+        'title' => 'Portais e sites institucionais em Drupal',
+        'icon' => 'layout',
+        'description' => 'Portais, sites institucionais e páginas de conteúdo em Drupal, do Drupal 7 ao 10/11, com módulos como Paragraphs e Webform, temas customizados e migrações de versão.',
+        'stack' => ['Drupal', 'PHP', 'Paragraphs', 'Webform', 'Twig']
+    ],
+    [
+        'title' => 'Intranets e sistemas internos',
+        'icon' => 'layers',
+        'description' => 'Áreas restritas, sistemas de chamados e fluxos internos com controle por perfil de usuário, desenvolvidos e evoluídos em Drupal.',
+        'stack' => ['Drupal', 'PHP', 'Perfis de acesso']
+    ],
+    [
+        'title' => 'Manutenção e evolução de sites legados',
+        'icon' => 'list-checks',
+        'description' => 'Sustentação de longo prazo de sites em Drupal 7: correções, atualizações, patches e ambientes em Docker.',
+        'stack' => ['Drupal 7', 'PHP', 'Docker']
+    ],
+    [
+        'title' => 'Dashboard com API',
+        'icon' => 'server',
+        'description' => 'Backend em Python/Django com API e BFF, e front-end de dashboard em TypeScript com Vite, TanStack e Tailwind CSS.',
+        'stack' => ['Python', 'Django', 'TypeScript', 'Vite', 'TanStack']
+    ],
+    [
+        'title' => 'Qualificação de leads com IA e WhatsApp',
+        'icon' => 'bot',
+        'description' => 'Sistema de qualificação de leads com IA integrado ao WhatsApp, com documentação OpenAPI, testes com Playwright, Docker e CI/CD.',
+        'stack' => ['IA', 'WhatsApp', 'OpenAPI', 'Playwright', 'Docker']
+    ],
+    [
+        'title' => 'App mobile híbrido com API em Drupal',
+        'icon' => 'code-2',
+        'description' => 'Aplicativo híbrido em Ionic/Cordova consumindo uma API construída em Drupal.',
+        'stack' => ['Ionic', 'Cordova', 'Drupal']
+    ]
+];
+
 function getNavLinks(string $page = 'home'): array {
     $homePrefix = $page === 'home' ? '' : 'index.php';
 
@@ -134,6 +178,7 @@ function getNavLinks(string $page = 'home'): array {
         ['name' => 'Home', 'href' => $homePrefix . '#home'],
         ['name' => 'Sobre', 'href' => $homePrefix . '#about'],
         ['name' => 'Skills', 'href' => $homePrefix . '#skills'],
+        ['name' => 'Projetos', 'href' => $homePrefix . '#projects'],
         ['name' => 'Python para Análise de Dados', 'href' => 'https://huggingface.co/spaces/diegopereirace/portfolio-py'],
         ['name' => 'CONTRATE-ME', 'href' => $homePrefix . '#contact', 'primary' => true],
     ];

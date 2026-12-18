@@ -1,7 +1,7 @@
 # SPEC: Site público
 
 - **Status:** Vigente
-- **Data:** 2026-12-16
+- **Data:** 2026-12-18
 - **ADRs:** [0001](../adr/0001-site-php-sem-cms.md), [0002](../adr/0002-conteudo-declarado-em-php.md), [0008](../adr/0008-texto-publico-sem-confidencial.md)
 
 ## Objetivo
@@ -15,9 +15,10 @@ Uma página em português apresenta Diego Pereira como dev sênior, com trajetó
 | Região | Âncora | Papel |
 | --- | --- | --- |
 | Cabeçalho fixo | — | Marca e menu. Ver [navegacao.md](navegacao.md) |
-| Hero | `#home` | Título, resumo e terminal. Ver [geracao-de-codigo.md](geracao-de-codigo.md) |
+| Hero | `#home` | Título, subtítulo `PHP & Drupal · IA · Python & React`, resumo, CTAs “Entrar em contato” (`#contact`) e “Ver projetos” (`#projects`), terminal. Ver [geracao-de-codigo.md](geracao-de-codigo.md) |
 | Sobre | `#about` | Carreira, quatro princípios, contadores 15 e 21 |
-| Skills | `#skills` | Quatro grupos de tecnologia e o bloco de entrega com spec |
+| Skills | `#skills` | Cinco grupos de tecnologia e o bloco de entrega com spec |
+| Projetos | `#projects` | Cases anônimos por tipo de solução. Itens de `$projects` em `includes/site-config.php` |
 | Rodapé | `#contact` | Frase curta, LinkedIn, e-mail, WhatsApp, ano |
 
 Não há segunda página de conteúdo. `projeto.php` não existe.
@@ -35,15 +36,16 @@ Não há segunda página de conteúdo. `projeto.php` não existe.
 - Pós-graduação em Análise, Projeto e Gerência de Sistemas.
 - Fronteira atual: IA, Python e React, com base em PHP e Drupal.
 - Drupal é a base de CMS, junto com PHP. A página não diz que Diego garante segurança e não usa a expressão “alta segurança”.
-- Grupos de skill, nesta ordem: IA em produção, Backend, Interface, Plataforma. Os itens são os de `$skills` em `includes/site-config.php`.
-- Contato: LinkedIn `https://linkedin.com/in/diegopereirace`, e-mail `atendimento@diegopereirace.com.br`, WhatsApp `https://wa.me/558591966144`.
+- Grupos de skill, nesta ordem: Base PHP & Drupal, IA em produção, Backend, Interface, Plataforma. Os itens são os de `$skills` em `includes/site-config.php`.
+- Cases, nesta ordem: Portais e sites institucionais em Drupal, Intranets e sistemas internos, Manutenção e evolução de sites legados, Dashboard com API, Qualificação de leads com IA e WhatsApp, App mobile híbrido com API em Drupal. Nenhum case nomeia cliente nem afirma que o projeto continua no ar ou sob manutenção.
+- Contato: LinkedIn `https://linkedin.com/in/diegopereirace`, e-mail `diegopereirace@gmail.com`, WhatsApp `https://wa.me/558591966144`.
 - O rodapé mostra o ano corrente.
 
 A página não nomeia cliente, produto interno nem vertical confidencial.
 
 ## Metadados
 
-A home envia description, keywords, canonical, Open Graph e Twitter Card. O título de compartilhamento é `DiegoPereira{dev} · PHP · IA · Python & React · 21 anos em tecnologia`. A description abre com `Dev Sênior em PHP`, para o trecho curto do preview ainda citar PHP. Keywords começam por PHP. A imagem de preview é `https://diegopereirace.com.br/assets/imgs/og.jpg` (JPEG, 1200×630, menos de 600 KB). Os atributos dessas metatags saem com aspas: o filtro `remove_quotes` do PageSpeed fica desligado, porque o leitor do WhatsApp não lê a tag sem elas. `theme-color` é `#0f172a`.
+A home envia description, keywords, canonical, Open Graph e Twitter Card. O título de compartilhamento é `DiegoPereira{dev} · PHP · IA · Python & React · 21 anos em tecnologia`. A description abre com `Dev Sênior em PHP`, para o trecho curto do preview ainda citar PHP. Keywords começam por PHP. A imagem de preview é `https://diegopereirace.com.br/assets/imgs/og.jpg` (JPEG, 1200×630, menos de 600 KB), com logo, “Diego Pereira” e “Dev Sênior · PHP & Drupal · IA, Python & React”, sem cliente e sem promessa de segurança. O `<head>` traz JSON-LD `Person` com nome, cargo “Desenvolvedor Web Sênior”, `url` canônico, `email` `mailto:diegopereirace@gmail.com` e `sameAs` só com o LinkedIn. Os atributos dessas metatags saem com aspas: o filtro `remove_quotes` do PageSpeed fica desligado, porque o leitor do WhatsApp não lê a tag sem elas. `theme-color` é `#0f172a`.
 
 ## Acessibilidade
 
@@ -51,14 +53,14 @@ A home envia description, keywords, canonical, Open Graph e Twitter Card. O tít
 - Header, main e footer têm papéis de banner, main e contentinfo.
 - Seções têm heading associado por `aria-labelledby`.
 - Menu, ícones funcionais e links externos têm nome acessível. Ícone decorativo sai com `aria-hidden="true"`.
-- `prefers-reduced-motion: reduce` desliga as animações do hero, o crossfade do terminal, a entrada de Sobre, Skills e Contato, a rolagem suave das âncoras e a contagem. O número final permanece no HTML antes de qualquer script. Com movimento permitido, ao entrar na vista esses blocos ganham opacidade e sobem 12px em menos de um segundo, no celular e no desktop. O que já está na vista permanece visível, também ao mudar a largura. No celular cada bloco empilhado entra na sua vez e a faixa de Skills entra junta. No desktop os itens da mesma linha seguem em sequência, no ritmo das colunas daquela faixa. Sem o script, ficam visíveis.
+- `prefers-reduced-motion: reduce` desliga as animações do hero, o crossfade do terminal, a entrada de Sobre, Skills, Projetos e Contato, a rolagem suave das âncoras e a contagem. O número final permanece no HTML antes de qualquer script. Com movimento permitido, ao entrar na vista esses blocos ganham opacidade e sobem 12px em menos de um segundo, no celular e no desktop. O que já está na vista permanece visível, também ao mudar a largura. No celular cada bloco empilhado entra na sua vez e a faixa de Skills entra junta. No desktop os itens da mesma linha seguem em sequência, no ritmo das colunas daquela faixa. Sem o script, ficam visíveis.
 
 ## Critérios de aceite
 
-1. Abrir `/` devolve a home com as cinco regiões e as âncoras `#home`, `#about`, `#skills` e `#contact`.
+1. Abrir `/` devolve a home com as seis regiões e as âncoras `#home`, `#about`, `#skills`, `#projects` e `#contact`.
 2. O título visível do hero contém “Dev Sênior”.
 3. Os contadores mostram 15 e 21 mesmo com JavaScript desligado.
-4. LinkedIn e WhatsApp abrem em nova aba com `rel="noopener noreferrer"`. O e-mail é `mailto:atendimento@diegopereirace.com.br`.
+4. LinkedIn e WhatsApp abrem em nova aba com `rel="noopener noreferrer"`. O e-mail é `mailto:diegopereirace@gmail.com`.
 5. Tab a partir do topo alcança o skip link antes da marca.
 6. Nenhum texto renderizado cita nome de cliente ou de produto confidencial.
 7. O HTML da home traz `og:title`, `og:description`, `og:url` e `og:image` com aspas nos atributos. `og:image` aponta para `https://diegopereirace.com.br/assets/imgs/og.jpg`.

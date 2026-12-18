@@ -1,7 +1,7 @@
 # ADR-0008: Texto público não cita cliente nem produto interno
 
 - **Status:** Aceito
-- **Data:** 2026-12-14
+- **Data:** 2026-12-18
 
 ## Contexto
 
@@ -11,7 +11,9 @@ O portfólio fala de capacidade (IA em produção, FastAPI, LangGraph, Next.js, 
 
 Copy visível, meta description, `llms.txt` e a `$systemInstruction` descrevem engenharia e trajetória. A instrução do modelo proíbe nome de cliente, de produto, de persona, vertical de negócio, detalhe de regra interna e gateway de pagamento. Também proíbe convite de venda.
 
-Números públicos fixos: 21 anos em tecnologia, 15 em engenharia de software, pós-graduação em Análise, Projeto e Gerência de Sistemas. Contato público: `atendimento@diegopereirace.com.br`.
+Números públicos fixos: 21 anos em tecnologia, 15 em engenharia de software, pós-graduação em Análise, Projeto e Gerência de Sistemas. Contato público: `diegopereirace@gmail.com`.
+
+Os cases da seção `#projects` da home seguem a mesma regra: tipo de solução e stack, sem cliente e sem setor que identifique cliente.
 
 ## Consequências
 
@@ -22,5 +24,5 @@ Números públicos fixos: 21 anos em tecnologia, 15 em engenharia de software, p
 ## Evidência
 
 - `$systemInstruction` em `includes/site-config.php`.
-- Textos em `includes/hero.php`, `includes/about.php`, `includes/skills.php`, `includes/footer.php`.
+- Textos em `includes/hero.php`, `includes/about.php`, `includes/skills.php`, `includes/projects.php`, `includes/footer.php`.
 - `llms.txt`.

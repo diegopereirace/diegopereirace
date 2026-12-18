@@ -2,7 +2,7 @@
 
 Fonte única do que o site promete e do que uma alteração importante precisa respeitar ou reescrever aqui. A SPEC descreve o comportamento observado. O ADR registra a decisão técnica. Esta página é a regra.
 
-Data de referência: 2026-12-16.
+Data de referência: 2026-12-18.
 
 ## Como atualizar
 
@@ -43,8 +43,8 @@ Nos metadados de compartilhamento, PHP é a experiência principal: entra no tí
 
 | Canal | Valor | Onde |
 | --- | --- | --- |
-| LinkedIn | `https://linkedin.com/in/diegopereirace` | Home e `llms.txt` |
-| E-mail | `atendimento@diegopereirace.com.br` | Home e `llms.txt` |
+| LinkedIn | `https://linkedin.com/in/diegopereirace` | Home (rodapé e JSON-LD `sameAs`) e `llms.txt` |
+| E-mail | `diegopereirace@gmail.com` | Home (rodapé e JSON-LD), `llms.txt` e instrução do modelo no hero |
 | WhatsApp | `https://wa.me/558591966144` | Só na home |
 
 `llms.txt` não publica o WhatsApp. LinkedIn e WhatsApp abrem em nova aba.
@@ -55,14 +55,16 @@ Nos metadados de compartilhamento, PHP é a experiência principal: entra no tí
 
 A home é a página pública. Não há blog, CMS em runtime, área logada nem formulário além dos links de contato. `projeto.php` não existe.
 
+Os cases ficam na própria home, na seção `#projects`. Cada case é descrito pelo tipo de solução e pela stack, sem cliente, sem setor que identifique cliente e sem afirmar que o projeto continua no ar ou sob manutenção atual.
+
 - SPEC: [site-publico.md](spec/site-publico.md)
 - ADR: [0001](adr/0001-site-php-sem-cms.md)
 
 ### RN-005 Menu vigente
 
-Cinco destinos, nesta ordem: Home, Sobre, Skills, Python para Análise de Dados (Space no Hugging Face, nova aba), CONTRATE-ME (`#contact`).
+Seis destinos, nesta ordem: Home, Sobre, Skills, Projetos (`#projects`), Python para Análise de Dados (Space no Hugging Face, nova aba), CONTRATE-ME (`#contact`).
 
-Submenu só aparece quando `getNavLinks()` enviar `children`. A feature `specs/001` pede o pai **Projetos** e `projeto.php`; isso não está ligado na config. Não tratar o `tasks.md` dessa feature como o menu que a home renderiza.
+Projetos é link simples de âncora na home. Submenu só aparece quando `getNavLinks()` enviar `children`. A feature `specs/001` pede o pai **Projetos** com submenu e `projeto.php`; isso não está ligado na config. Não tratar o `tasks.md` dessa feature como o menu que a home renderiza.
 
 - SPEC: [navegacao.md](spec/navegacao.md)
 - ADR: [0009](adr/0009-menu-capaz-de-submenu.md)
@@ -103,6 +105,6 @@ CSS, fonte e ícone vêm do próprio site. A home não carrega Tailwind, fonte o
 
 ### RN-010 Acessibilidade mínima da home
 
-Skip link antes da marca, landmarks no header, no main e no footer, nome acessível em menu, ícone funcional e link externo. `prefers-reduced-motion: reduce` desliga a animação do hero, o crossfade do terminal, a entrada de Sobre, Skills e Contato, a rolagem suave das âncoras e a contagem. 15 e 21 já estão no HTML.
+Skip link antes da marca, landmarks no header, no main e no footer, nome acessível em menu, ícone funcional e link externo. `prefers-reduced-motion: reduce` desliga a animação do hero, o crossfade do terminal, a entrada de Sobre, Skills, Projetos e Contato, a rolagem suave das âncoras e a contagem. 15 e 21 já estão no HTML.
 
 - SPEC: [site-publico.md](spec/site-publico.md), [geracao-de-codigo.md](spec/geracao-de-codigo.md), [navegacao.md](spec/navegacao.md)

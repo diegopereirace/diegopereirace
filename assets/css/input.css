@@ -176,6 +176,7 @@
 #home,
 #about,
 #skills,
+#projects,
 #contact {
   scroll-margin-top: 7rem;
 }
@@ -238,8 +239,8 @@
       animation: none;
     }
 
-    .skills-track > .skills-slide:nth-child(2) .skills-card.reveal-on-scroll.will-reveal.is-in,
-    .skills-track > .skills-slide:nth-child(4) .skills-card.reveal-on-scroll.will-reveal.is-in,
+    .skills-track > .skills-slide:nth-child(2n) .skills-card.reveal-on-scroll.will-reveal.is-in,
+    #projects .reveal-row > .reveal-on-scroll.will-reveal.is-in:nth-child(2n),
     .reveal-row.grid-cols-2 > .reveal-on-scroll.will-reveal.is-in:nth-child(2),
     .reveal-row.grid-cols-2 > .reveal-on-scroll.will-reveal.is-in:nth-child(4),
     #about .reveal-row > .reveal-on-scroll.will-reveal.is-in:nth-child(2),
@@ -254,16 +255,33 @@
   }
 
   @media (min-width: 1024px) {
-    .skills-track > .skills-slide:nth-child(3) .skills-card.reveal-on-scroll.will-reveal.is-in {
-      animation-delay: 240ms;
+    .skills-track > .skills-slide:nth-child(3n+1) .skills-card.reveal-on-scroll.will-reveal.is-in,
+    #projects .reveal-row > .reveal-on-scroll.will-reveal.is-in:nth-child(3n+1) {
+      animation-delay: 0ms;
     }
 
-    .skills-track > .skills-slide:nth-child(4) .skills-card.reveal-on-scroll.will-reveal.is-in {
-      animation-delay: 360ms;
+    .skills-track > .skills-slide:nth-child(3n+2) .skills-card.reveal-on-scroll.will-reveal.is-in,
+    #projects .reveal-row > .reveal-on-scroll.will-reveal.is-in:nth-child(3n+2) {
+      animation-delay: 120ms;
+    }
+
+    .skills-track > .skills-slide:nth-child(3n) .skills-card.reveal-on-scroll.will-reveal.is-in,
+    #projects .reveal-row > .reveal-on-scroll.will-reveal.is-in:nth-child(3n) {
+      animation-delay: 240ms;
     }
 
     #about .order-1.reveal-on-scroll.will-reveal.is-in {
       animation-delay: 160ms;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .skills-track > .skills-slide:nth-child(4) .skills-card.reveal-on-scroll.will-reveal.is-in {
+      animation-delay: 360ms;
+    }
+
+    .skills-track > .skills-slide:nth-child(5) .skills-card.reveal-on-scroll.will-reveal.is-in {
+      animation-delay: 480ms;
     }
   }
 }

@@ -11,7 +11,7 @@
         </div>
 
         <div class="reveal-on-scroll" data-skills-carousel>
-            <div class="skills-track -mx-4 sm:-mx-6 md:mx-0 md:grid md:grid-cols-2 lg:grid-cols-4 md:gap-6" data-skills-track>
+            <div class="skills-track -mx-4 sm:-mx-6 md:mx-0 md:grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 md:gap-6" data-skills-track>
                 <?php foreach ($skills as $index => $skill): ?>
                     <div class="skills-slide<?php echo $index === 0 ? ' is-active' : ''; ?>" data-skills-slide>
                         <div class="skills-card surface-lift reveal-on-scroll h-full bg-slate-800/50 rounded-xl p-6 border border-slate-700 group" tabindex="0">

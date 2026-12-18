@@ -1,7 +1,7 @@
 # SPEC: Descoberta para agentes
 
 - **Status:** Vigente
-- **Data:** 2026-12-16
+- **Data:** 2026-12-18
 - **ADRs:** [0008](../adr/0008-texto-publico-sem-confidencial.md), [0010](../adr/0010-descoberta-para-agentes.md)
 
 ## Objetivo
@@ -16,13 +16,13 @@ Fica na raiz e responde `200` como texto. O conteúdo afirma:
 - 21 anos em tecnologia e 15 em engenharia de software.
 - Base em PHP e Drupal.
 - Experiência de produto com IA conversacional: FastAPI, LangGraph e Next.js, regras no backend e failover entre provedores.
-- Links: `https://diegopereirace.com.br/`, `https://linkedin.com/in/diegopereirace`, `mailto:atendimento@diegopereirace.com.br`.
+- Links: `https://diegopereirace.com.br/`, `https://linkedin.com/in/diegopereirace`, `mailto:diegopereirace@gmail.com`.
 
 Não cita cliente, produto interno nem o número de WhatsApp. O WhatsApp está no rodapé da home, não neste resumo. O resumo não atribui a Diego garantia ou especialização em segurança.
 
 ## `/.well-known/ard.json`
 
-JSON com `specVersion` `0.91`. O host é “Diego Pereira” e a documentação é a home. A única entrada aponta `https://diegopereirace.com.br/llms.txt` como `text/markdown`, com consultas de exemplo sobre identidade, FastAPI/LangGraph e contato.
+JSON com `specVersion` `0.91`. O host é “Diego Pereira” e a documentação é a home. A única entrada aponta `https://diegopereirace.com.br/llms.txt` como `text/markdown`, descrito como “dev sênior em PHP e Drupal, com IA, Python e React”, com consultas de exemplo sobre identidade, FastAPI/LangGraph e contato.
 
 ## Ausência
 

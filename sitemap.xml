@@ -7,7 +7,7 @@
     <!-- Página Principal -->
     <url>
         <loc>https://diegopereirace.com.br/</loc>
-        <lastmod>2025-11-26</lastmod>
+        <lastmod>2026-12-18</lastmod>
         <changefreq>weekly</changefreq>
         <priority>1.0</priority>
     </url>
@@ -15,7 +15,7 @@
     <!-- Seção Sobre -->
     <url>
         <loc>https://diegopereirace.com.br/#about</loc>
-        <lastmod>2025-11-26</lastmod>
+        <lastmod>2026-12-18</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
@@ -23,7 +23,15 @@
     <!-- Seção Skills -->
     <url>
         <loc>https://diegopereirace.com.br/#skills</loc>
-        <lastmod>2025-11-26</lastmod>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    
+    <!-- Seção Projetos -->
+    <url>
+        <loc>https://diegopereirace.com.br/#projects</loc>
+        <lastmod>2026-12-18</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
@@ -31,7 +39,7 @@
     <!-- Seção Contato -->
     <url>
         <loc>https://diegopereirace.com.br/#contact</loc>
-        <lastmod>2025-11-26</lastmod>
+        <lastmod>2026-12-18</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>

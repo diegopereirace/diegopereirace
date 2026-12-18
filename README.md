@@ -1,6 +1,6 @@
 # Portfólio Diego Pereira
 
-Site público em PHP. Uma página (`index.php`) com cabeçalho, hero, sobre, tecnologias e contato. Canônico: [diegopereirace.com.br](https://diegopereirace.com.br/).
+Site público em PHP. Uma página (`index.php`) com cabeçalho, hero, sobre, tecnologias, projetos e contato. Canônico: [diegopereirace.com.br](https://diegopereirace.com.br/).
 
 O Apache ainda carrega regras herdadas do Drupal no `.htaccess`. A página não sobe o CMS. A descrição vigente está em [docs/adr/0001](docs/adr/0001-site-php-sem-cms.md).
 
@@ -11,7 +11,7 @@ O Apache ainda carrega regras herdadas do Drupal no `.htaccess`. A página não 
 | [docs/regras-de-negocio.md](docs/regras-de-negocio.md) | Regras de negócio. Alteração importante atualiza este arquivo |
 | [docs/adr](docs/adr/README.md) | Decisões de arquitetura |
 | [docs/spec](docs/spec/README.md) | Comportamento do site |
-| [specs/001-unified-projects-submenu](specs/001-unified-projects-submenu/spec.md) | Feature do submenu **Projetos** (renderer pronto, config ainda plana) |
+| [specs/001-unified-projects-submenu](specs/001-unified-projects-submenu/spec.md) | Feature do submenu **Projetos** (renderer pronto; o menu vigente tem **Projetos** como âncora simples para `#projects`) |
 
 ## Stack
 
@@ -38,5 +38,5 @@ Imagens derivadas: `convert-images.ps1` ou `convert-images.sh`.
 
 ## Contato publicado no site
 
-- E-mail: atendimento@diegopereirace.com.br
+- E-mail: diegopereirace@gmail.com
 - LinkedIn: https://linkedin.com/in/diegopereirace

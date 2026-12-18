@@ -25,6 +25,15 @@ $canonicalUrl = 'https://diegopereirace.com.br/';
 $ogTitle = 'DiegoPereira{dev} · PHP · IA · Python & React · 21 anos em tecnologia';
 $ogDescription = $metaDescription;
 $ogImage = 'https://diegopereirace.com.br/assets/imgs/og.jpg';
+$personJsonLd = [
+    '@context' => 'https://schema.org',
+    '@type' => 'Person',
+    'name' => 'Diego Pereira',
+    'jobTitle' => 'Desenvolvedor Web Sênior',
+    'url' => $canonicalUrl,
+    'email' => 'mailto:diegopereirace@gmail.com',
+    'sameAs' => ['https://linkedin.com/in/diegopereirace'],
+];
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -65,10 +74,11 @@ $ogImage = 'https://diegopereirace.com.br/assets/imgs/og.jpg';
     <meta name="twitter:image" content="<?php echo htmlspecialchars($ogImage, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>" />
 
     <title><?php echo htmlspecialchars($pageTitle, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?></title>
+    <script type="application/ld+json"><?php echo json_encode($personJsonLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP); ?></script>
     
     <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/css/app.css?v=23">
+    <link rel="stylesheet" href="assets/css/app.css?v=25">
     <style>
         :root {
             --accent-green: #34d399;
@@ -299,11 +309,12 @@ $ogImage = 'https://diegopereirace.com.br/assets/imgs/og.jpg';
         <?php include 'includes/hero.php'; ?>
         <?php include 'includes/about.php'; ?>
         <?php include 'includes/skills.php'; ?>
+        <?php include 'includes/projects.php'; ?>
     </main>
     
     <?php include 'includes/footer.php'; ?>
     
     <script src="assets/js/code-generator.js?v=28" defer></script>
-    <script src="assets/js/main.js?v=26" defer></script>
+    <script src="assets/js/main.js?v=28" defer></script>
 </body>
 </html>

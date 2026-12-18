@@ -148,7 +148,7 @@ function resetNavSubmenus() {
     }
 }
 
-window.matchMedia('(min-width: 768px)').addEventListener('change', resetNavSubmenus);
+window.matchMedia('(min-width: 1024px)').addEventListener('change', resetNavSubmenus);
 
 // Contagem dos anos no Sobre. O HTML já mostra o número final.
 function animateCount(el) {
@@ -504,7 +504,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 });
 
 function bindSectionSpy() {
-    const ids = ['home', 'about', 'skills', 'contact'];
+    const ids = ['home', 'about', 'skills', 'projects', 'contact'];
     const sections = ids.map((id) => document.getElementById(id)).filter(Boolean);
     const links = [...document.querySelectorAll('#main-header a[href^="#"]')].filter((link) => {
         return ids.includes(link.getAttribute('href').slice(1));

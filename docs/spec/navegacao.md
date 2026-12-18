@@ -1,7 +1,7 @@
 # SPEC: Navegação
 
 - **Status:** Vigente
-- **Data:** 2026-12-16
+- **Data:** 2026-12-18
 - **ADRs:** [0002](../adr/0002-conteudo-declarado-em-php.md), [0009](../adr/0009-menu-capaz-de-submenu.md)
 
 ## Objetivo
@@ -17,6 +17,7 @@ O visitante alcança as seções da home, o portfólio Python e o contato a part
 | Home | `#home` | |
 | Sobre | `#about` | |
 | Skills | `#skills` | |
+| Projetos | `#projects` | Âncora simples, sem `children` |
 | Python para Análise de Dados | `https://huggingface.co/spaces/diegopereirace/portfolio-py` | Nova aba |
 | CONTRATE-ME | `#contact` | `primary: true` |
 
@@ -24,7 +25,7 @@ Na home o prefixo das âncoras é vazio. Se alguma página chamar `getNavLinks()
 
 `portfolio-py/index.php` responde 301 para um app Streamlit. O item do menu não usa essa URL. Usa o Space no Hugging Face.
 
-## Desktop (`min-width: 768px`)
+## Desktop (`min-width: 1024px`)
 
 - A navegação horizontal fica visível. O botão hambúrguer fica oculto.
 - Clique numa âncora rola até o alvo (`block: start`). Com movimento permitido a rolagem é suave; com `prefers-reduced-motion: reduce` o salto é imediato. O título da seção fica abaixo do cabeçalho fixo.
@@ -40,7 +41,7 @@ Na home o prefixo das âncoras é vazio. Se alguma página chamar `getNavLinks()
 
 ## Seção atual na home
 
-Com script, exatamente um item entre Home, Sobre, Skills e CONTRATE-ME fica marcado nas duas barras, a desktop e a do menu mobile. No topo é Home. Depois, é a seção cuja borda superior já cruzou a linha logo abaixo do cabeçalho fixo. O item do Hugging Face não é seção atual. O link marcado expõe `aria-current="true"`. Sem script, as âncoras seguem utilizáveis e nenhuma marca é obrigatória.
+Com script, exatamente um item entre Home, Sobre, Skills, Projetos e CONTRATE-ME fica marcado nas duas barras, a desktop e a do menu mobile. No topo é Home. Depois, é a seção cuja borda superior já cruzou a linha logo abaixo do cabeçalho fixo. O item do Hugging Face não é seção atual. O link marcado expõe `aria-current="true"`. Sem script, as âncoras seguem utilizáveis e nenhuma marca é obrigatória.
 
 No desktop, “Python para Análise de Dados” mostra ícone de saída e o nome acessível termina com “abre em nova aba”, como no mobile.
 
@@ -52,21 +53,21 @@ O renderer já implementa o contrato abaixo. A config vigente não envia `childr
 - Desktop: painel abre por hover, por foco dentro do grupo e por Enter, Espaço ou clique. Escape fecha e devolve o foco ao botão. `aria-expanded` acompanha o estado forçado pelo teclado.
 - Mobile: o pai abre e fecha um accordion e não fecha o drawer. O filho com `mobile-link` fecha o drawer.
 - Filho `external` abre nova aba, com ícone e nome acessível. `badge` sai como texto secundário. `active` pinta o pai e o filho.
-- Cruzar o breakpoint de 768px fecha flyout, accordion e drawer.
+- Cruzar o breakpoint de 1024px fecha flyout, accordion e drawer.
 
 ## Estado em relação a specs/001
 
-[`specs/001-unified-projects-submenu/spec.md`](../../specs/001-unified-projects-submenu/spec.md) pede um pai **Projetos** com dois filhos e uma página `projeto.php`. O header e `assets/js/main.js` já desenham esse pai quando `children` existe. `getNavLinks()` ainda devolve a tabela desta SPEC. `projeto.php` não está no repositório. O `tasks.md` da feature marca as tarefas como concluídas; isso não descreve o menu que a home renderiza.
+[`specs/001-unified-projects-submenu/spec.md`](../../specs/001-unified-projects-submenu/spec.md) pede um pai **Projetos** com dois filhos e uma página `projeto.php`. O header e `assets/js/main.js` já desenham esse pai quando `children` existe. `getNavLinks()` ainda devolve a tabela desta SPEC: o item **Projetos** vigente é âncora para `#projects` na home, não o pai com submenu. `projeto.php` não está no repositório. O `tasks.md` da feature marca as tarefas como concluídas; isso não descreve o menu que a home renderiza.
 
 ## Critérios de aceite
 
-1. Em viewport ≥ 768px a home mostra os cinco rótulos da tabela, sem botão **Projetos**.
+1. Em viewport ≥ 1024px a home mostra os seis rótulos da tabela. **Projetos** é link para `#projects`, não botão de submenu.
 2. “Python para Análise de Dados” abre o Space do Hugging Face em nova aba.
 3. CONTRATE-ME rola até `#contact`.
-4. Em viewport &lt; 768px os mesmos destinos aparecem só depois de abrir o hambúrguer, e o painel fecha ao escolher um link.
+4. Em viewport &lt; 1024px os mesmos destinos aparecem só depois de abrir o hambúrguer, e o painel fecha ao escolher um link.
 5. Escape com o painel aberto fecha e foca o botão.
 6. Redimensionar a janela não deixa o painel mobile visível no desktop.
-7. Ao rolar a home, a marca de seção segue Home, Sobre, Skills e CONTRATE-ME na barra larga e no menu mobile. O item do Hugging Face não recebe `aria-current`.
+7. Ao rolar a home, a marca de seção segue Home, Sobre, Skills, Projetos e CONTRATE-ME na barra larga e no menu mobile. O item do Hugging Face não recebe `aria-current`.
 8. Com movimento reduzido, o clique numa âncora chega sem deslize e o título permanece visível abaixo do cabeçalho.
 
 ## Fora de escopo

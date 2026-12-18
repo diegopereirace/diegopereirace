@@ -8,4 +8,4 @@ Produto com IA conversacional em produção: FastAPI, LangGraph e Next.js, com r
 
 - [Site](https://diegopereirace.com.br/): portfólio e resumo da experiência
 - [LinkedIn](https://linkedin.com/in/diegopereirace): perfil profissional
-- [E-mail](mailto:atendimento@diegopereirace.com.br): contato
+- [E-mail](mailto:diegopereirace@gmail.com): contato

@@ -9,7 +9,7 @@ O portfólio tem pouco texto e muda por edição deliberada: bio, lista de skill
 
 ## Decisão
 
-`includes/site-config.php` é a fonte do texto estruturado e do menu: `$bioText`, `$skills`, `$systemInstruction` e `getNavLinks()`. As seções leem essas variáveis. O menu não é duplicado no header; o header itera o array.
+`includes/site-config.php` é a fonte do texto estruturado e do menu: `$bioText`, `$skills`, `$projects`, `$systemInstruction` e `getNavLinks()`. As seções leem essas variáveis. O menu não é duplicado no header; o header itera o array.
 
 `includes/data.php` está vazio e não entra no fluxo.
 

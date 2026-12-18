@@ -1,15 +1,15 @@
 
 <header id="main-header" class="fixed w-full z-40 transition-all duration-300 bg-transparent py-5" role="banner">
     <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex justify-between items-center">
-            <div class="flex items-center gap-2">
+        <div class="flex justify-between items-center gap-4">
+            <div class="flex items-center gap-2 shrink-0">
                 <a href="index.php" class="flex items-center gap-2" aria-label="Ir para a página inicial">
                     <?php include __DIR__ . '/brand-mark.php'; ?>
                 </a>
             </div>
 
             <!-- Desktop Navigation -->
-            <nav class="hidden md:flex items-center space-x-8" aria-label="Navegação principal">
+            <nav class="hidden lg:flex items-center gap-4 xl:gap-8" aria-label="Navegação principal">
                 <?php foreach ($navLinks as $link): ?>
                     <?php if (isset($link['children'])): ?>
                         <?php
@@ -69,10 +69,10 @@
                         ?>
                         <a href="<?php echo htmlspecialchars($href, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>"
                            class="<?php echo $isExternal
-                               ? 'inline-flex items-center gap-1.5 text-slate-300 hover:text-gold-main font-medium transition-colors text-sm uppercase tracking-wide'
+                               ? 'inline-flex items-center gap-1.5 whitespace-nowrap text-slate-300 hover:text-gold-main font-medium transition-colors text-xs xl:text-sm uppercase tracking-wide'
                                : ($isPrimary
-                                   ? 'text-accent-green font-bold transition-colors text-sm uppercase tracking-wide'
-                                   : 'text-slate-300 hover:text-gold-main font-medium transition-colors text-sm uppercase tracking-wide'); ?>"<?php if ($isExternal): ?> target="_blank" rel="noopener noreferrer" aria-label="<?php echo htmlspecialchars($name . ' (abre em nova aba)', ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>"<?php endif; ?>>
+                                   ? 'whitespace-nowrap text-accent-green font-bold transition-colors text-xs xl:text-sm uppercase tracking-wide'
+                                   : 'whitespace-nowrap text-slate-300 hover:text-gold-main font-medium transition-colors text-xs xl:text-sm uppercase tracking-wide'); ?>"<?php if ($isExternal): ?> target="_blank" rel="noopener noreferrer" aria-label="<?php echo htmlspecialchars($name . ' (abre em nova aba)', ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>"<?php endif; ?>>
                             <?php echo htmlspecialchars($name, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>
                             <?php if ($isExternal): ?>
                                 <?php echo icon('external-link', 'class="w-3.5 h-3.5 shrink-0"'); ?>
@@ -83,7 +83,7 @@
             </nav>
 
             <!-- Mobile Menu Button -->
-            <button id="mobile-menu-btn" class="md:hidden text-slate-300 hover:text-white" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="mobile-menu">
+            <button id="mobile-menu-btn" class="lg:hidden text-slate-300 hover:text-white" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="mobile-menu">
                 <?php echo icon('menu', 'id="menu-icon" style="width: 28px; height: 28px;"'); ?>
                 <?php echo icon('x', 'id="close-icon" class="hidden" style="width: 28px; height: 28px;"'); ?>
             </button>
@@ -91,7 +91,7 @@
     </div>
 
     <!-- Mobile Navigation -->
-    <nav id="mobile-menu" class="mobile-menu-panel fixed inset-0 z-10 hidden overflow-y-auto bg-slate-950 md:hidden" aria-label="Menu mobile">
+    <nav id="mobile-menu" class="mobile-menu-panel fixed inset-0 z-10 hidden overflow-y-auto bg-slate-950 lg:hidden" aria-label="Menu mobile">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-28 pb-12">
             <?php foreach ($navLinks as $link): ?>
                 <?php if (isset($link['children'])): ?>
