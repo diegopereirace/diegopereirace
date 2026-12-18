@@ -34,10 +34,10 @@ Não há segunda página de conteúdo. `projeto.php` não existe.
 
 - 21 anos em tecnologia e 15 em engenharia de software.
 - Pós-graduação em Análise, Projeto e Gerência de Sistemas.
-- Fronteira atual: IA, Python e React, com base em PHP e Drupal.
+- Senioridade vale para engenharia, PHP e Drupal. Fronteira atual: IA, Python e React. Nenhum texto público diz “Dev Sênior em IA”, “Dev Sênior em Python” ou “Dev Sênior em React”.
 - Drupal é a base de CMS, junto com PHP. A página não diz que Diego garante segurança e não usa a expressão “alta segurança”.
 - Grupos de skill, nesta ordem: Base PHP & Drupal, IA em produção, Backend, Interface, Plataforma. Os itens são os de `$skills` em `includes/site-config.php`.
-- Cases, nesta ordem: Portais e sites institucionais em Drupal, Intranets e sistemas internos, Manutenção e evolução de sites legados, Dashboard com API, Qualificação de leads com IA e WhatsApp, App mobile híbrido com API em Drupal. Nenhum case nomeia cliente nem afirma que o projeto continua no ar ou sob manutenção.
+- Cases, nesta ordem: Portais e sites institucionais em Drupal, Intranets e sistemas internos, Manutenção e evolução de sites legados, Sistema de gestão de propostas comerciais, Plataforma de triagem de leads com IA. Nenhum case nomeia cliente, projeto ou persona, nem afirma que o projeto continua no ar ou sob manutenção. Um case feito com IA pode dizer que foi desenvolvido com o Cursor em Spec-Driven Development e aprovado por Diego (RN-011).
 - Contato: LinkedIn `https://linkedin.com/in/diegopereirace`, e-mail `diegopereirace@gmail.com`, WhatsApp `https://wa.me/558591966144`.
 - O rodapé mostra o ano corrente.
 

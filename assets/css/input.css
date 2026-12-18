@@ -173,11 +173,17 @@
   background: var(--gold-main);
 }
 
-/* Carrossel de projetos: ativo em todos os breakpoints, adaptado para telas pequenas. */
+/* Carrossel de projetos: item central em destaque, laterais menores e com blur. */
 .projects-track {
+  --projects-slide-w: 82%;
+  --projects-gap: 1rem;
+  gap: var(--projects-gap);
   scroll-snap-type: x mandatory;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
+  padding-block: 1.25rem 1.5rem;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
 }
 
 .projects-track::-webkit-scrollbar {
@@ -191,29 +197,40 @@
 }
 
 .projects-slide {
-  flex: 0 0 84%;
+  flex: 0 0 var(--projects-slide-w);
   min-width: 0;
   scroll-snap-align: center;
   scroll-snap-stop: always;
+  transform: scale(0.9);
+  opacity: 0.62;
+  filter: blur(1.5px);
+  transition: transform 320ms ease, opacity 320ms ease, filter 320ms ease;
+  cursor: pointer;
 }
 
-@media (max-width: 639px) {
-  .projects-slide.is-active .projects-card {
-    border-color: rgb(229 184 91 / 55%);
-    box-shadow: 0 16px 36px -20px rgb(0 0 0 / 75%), 0 0 28px -10px rgb(229 184 91 / 45%);
-  }
+.projects-slide.is-active {
+  transform: scale(1);
+  opacity: 1;
+  filter: blur(0);
+  z-index: 1;
+  cursor: default;
+}
+
+.projects-slide.is-active .projects-card {
+  border-color: rgb(229 184 91 / 60%);
+  box-shadow: 0 20px 44px -22px rgb(0 0 0 / 80%), 0 0 32px -12px rgb(229 184 91 / 50%);
 }
 
 @media (min-width: 640px) {
-  .projects-slide {
-    flex: 0 0 calc((100% - 1.5rem) / 2);
-    scroll-snap-align: start;
+  .projects-track {
+    --projects-slide-w: 58%;
+    --projects-gap: 1.5rem;
   }
 }
 
 @media (min-width: 1024px) {
-  .projects-slide {
-    flex: 0 0 calc((100% - 3rem) / 3);
+  .projects-track {
+    --projects-slide-w: 38%;
   }
 }
 
@@ -401,6 +418,7 @@
 @media (prefers-reduced-motion: reduce) {
   .skills-dot,
   .projects-nav,
+  .projects-slide,
   #code-loading.is-leaving,
   .surface-lift,
   .contact-link {

@@ -136,38 +136,32 @@ $projects = [
     [
         'title' => 'Portais e sites institucionais em Drupal',
         'icon' => 'layout',
-        'description' => 'Portais, sites institucionais e páginas de conteúdo em Drupal, do Drupal 7 ao 10/11, com módulos como Paragraphs e Webform, temas customizados e migrações de versão.',
-        'stack' => ['Drupal', 'PHP', 'Paragraphs', 'Webform', 'Twig']
+        'description' => 'Arquitetura e desenvolvimento de portais e sites institucionais do Drupal 6 ao 10/11: modelagem de conteúdo, layouts customizados com Views, Paragraphs e Layout Builder, módulos próprios e contribuídos (Webform, Pathauto, Metatag, Search API), temas Twig, JavaScript com API do Drupal (Drupal.behaviors e Ajax), exposição/consumo via JSON:API/REST e migrações de versão.',
+        'stack' => ['Drupal', 'PHP', 'Twig', 'Views', 'Paragraphs', 'JSON:API']
     ],
     [
         'title' => 'Intranets e sistemas internos',
         'icon' => 'layers',
-        'description' => 'Áreas restritas, sistemas de chamados e fluxos internos com controle por perfil de usuário, desenvolvidos e evoluídos em Drupal.',
-        'stack' => ['Drupal', 'PHP', 'Perfis de acesso']
+        'description' => 'Desenvolvimento e evolução de intranets, áreas restritas e sistemas de chamados em Drupal, com módulos customizados em PHP para regras de negócio, controles de acesso personalizados por perfil e autenticação tanto nativa quanto com importação e sincronização de usuários via API externa.',
+        'stack' => ['Drupal', 'PHP', 'Módulos custom', 'Integração via API', 'Perfis de acesso']
     ],
     [
         'title' => 'Manutenção e evolução de sites legados',
         'icon' => 'list-checks',
-        'description' => 'Sustentação de longo prazo de sites em Drupal 7: correções, atualizações, patches e ambientes em Docker.',
-        'stack' => ['Drupal 7', 'PHP', 'Docker']
+        'description' => 'Sustentação de longo prazo de sites legados em Drupal 7: correções, atualizações de core e módulos, aplicação de patches e melhoria de performance guiada pelas métricas do PageSpeed Insights, preservando a estabilidade de sistemas antigos.',
+        'stack' => ['Drupal 7', 'PHP', 'Performance', 'PageSpeed']
     ],
     [
-        'title' => 'Dashboard com API',
+        'title' => 'Sistema de gestão de propostas comerciais',
         'icon' => 'server',
-        'description' => 'Backend em Python/Django com API e BFF, e front-end de dashboard em TypeScript com Vite, TanStack e Tailwind CSS.',
-        'stack' => ['Python', 'Django', 'TypeScript', 'Vite', 'TanStack']
+        'description' => 'Backend em Drupal 11 para gestão de propostas comerciais, servindo um app mobile via API REST: módulos customizados, fluxo de propostas entre cinco perfis com controle de acesso por papel, autenticação e sincronização de usuários e propostas com API externa (JSON e SOAP) via Batch API, Cron e Queue Worker, e estatísticas de tempo de atuação por perfil.',
+        'stack' => ['Drupal 11', 'PHP', 'API REST', 'SOAP', 'Queue API', 'Paragraphs']
     ],
     [
-        'title' => 'Qualificação de leads com IA e WhatsApp',
+        'title' => 'Plataforma de triagem de leads com IA',
         'icon' => 'bot',
-        'description' => 'Sistema de qualificação de leads com IA integrado ao WhatsApp, com documentação OpenAPI, testes com Playwright, Docker e CI/CD.',
-        'stack' => ['IA', 'WhatsApp', 'OpenAPI', 'Playwright', 'Docker']
-    ],
-    [
-        'title' => 'App mobile híbrido com API em Drupal',
-        'icon' => 'code-2',
-        'description' => 'Aplicativo híbrido em Ionic/Cordova consumindo uma API construída em Drupal.',
-        'stack' => ['Ionic', 'Cordova', 'Drupal']
+        'description' => 'Triagem e qualificação de leads com IA por chat web e WhatsApp: backend em Python/FastAPI com agentes orquestrados em LangGraph, failover entre OpenAI e Anthropic, RAG e respostas em streaming, PostgreSQL, Redis, controle de acesso por papel e observabilidade com OpenTelemetry e Sentry; front-end em Next.js e TypeScript. Desenvolvida com o Cursor em Spec-Driven Development (GitHub Spec Kit), com testes em pytest, Vitest e Playwright e cada mudança aprovada por mim.',
+        'stack' => ['Python', 'FastAPI', 'LangGraph', 'Next.js', 'Cursor', 'Spec Kit']
     ]
 ];
 

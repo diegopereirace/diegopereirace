@@ -12,9 +12,8 @@ Um agente que busca o site obtém um resumo curto e estável, sem confundir HTML
 
 Fica na raiz e responde `200` como texto. O conteúdo afirma:
 
-- Diego Pereira, dev sênior em IA, Python e React.
-- 21 anos em tecnologia e 15 em engenharia de software.
-- Base em PHP e Drupal.
+- Diego Pereira, dev sênior em PHP e Drupal, com 21 anos em tecnologia e 15 em engenharia de software.
+- Fronteira atual: IA, Python e React. Não se afirma senioridade nessas áreas.
 - Experiência de produto com IA conversacional: FastAPI, LangGraph e Next.js, regras no backend e failover entre provedores.
 - Links: `https://diegopereirace.com.br/`, `https://linkedin.com/in/diegopereirace`, `mailto:diegopereirace@gmail.com`.
 

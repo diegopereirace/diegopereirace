@@ -31,7 +31,7 @@ Um case com nome real só entra com página e rótulo revisados antes do menu. O
 
 O site é de Diego Pereira, em `pt-BR`. Marca: `DiegoPereira{dev}` / `DIEGO PEREIRA {dev}`. Canônico: `https://diegopereirace.com.br/`.
 
-Números e formação fixos: 21 anos em tecnologia, 15 em engenharia de software, pós-graduação em Análise, Projeto e Gerência de Sistemas. Fronteira atual: IA, Python e React, com base em PHP e Drupal.
+Números e formação fixos: 21 anos em tecnologia, 15 em engenharia de software, pós-graduação em Análise, Projeto e Gerência de Sistemas. Senioridade vale para engenharia, PHP e Drupal. IA, Python e React são fronteira atual: o site não diz “Dev Sênior em IA”, “Dev Sênior em Python” nem “Dev Sênior em React”.
 
 O site não apresenta Diego como especialista em segurança e não afirma que ele garante a segurança de um sistema. Drupal entra como experiência de CMS e arquitetura. A expressão "alta segurança" não aparece no texto visível, nos metadados, em `llms.txt` nem na instrução do modelo.
 
@@ -55,7 +55,7 @@ Nos metadados de compartilhamento, PHP é a experiência principal: entra no tí
 
 A home é a página pública. Não há blog, CMS em runtime, área logada nem formulário além dos links de contato. `projeto.php` não existe.
 
-Os cases ficam na própria home, na seção `#projects`. Cada case é descrito pelo tipo de solução e pela stack, sem cliente, sem setor que identifique cliente e sem afirmar que o projeto continua no ar ou sob manutenção atual.
+Os cases ficam na própria home, na seção `#projects`. Cada case é descrito pelo tipo de solução e pela stack, sem cliente, sem nome de projeto, sem persona, sem setor que identifique cliente e sem afirmar que o projeto continua no ar ou sob manutenção atual. Um case só descreve o trabalho de Diego: o que outro profissional construiu não entra como se fosse dele.
 
 - SPEC: [site-publico.md](spec/site-publico.md)
 - ADR: [0001](adr/0001-site-php-sem-cms.md)
@@ -108,3 +108,9 @@ CSS, fonte e ícone vêm do próprio site. A home não carrega Tailwind, fonte o
 Skip link antes da marca, landmarks no header, no main e no footer, nome acessível em menu, ícone funcional e link externo. `prefers-reduced-motion: reduce` desliga a animação do hero, o crossfade do terminal, a entrada de Sobre, Skills, Projetos e Contato, a rolagem suave das âncoras e a contagem. 15 e 21 já estão no HTML.
 
 - SPEC: [site-publico.md](spec/site-publico.md), [geracao-de-codigo.md](spec/geracao-de-codigo.md), [navegacao.md](spec/navegacao.md)
+
+### RN-011 Desenvolvimento assistido por IA
+
+O site pode afirmar que Diego desenvolve com IA (Cursor e agentes) em Spec-Driven Development (GitHub Spec Kit), com a spec antes do código e cada mudança revisada, testada e aprovada por ele. Só um case realmente feito assim recebe essa frase. O texto não diz que a IA dispensa a revisão humana, e cada tecnologia citada num case precisa existir no projeto real.
+
+- SPEC: [site-publico.md](spec/site-publico.md)

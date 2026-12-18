@@ -5,14 +5,14 @@
             <h2 id="projects-heading" class="text-gold-metallic font-bold tracking-wide uppercase mb-2">Projetos &amp; Entregas</h2>
             <h3 class="text-3xl font-bold text-white">Entregas que marcaram minha trajetória</h3>
             <p class="mt-4 text-slate-400 max-w-2xl mx-auto">
-                Cases descritos pelo tipo de solução, sem identificar clientes. Cada entrega é apresentada como histórico de atuação.
+                Cases descritos pelo tipo de solução. Cada entrega é apresentada como histórico de atuação.
             </p>
         </div>
 
         <div class="reveal-on-scroll" data-projects-carousel>
             <div class="projects-viewport relative">
                 <ul
-                    class="projects-track flex gap-4 sm:gap-6 overflow-x-auto py-3 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:px-1"
+                    class="projects-track flex overflow-x-auto -mx-4 sm:-mx-6 lg:-mx-8"
                     data-projects-track
                     tabindex="0"
                     role="region"
@@ -44,7 +44,7 @@
             </div>
 
             <div class="projects-ui flex items-center justify-between sm:justify-center gap-4 sm:gap-6 mt-6" data-projects-ui>
-                <button type="button" class="skills-nav projects-nav" data-projects-prev aria-label="Projeto anterior" disabled>
+                <button type="button" class="skills-nav projects-nav" data-projects-prev aria-label="Projeto anterior">
                     <?php echo icon('chevron-left', 'width="20" height="20"'); ?>
                 </button>
 

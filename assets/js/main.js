@@ -406,40 +406,45 @@ bindScrollReveal();
 function bindProjectsCarousel() {
     const root = document.querySelector('[data-projects-carousel]');
     const track = root && root.querySelector('[data-projects-track]');
-    const slides = track ? [...track.querySelectorAll('[data-projects-slide]')] : [];
-    if (!root || !track || slides.length === 0) return;
+    const originals = track ? [...track.querySelectorAll('[data-projects-slide]')] : [];
+    if (!root || !track || originals.length === 0) return;
 
+    const count = originals.length;
+    const makeClone = (slide) => {
+        const clone = slide.cloneNode(true);
+        clone.classList.remove('is-active');
+        clone.setAttribute('aria-hidden', 'true');
+        clone.dataset.projectsClone = 'true';
+        return clone;
+    };
+
+    const beforeFrag = document.createDocumentFragment();
+    const afterFrag = document.createDocumentFragment();
+    originals.forEach((slide) => {
+        beforeFrag.appendChild(makeClone(slide));
+        afterFrag.appendChild(makeClone(slide));
+    });
+    track.insertBefore(beforeFrag, originals[0]);
+    track.appendChild(afterFrag);
+
+    const slides = [...track.querySelectorAll('[data-projects-slide]')];
     const dots = [...root.querySelectorAll('[data-projects-dot]')];
     const prev = root.querySelector('[data-projects-prev]');
     const next = root.querySelector('[data-projects-next]');
     const counter = root.querySelector('[data-projects-counter]');
-    const narrow = window.matchMedia('(max-width: 639px)');
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const total = String(slides.length).padStart(2, '0');
+    const total = String(count).padStart(2, '0');
 
     const pad = (n) => String(n).padStart(2, '0');
     const centerOf = (slide) => slide.offsetLeft + slide.offsetWidth / 2;
+    const setSpan = () => slides[count * 2].offsetLeft - slides[count].offsetLeft;
 
-    const nearest = () => {
-        if (narrow.matches) {
-            const mid = track.scrollLeft + track.clientWidth / 2;
-            let index = 0;
-            let best = Infinity;
-            slides.forEach((slide, i) => {
-                const dist = Math.abs(centerOf(slide) - mid);
-                if (dist < best) {
-                    best = dist;
-                    index = i;
-                }
-            });
-            return index;
-        }
-
-        const left = track.scrollLeft;
-        let index = 0;
+    const nearestDom = () => {
+        const mid = track.scrollLeft + track.clientWidth / 2;
+        let index = count;
         let best = Infinity;
         slides.forEach((slide, i) => {
-            const dist = Math.abs(slide.offsetLeft - left);
+            const dist = Math.abs(centerOf(slide) - mid);
             if (dist < best) {
                 best = dist;
                 index = i;
@@ -448,62 +453,125 @@ function bindProjectsCarousel() {
         return index;
     };
 
-    const atStart = () => track.scrollLeft <= 4;
-    const atEnd = () => track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
-
     const paint = () => {
-        const index = nearest();
-        slides.forEach((slide, i) => slide.classList.toggle('is-active', i === index));
+        const domIndex = nearestDom();
+        const logical = ((domIndex % count) + count) % count;
+        slides.forEach((slide, i) => slide.classList.toggle('is-active', i === domIndex));
         dots.forEach((dot, i) => {
-            const on = i === index;
+            const on = i === logical;
             dot.classList.toggle('is-active', on);
             if (on) dot.setAttribute('aria-current', 'true');
             else dot.removeAttribute('aria-current');
         });
-        if (counter) counter.textContent = pad(index + 1) + ' / ' + total;
-        if (prev) prev.disabled = atStart();
-        if (next) next.disabled = atEnd();
+        if (counter) counter.textContent = pad(logical + 1) + ' / ' + total;
+        if (prev) prev.disabled = false;
+        if (next) next.disabled = false;
     };
 
-    const go = (index) => {
-        const target = slides[Math.max(0, Math.min(slides.length - 1, index))];
+    const jumpTo = (domIndex) => {
+        const target = slides[domIndex];
         if (!target) return;
-        const left = narrow.matches
-            ? Math.max(0, centerOf(target) - track.clientWidth / 2)
-            : target.offsetLeft;
+        const prevSnap = track.style.scrollSnapType;
+        track.style.scrollSnapType = 'none';
+        track.scrollLeft = Math.max(0, centerOf(target) - track.clientWidth / 2);
+        paint();
+        requestAnimationFrame(() => {
+            track.style.scrollSnapType = prevSnap;
+        });
+    };
+
+    const normalize = () => {
+        const domIndex = nearestDom();
+        if (domIndex < count) {
+            const prevSnap = track.style.scrollSnapType;
+            track.style.scrollSnapType = 'none';
+            track.scrollLeft += setSpan();
+            paint();
+            requestAnimationFrame(() => {
+                track.style.scrollSnapType = prevSnap;
+            });
+        } else if (domIndex >= count * 2) {
+            const prevSnap = track.style.scrollSnapType;
+            track.style.scrollSnapType = 'none';
+            track.scrollLeft -= setSpan();
+            paint();
+            requestAnimationFrame(() => {
+                track.style.scrollSnapType = prevSnap;
+            });
+        }
+    };
+
+    const goDom = (domIndex) => {
+        const clamped = Math.max(0, Math.min(slides.length - 1, domIndex));
+        const target = slides[clamped];
+        if (!target) return;
         track.scrollTo({
-            left,
+            left: Math.max(0, centerOf(target) - track.clientWidth / 2),
             behavior: reduce.matches ? 'auto' : 'smooth',
         });
     };
 
     let raf = 0;
+    let settleTimer = 0;
     track.addEventListener('scroll', () => {
-        if (raf) return;
-        raf = requestAnimationFrame(() => {
-            raf = 0;
-            paint();
-        });
+        if (!raf) {
+            raf = requestAnimationFrame(() => {
+                raf = 0;
+                paint();
+            });
+        }
+        clearTimeout(settleTimer);
+        settleTimer = setTimeout(normalize, 140);
     }, { passive: true });
 
-    if (prev) prev.addEventListener('click', () => go(nearest() - 1));
-    if (next) next.addEventListener('click', () => go(nearest() + 1));
-    dots.forEach((dot, i) => dot.addEventListener('click', () => go(i)));
+    if (prev) prev.addEventListener('click', () => goDom(nearestDom() - 1));
+    if (next) next.addEventListener('click', () => goDom(nearestDom() + 1));
+    dots.forEach((dot, i) => dot.addEventListener('click', () => goDom(count + i)));
+    slides.forEach((slide, i) => {
+        slide.addEventListener('click', () => {
+            if (i !== nearestDom()) goDom(i);
+        });
+    });
 
     track.addEventListener('keydown', (event) => {
         if (event.key === 'ArrowRight') {
             event.preventDefault();
-            go(nearest() + 1);
+            goDom(nearestDom() + 1);
         } else if (event.key === 'ArrowLeft') {
             event.preventDefault();
-            go(nearest() - 1);
+            goDom(nearestDom() - 1);
         }
     });
 
-    narrow.addEventListener('change', paint);
     reduce.addEventListener('change', paint);
-    window.addEventListener('resize', paint, { passive: true });
-    paint();
+    window.addEventListener('resize', () => {
+        const logical = ((nearestDom() % count) + count) % count;
+        jumpTo(count + logical);
+    }, { passive: true });
+
+    let hovered = false;
+    let focused = false;
+    let autoplay = 0;
+    const restart = () => {
+        clearInterval(autoplay);
+        autoplay = setInterval(() => {
+            if (hovered || focused || document.hidden || reduce.matches) return;
+            goDom(nearestDom() + 1);
+        }, 5000);
+    };
+    root.addEventListener('pointerenter', () => { hovered = true; });
+    root.addEventListener('pointerleave', () => { hovered = false; restart(); });
+    root.addEventListener('focusin', () => { focused = true; });
+    root.addEventListener('focusout', (e) => {
+        if (root.contains(e.relatedTarget)) return;
+        focused = false;
+        restart();
+    });
+    track.addEventListener('touchstart', restart, { passive: true });
+    root.addEventListener('click', restart);
+
+    jumpTo(count);
+    restart();
 }
 
 function revealPlays(kind, narrow) {

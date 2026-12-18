@@ -19,7 +19,7 @@ require __DIR__ . '/includes/site-config.php';
 $navLinks = getNavLinks('home');
 
 $pageTitle = 'DiegoPereira{dev}';
-$metaDescription = 'Dev Sênior em PHP, Inteligência Artificial, Python e React. 21 anos em tecnologia e 15 em engenharia, com base em PHP e Drupal.';
+$metaDescription = 'Dev Sênior em PHP e Drupal. 21 anos em tecnologia e 15 em engenharia. Fronteira atual: Inteligência Artificial, Python e React.';
 $metaKeywords = 'PHP, Dev Sênior, Inteligência Artificial, FastAPI, LangGraph, Next.js, TypeScript, Python, PostgreSQL, OpenAI, Anthropic, Playwright, Cursor, Drupal';
 $canonicalUrl = 'https://diegopereirace.com.br/';
 $ogTitle = 'DiegoPereira{dev} · PHP · IA · Python & React · 21 anos em tecnologia';
@@ -78,7 +78,7 @@ $personJsonLd = [
     
     <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/css/app.css?v=25">
+    <link rel="stylesheet" href="assets/css/app.css?v=26">
     <style>
         :root {
             --accent-green: #34d399;
@@ -315,6 +315,6 @@ $personJsonLd = [
     <?php include 'includes/footer.php'; ?>
     
     <script src="assets/js/code-generator.js?v=28" defer></script>
-    <script src="assets/js/main.js?v=28" defer></script>
+    <script src="assets/js/main.js?v=30" defer></script>
 </body>
 </html>
