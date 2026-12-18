@@ -173,6 +173,69 @@
   background: var(--gold-main);
 }
 
+/* Carrossel de projetos: ativo em todos os breakpoints, adaptado para telas pequenas. */
+.projects-track {
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.projects-track::-webkit-scrollbar {
+  display: none;
+}
+
+.projects-track:focus-visible {
+  outline: 2px solid var(--gold-main);
+  outline-offset: 4px;
+  border-radius: 0.75rem;
+}
+
+.projects-slide {
+  flex: 0 0 84%;
+  min-width: 0;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
+@media (max-width: 639px) {
+  .projects-slide.is-active .projects-card {
+    border-color: rgb(229 184 91 / 55%);
+    box-shadow: 0 16px 36px -20px rgb(0 0 0 / 75%), 0 0 28px -10px rgb(229 184 91 / 45%);
+  }
+}
+
+@media (min-width: 640px) {
+  .projects-slide {
+    flex: 0 0 calc((100% - 1.5rem) / 2);
+    scroll-snap-align: start;
+  }
+}
+
+@media (min-width: 1024px) {
+  .projects-slide {
+    flex: 0 0 calc((100% - 3rem) / 3);
+  }
+}
+
+.projects-nav {
+  cursor: pointer;
+  transition: border-color 200ms ease, background-color 200ms ease, transform 200ms ease, opacity 200ms ease;
+}
+
+.projects-nav:hover:not(:disabled) {
+  border-color: rgb(229 184 91 / 65%);
+  background: rgb(229 184 91 / 14%);
+  transform: translateY(-1px);
+}
+
+.projects-nav:disabled {
+  cursor: not-allowed;
+}
+
+.projects-dot {
+  cursor: pointer;
+}
+
 #home,
 #about,
 #skills,
@@ -337,6 +400,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .skills-dot,
+  .projects-nav,
   #code-loading.is-leaving,
   .surface-lift,
   .contact-link {

@@ -400,7 +400,111 @@ function bindSkillsCarousel() {
 }
 
 bindSkillsCarousel();
+bindProjectsCarousel();
 bindScrollReveal();
+
+function bindProjectsCarousel() {
+    const root = document.querySelector('[data-projects-carousel]');
+    const track = root && root.querySelector('[data-projects-track]');
+    const slides = track ? [...track.querySelectorAll('[data-projects-slide]')] : [];
+    if (!root || !track || slides.length === 0) return;
+
+    const dots = [...root.querySelectorAll('[data-projects-dot]')];
+    const prev = root.querySelector('[data-projects-prev]');
+    const next = root.querySelector('[data-projects-next]');
+    const counter = root.querySelector('[data-projects-counter]');
+    const narrow = window.matchMedia('(max-width: 639px)');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const total = String(slides.length).padStart(2, '0');
+
+    const pad = (n) => String(n).padStart(2, '0');
+    const centerOf = (slide) => slide.offsetLeft + slide.offsetWidth / 2;
+
+    const nearest = () => {
+        if (narrow.matches) {
+            const mid = track.scrollLeft + track.clientWidth / 2;
+            let index = 0;
+            let best = Infinity;
+            slides.forEach((slide, i) => {
+                const dist = Math.abs(centerOf(slide) - mid);
+                if (dist < best) {
+                    best = dist;
+                    index = i;
+                }
+            });
+            return index;
+        }
+
+        const left = track.scrollLeft;
+        let index = 0;
+        let best = Infinity;
+        slides.forEach((slide, i) => {
+            const dist = Math.abs(slide.offsetLeft - left);
+            if (dist < best) {
+                best = dist;
+                index = i;
+            }
+        });
+        return index;
+    };
+
+    const atStart = () => track.scrollLeft <= 4;
+    const atEnd = () => track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+
+    const paint = () => {
+        const index = nearest();
+        slides.forEach((slide, i) => slide.classList.toggle('is-active', i === index));
+        dots.forEach((dot, i) => {
+            const on = i === index;
+            dot.classList.toggle('is-active', on);
+            if (on) dot.setAttribute('aria-current', 'true');
+            else dot.removeAttribute('aria-current');
+        });
+        if (counter) counter.textContent = pad(index + 1) + ' / ' + total;
+        if (prev) prev.disabled = atStart();
+        if (next) next.disabled = atEnd();
+    };
+
+    const go = (index) => {
+        const target = slides[Math.max(0, Math.min(slides.length - 1, index))];
+        if (!target) return;
+        const left = narrow.matches
+            ? Math.max(0, centerOf(target) - track.clientWidth / 2)
+            : target.offsetLeft;
+        track.scrollTo({
+            left,
+            behavior: reduce.matches ? 'auto' : 'smooth',
+        });
+    };
+
+    let raf = 0;
+    track.addEventListener('scroll', () => {
+        if (raf) return;
+        raf = requestAnimationFrame(() => {
+            raf = 0;
+            paint();
+        });
+    }, { passive: true });
+
+    if (prev) prev.addEventListener('click', () => go(nearest() - 1));
+    if (next) next.addEventListener('click', () => go(nearest() + 1));
+    dots.forEach((dot, i) => dot.addEventListener('click', () => go(i)));
+
+    track.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowRight') {
+            event.preventDefault();
+            go(nearest() + 1);
+        } else if (event.key === 'ArrowLeft') {
+            event.preventDefault();
+            go(nearest() - 1);
+        }
+    });
+
+    narrow.addEventListener('change', paint);
+    reduce.addEventListener('change', paint);
+    window.addEventListener('resize', paint, { passive: true });
+    paint();
+}
 
 function revealPlays(kind, narrow) {
     if (narrow) return kind !== 'card';
