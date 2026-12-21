@@ -1,5 +1,6 @@
 
 <header id="main-header" class="fixed w-full z-40 transition-all duration-300 bg-transparent py-5" role="banner">
+    <div class="scroll-progress" aria-hidden="true"></div>
     <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between items-center gap-4">
             <div class="flex items-center gap-2 shrink-0">
@@ -83,9 +84,8 @@
             </nav>
 
             <!-- Mobile Menu Button -->
-            <button id="mobile-menu-btn" class="lg:hidden text-slate-300 hover:text-white" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="mobile-menu">
-                <?php echo icon('menu', 'id="menu-icon" style="width: 28px; height: 28px;"'); ?>
-                <?php echo icon('x', 'id="close-icon" class="hidden" style="width: 28px; height: 28px;"'); ?>
+            <button id="mobile-menu-btn" class="lg:hidden text-slate-300 hover:text-white p-1" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="mobile-menu">
+                <span class="menu-toggle" aria-hidden="true"><span></span><span></span><span></span></span>
             </button>
         </div>
     </div>

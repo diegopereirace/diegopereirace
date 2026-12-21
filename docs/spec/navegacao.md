@@ -1,7 +1,7 @@
 # SPEC: Navegação
 
 - **Status:** Vigente
-- **Data:** 2026-12-18
+- **Data:** 2026-12-21
 - **ADRs:** [0002](../adr/0002-conteudo-declarado-em-php.md), [0009](../adr/0009-menu-capaz-de-submenu.md)
 
 ## Objetivo
@@ -30,11 +30,13 @@ Na home o prefixo das âncoras é vazio. Se alguma página chamar `getNavLinks()
 - A navegação horizontal fica visível. O botão hambúrguer fica oculto.
 - Clique numa âncora rola até o alvo (`block: start`). Com movimento permitido a rolagem é suave; com `prefers-reduced-motion: reduce` o salto é imediato. O título da seção fica abaixo do cabeçalho fixo.
 - Com scroll acima de 20px o header ganha fundo, blur e borda. No topo volta a ser transparente.
+- Uma barra dourada de 2px no rodapé do header acompanha a rolagem. Com movimento reduzido ela some.
+- No hover e no foco, o item do menu ganha um sublinhado que cresce. A seção atual permanece sublinhada.
 - Item `primary` usa peso e cor de destaque.
 
 ## Mobile
 
-- O botão hambúrguer controla `#mobile-menu` (`aria-expanded`, rótulo abre/fecha).
+- O botão hambúrguer controla `#mobile-menu` (`aria-expanded`, rótulo abre/fecha). Os três traços viram X ao abrir. Com movimento reduzido a troca é imediata.
 - Aberto, o painel cobre a viewport, trava o scroll do body e o header fica opaco.
 - Link com classe `mobile-link` fecha o painel. CONTRATE-ME é botão dourado. Link http(s) mostra ícone de saída e o nome acessível termina com “abre em nova aba”.
 - Escape fecha o painel e devolve o foco ao botão.

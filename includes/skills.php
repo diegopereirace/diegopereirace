@@ -15,7 +15,7 @@
                 <?php foreach ($skills as $index => $skill): ?>
                     <div class="skills-slide<?php echo $index === 0 ? ' is-active' : ''; ?>" data-skills-slide>
                         <div class="skills-card surface-lift reveal-on-scroll h-full bg-slate-800/50 rounded-xl p-6 border border-slate-700 group" tabindex="0">
-                            <div class="w-12 h-12 bg-slate-900 rounded-lg flex items-center justify-center mb-4 border border-slate-700 group-hover:border-gold-main/30 group-focus-visible:border-gold-main/30">
+                            <div class="card-icon w-12 h-12 bg-slate-900 rounded-lg flex items-center justify-center mb-4 border border-slate-700 group-hover:border-gold-main/30 group-focus-visible:border-gold-main/30">
                                 <?php echo icon($skill['icon'], 'class="text-gold-main"'); ?>
                             </div>
                             <h4 class="text-xl font-bold text-white mb-4"><?php echo htmlspecialchars($skill['category'], ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?></h4>

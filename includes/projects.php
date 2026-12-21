@@ -23,7 +23,7 @@
                         <li class="projects-slide<?php echo $index === 0 ? ' is-active' : ''; ?>" data-projects-slide>
                             <article class="projects-card surface-lift flex flex-col h-full bg-slate-900/60 rounded-xl p-6 border border-slate-700 group">
                                 <div class="flex items-start justify-between gap-4 mb-4">
-                                    <div class="w-12 h-12 bg-slate-950 rounded-lg flex items-center justify-center border border-slate-700 group-hover:border-gold-main/30 transition-colors">
+                                    <div class="card-icon w-12 h-12 bg-slate-950 rounded-lg flex items-center justify-center border border-slate-700 group-hover:border-gold-main/30 transition-colors">
                                         <?php echo icon($project['icon'], 'class="text-gold-main"'); ?>
                                     </div>
                                     <span class="font-mono text-xs text-slate-500 group-hover:text-gold-main/80 transition-colors" aria-hidden="true">
@@ -34,7 +34,7 @@
                                 <p class="text-slate-400 text-sm leading-relaxed mb-6"><?php echo htmlspecialchars($project['description'], ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?></p>
                                 <ul class="mt-auto flex flex-wrap gap-2" aria-label="Tecnologias">
                                     <?php foreach ($project['stack'] as $tech): ?>
-                                        <li class="px-2.5 py-1 rounded-full bg-gold-surface border border-gold-line text-gold-light font-mono text-xs"><?php echo htmlspecialchars($tech, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?></li>
+                                        <li class="stack-pill px-2.5 py-1 rounded-full bg-gold-surface border border-gold-line text-gold-light font-mono text-xs"><?php echo htmlspecialchars($tech, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?></li>
                                     <?php endforeach; ?>
                                 </ul>
                             </article>

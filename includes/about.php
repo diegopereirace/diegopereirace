@@ -11,7 +11,7 @@
                     Visão Geral da Carreira
                 </h3>
                 <div class="space-y-6 text-slate-300 leading-relaxed text-lg">
-                    <p class="border-l-4 border-accent-green pl-4 italic bg-slate-800/50 py-2 pr-2 rounded-r">
+                    <p class="about-quote border-l-4 border-accent-green pl-4 italic bg-slate-800/50 py-2 pr-2 rounded-r">
                         "Pós-graduado em <span class="text-accent-green font-bold">Análise, Projeto e Gerência de Sistemas</span>."
                     </p>
                     <p>

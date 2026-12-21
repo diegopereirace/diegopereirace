@@ -399,7 +399,228 @@
 
 #main-header a[aria-current="true"] {
   color: var(--gold-main);
-  box-shadow: inset 0 -2px 0 var(--gold-main);
+}
+
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  transform: scaleX(var(--read, 0));
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--gold-light), var(--gold-main), var(--gold-dark));
+  pointer-events: none;
+}
+
+.hero-cta {
+  transition: transform 200ms ease, background-color 200ms ease, border-color 200ms ease, color 200ms ease, box-shadow 200ms ease;
+}
+
+.hero-cta:focus-visible {
+  outline: 2px solid var(--gold-main);
+  outline-offset: 4px;
+}
+
+.hero-cta:active {
+  transform: translateY(1px);
+}
+
+#main-header nav[aria-label="Navegação principal"] a {
+  position: relative;
+}
+
+#main-header nav[aria-label="Navegação principal"] a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.2rem;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 200ms ease;
+}
+
+#main-header nav[aria-label="Navegação principal"] a:focus-visible::after,
+#main-header nav[aria-label="Navegação principal"] a[aria-current="true"]::after {
+  transform: scaleX(1);
+}
+
+.about-quote {
+  position: relative;
+  border-left-color: transparent;
+}
+
+.about-quote::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--accent-green, #34d399);
+  transform: scaleY(1);
+  transform-origin: top center;
+}
+
+.card-icon,
+.stack-pill {
+  transition: transform 200ms ease, border-color 200ms ease, color 200ms ease, background-color 200ms ease;
+}
+
+.menu-toggle {
+  display: block;
+  position: relative;
+  width: 1.5rem;
+  height: 1.15rem;
+}
+
+.menu-toggle span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  border-radius: 999px;
+  background: currentColor;
+  transition: transform 200ms ease, opacity 160ms ease, top 200ms ease;
+}
+
+.menu-toggle span:nth-child(1) { top: 0; }
+.menu-toggle span:nth-child(2) { top: 0.5rem; }
+.menu-toggle span:nth-child(3) { top: 1rem; }
+
+#mobile-menu-btn.is-open .menu-toggle span:nth-child(1) {
+  top: 0.5rem;
+  transform: rotate(45deg);
+}
+
+#mobile-menu-btn.is-open .menu-toggle span:nth-child(2) {
+  opacity: 0;
+}
+
+#mobile-menu-btn.is-open .menu-toggle span:nth-child(3) {
+  top: 0.5rem;
+  transform: rotate(-45deg);
+}
+
+#code-source {
+  transition: opacity 150ms ease;
+}
+
+#code-source.is-fading {
+  opacity: 0;
+}
+
+#code-content:not(.hidden) pre::after {
+  content: "";
+  display: inline-block;
+  width: 0.5ch;
+  height: 0.95em;
+  margin-left: 0.12em;
+  background: var(--gold-main);
+  vertical-align: text-bottom;
+}
+
+@media (max-width: 767px) {
+  .scroll-progress {
+    height: 2px;
+  }
+
+  #code-content:not(.hidden) pre::after {
+    width: 0.45ch;
+    height: 0.9em;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hero-cta:hover {
+    transform: translateY(-2px);
+  }
+
+  #main-header nav[aria-label="Navegação principal"] a:hover::after {
+    transform: scaleX(1);
+  }
+
+  .skills-card:hover .card-icon,
+  .projects-card:hover .card-icon,
+  .skills-card:focus-visible .card-icon {
+    transform: translateY(-1px);
+    border-color: rgb(229 184 91 / 45%);
+  }
+
+  .projects-card:hover .stack-pill {
+    border-color: rgb(229 184 91 / 55%);
+    background-color: rgb(229 184 91 / 18%);
+  }
+}
+
+@media (max-width: 767px) {
+  .skills-slide.is-active .card-icon,
+  .projects-slide.is-active .card-icon {
+    border-color: rgb(229 184 91 / 45%);
+  }
+
+  .projects-slide.is-active .stack-pill {
+    border-color: rgb(229 184 91 / 55%);
+    background-color: rgb(229 184 91 / 18%);
+  }
+}
+
+@media (min-width: 768px) {
+  .projects-slide.is-active .card-icon {
+    border-color: rgb(229 184 91 / 45%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-cta:focus-visible {
+    transform: translateY(-2px);
+  }
+
+  .reveal-on-scroll.will-reveal .about-quote::before {
+    transform: scaleY(0);
+  }
+
+  .reveal-on-scroll.is-in .about-quote::before {
+    animation: quote-bar 420ms ease both;
+  }
+
+  #code-content.is-entering pre::after,
+  #code-content:not(.hidden) pre::after {
+    animation: caret-blink 0.9s steps(1) 3;
+  }
+
+  .terminal-card.is-lit {
+    animation: terminal-glow 420ms ease;
+  }
+}
+
+@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+  .terminal-card.is-lit {
+    animation-name: terminal-glow-sm;
+  }
+}
+
+@keyframes quote-bar {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes caret-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@keyframes terminal-glow {
+  0%, 100% { box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.35); }
+  45% { box-shadow: 0 0 0 1px rgb(229 184 91 / 40%), 0 0 28px -8px rgb(229 184 91 / 42%); }
+}
+
+@keyframes terminal-glow-sm {
+  0%, 100% { box-shadow: 0 18px 36px -16px rgb(0 0 0 / 0.4); }
+  45% { box-shadow: 0 0 0 1px rgb(229 184 91 / 35%), 0 0 18px -8px rgb(229 184 91 / 38%); }
 }
 
 #main-header a.btn-accent-green[aria-current="true"] {
@@ -407,10 +628,15 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .surface-lift:hover,
   .surface-lift:focus-visible,
-  .contact-link:hover,
   .contact-link:focus-visible {
+    transform: translateY(-2px);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .surface-lift:hover,
+  .contact-link:hover {
     transform: translateY(-2px);
   }
 }
@@ -421,13 +647,38 @@
   .projects-slide,
   #code-loading.is-leaving,
   .surface-lift,
-  .contact-link {
+  .contact-link,
+  .hero-cta,
+  .card-icon,
+  .stack-pill,
+  .menu-toggle span,
+  #code-source,
+  #main-header nav[aria-label="Navegação principal"] a::after {
     transition: none;
   }
 
   #code-content.is-entering,
-  .reveal-on-scroll {
+  .reveal-on-scroll,
+  .reveal-on-scroll.is-in .about-quote::before,
+  #code-content:not(.hidden) pre::after,
+  .terminal-card.is-lit {
     animation: none;
+  }
+
+  .scroll-progress {
+    display: none;
+  }
+
+  .hero-cta:hover,
+  .hero-cta:focus-visible,
+  .hero-cta:active,
+  .skills-card:hover .card-icon,
+  .projects-card:hover .card-icon {
+    transform: none;
+  }
+
+  .about-quote::before {
+    transform: scaleY(1);
   }
 
   .reveal-on-scroll,

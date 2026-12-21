@@ -1,7 +1,7 @@
 # SPEC: Terminal do hero e geração de código
 
 - **Status:** Vigente
-- **Data:** 2026-12-16
+- **Data:** 2026-12-21
 - **ADRs:** [0004](../adr/0004-gemini-so-no-servidor.md), [0005](../adr/0005-trabalho-adiado-no-cliente.md), [0011](../adr/0011-terminal-sem-snippet-fixo.md), [0012](../adr/0012-gerador-comeca-no-parse.md)
 
 ## Objetivo
@@ -14,7 +14,7 @@ O hero mostra um cartão no formato de terminal. A primeira pintura é a animaç
 
 ## Quando a geração começa
 
-`index.php` inclui `assets/js/code-generator.js` com `defer`, antes de `main.js`. Assim que o script executa, o gerador sorteia `php`, `python` ou `typescript`, troca o nome no chrome para `PHP desta vez`, `Python desta vez` ou `TypeScript desta vez`, e chama o proxy. A troca do rótulo é imediata. A saída do carregamento, quando entra o texto da IA, do reserva ou do erro, é um crossfade de cerca de 250 ms. Com `prefers-reduced-motion: reduce`, essa saída é imediata. O título marca a linguagem sorteada nesta visita e não apresenta o bloco como exclusivo de uma delas. Não espera o evento `load`, clique nem rolagem. Analytics e o service worker continuam no gatilho adiado de [0005](../adr/0005-trabalho-adiado-no-cliente.md).
+`index.php` inclui `assets/js/code-generator.js` com `defer`, antes de `main.js`. Assim que o script executa, o gerador sorteia `php`, `python` ou `typescript`, troca o nome no chrome para `PHP desta vez`, `Python desta vez` ou `TypeScript desta vez`, e chama o proxy. A troca do rótulo é imediata. A saída do carregamento, quando entra o texto da IA, do reserva ou do erro, é um crossfade de cerca de 250 ms. A marca da fonte faz um fade de cerca de 150 ms. Depois do código no cartão, um caret dourado pisca três vezes e permanece; o cartão ganha um brilho dourado único. No viewport estreito o caret e o brilho ficam um pouco menores. Com `prefers-reduced-motion: reduce`, a saída é imediata, o caret fica estático, e o brilho e o fade da fonte não ocorrem. O título marca a linguagem sorteada nesta visita e não apresenta o bloco como exclusivo de uma delas. Não espera o evento `load`, clique nem rolagem. Analytics e o service worker continuam no gatilho adiado de [0005](../adr/0005-trabalho-adiado-no-cliente.md).
 
 A animação sai quando entra o texto da IA, o fallback ou a mensagem de erro. Se o POST passa de 12 segundos, o browser aborta e entra o reserva local.
 
@@ -68,7 +68,7 @@ O prompt sorteia uma cena por visita e pede um exemplo curto, na linguagem sorte
 5. `POST` válido sem `GEMINI_API_KEY` responde 503 e o cartão, depois do gatilho, continua mostrando código (o fallback).
 6. A resposta de sucesso não contém a chave.
 7. Nenhuma request do browser para `generativelanguage.googleapis.com` é necessária para o cartão funcionar. A CSP não libera essa origem em `connect-src`.
-8. Ao terminar o pedido, o carregamento sai em crossfade de cerca de 250 ms (imediato com movimento reduzido) e o cartão mostra o código da IA ou o fallback. O rótulo da linguagem já trocou na hora, antes desse fade.
+8. Ao terminar o pedido, o carregamento sai em crossfade de cerca de 250 ms (imediato com movimento reduzido) e o cartão mostra o código da IA ou o fallback. O rótulo da linguagem já trocou na hora, antes desse fade. Com movimento permitido, a fonte faz fade curto, o caret pisca e o cartão brilha uma vez.
 9. Sem clique e sem rolagem, o POST sai depois do parse. A animação não espera o gatilho de 15 segundos do analytics.
 
 ## Fora de escopo

@@ -5,6 +5,9 @@ let scrollTimeout;
 const handleScroll = () => {
     const header = document.getElementById('main-header');
     if (!header) return;
+
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    header.style.setProperty('--read', String(Math.min(1, window.scrollY / maxScroll)));
     
     if (header.classList.contains('is-menu-open')) {
         header.classList.add('bg-slate-950');
@@ -27,12 +30,11 @@ window.addEventListener('scroll', () => {
     }
     scrollTimeout = window.requestAnimationFrame(handleScroll);
 }, { passive: true });
+handleScroll();
 
 // Mobile menu
 const mobileMenuBtn = document.getElementById('mobile-menu-btn');
 const mobileMenu = document.getElementById('mobile-menu');
-const menuIcon = document.getElementById('menu-icon');
-const closeIcon = document.getElementById('close-icon');
 const mobileLinks = document.querySelectorAll('.mobile-link');
 
 function setMobileMenuOpen(open) {
@@ -43,8 +45,7 @@ function setMobileMenuOpen(open) {
         void mobileMenu.offsetWidth;
         mobileMenu.classList.add('mobile-menu-panel');
     }
-    if (menuIcon) menuIcon.classList.toggle('hidden', open);
-    if (closeIcon) closeIcon.classList.toggle('hidden', !open);
+    mobileMenuBtn.classList.toggle('is-open', open);
     mobileMenuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
     mobileMenuBtn.setAttribute('aria-label', open ? 'Fechar menu de navegação' : 'Abrir menu de navegação');
     document.body.classList.toggle('overflow-hidden', open);

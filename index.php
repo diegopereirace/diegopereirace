@@ -56,7 +56,7 @@ $siteJsonLd = [
 ];
 ?>
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="bg-slate-800">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -98,7 +98,7 @@ $siteJsonLd = [
     
     <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/css/app.css?v=26">
+    <link rel="stylesheet" href="assets/css/app.css?v=27">
     <style>
         :root {
             --accent-green: #34d399;
@@ -128,6 +128,10 @@ $siteJsonLd = [
             filter: blur(72px);
             pointer-events: none;
             transform: translate3d(var(--stain-x), var(--stain-y), 0) translate(-50%, -50%);
+        }
+        html {
+            background-color: var(--color-slate-800);
+            color-scheme: dark;
         }
         body { 
             font-family: 'Source Sans 3', sans-serif; 
@@ -233,8 +237,13 @@ $siteJsonLd = [
         .hover-lift {
             transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
-        .hover-lift:hover {
-            transform: translateY(-4px);
+        @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+            .hover-lift:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+            }
+        }
+        .hover-lift:focus-visible {
             box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
         }
         
@@ -311,6 +320,10 @@ $siteJsonLd = [
                 animation: none;
                 transform: scaleX(1);
             }
+            .hover-lift:hover,
+            .hover-lift:focus-visible {
+                transform: none;
+            }
             .code-load-lines span {
                 animation: none;
                 background: #334155;
@@ -334,7 +347,7 @@ $siteJsonLd = [
     
     <?php include 'includes/footer.php'; ?>
     
-    <script src="assets/js/code-generator.js?v=28" defer></script>
-    <script src="assets/js/main.js?v=30" defer></script>
+    <script src="assets/js/code-generator.js?v=29" defer></script>
+    <script src="assets/js/main.js?v=31" defer></script>
 </body>
 </html>

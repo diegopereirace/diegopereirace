@@ -19,10 +19,10 @@
                 Com base sólida em <span class="text-gold-metallic font-bold">PHP</span> e <span class="text-gold-metallic font-bold">Drupal</span>, com escalabilidade e responsabilidade em produção.
             </p>
             <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 animate-fade-in-up delay-400">
-                <a href="#contact" class="px-8 py-4 btn-accent-green font-semibold rounded-lg transition-all duration-300">
+                <a href="#contact" class="hero-cta px-8 py-4 btn-accent-green font-semibold rounded-lg transition-all duration-300">
                     Entrar em contato
                 </a>
-                <a href="#projects" class="px-8 py-4 bg-slate-800 hover:bg-gold-surface text-white hover:text-gold-light font-semibold rounded-lg border border-slate-700 hover:border-gold-line transition-all duration-300">
+                <a href="#projects" class="hero-cta px-8 py-4 bg-slate-800 hover:bg-gold-surface text-white hover:text-gold-light font-semibold rounded-lg border border-slate-700 hover:border-gold-line transition-all duration-300">
                     Ver projetos
                 </a>
             </div>
@@ -52,7 +52,7 @@
                 <div class="hero-glow absolute inset-0 rounded-2xl transform rotate-3 blur opacity-30" aria-hidden="true"></div>
                 
                 <!-- Code Terminal Card -->
-                <div class="relative bg-slate-900 rounded-2xl shadow-2xl border border-slate-700 overflow-hidden">
+                <div class="terminal-card relative bg-slate-900 rounded-2xl shadow-2xl border border-slate-700 overflow-hidden">
                     <!-- Terminal Header -->
                     <div class="bg-slate-800 px-4 py-3 flex items-center justify-between border-b border-slate-700">
                         <div class="flex gap-2" aria-hidden="true">

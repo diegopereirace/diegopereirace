@@ -1,5 +1,5 @@
 
-<footer id="contact" class="reveal-on-scroll bg-slate-800 py-12 border-t border-slate-700" role="contentinfo" aria-labelledby="footer-heading">
+<footer id="contact" class="reveal-on-scroll bg-slate-800 py-12" role="contentinfo" aria-labelledby="footer-heading">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col md:flex-row justify-between items-center">
             <div class="mb-6 md:mb-0">

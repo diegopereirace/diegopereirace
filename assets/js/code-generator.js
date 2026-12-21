@@ -579,7 +579,7 @@ Não use estas palavras: token, re-render, endpoint, alucinação, RAG, MCP, vib
         return !invalidSpecialCharPattern.test(code) && !startsWithNumberPattern.test(code);
     }
 
-    displayCode(code) {
+    displayCode(code, source = 'Fonte: IA') {
         const codeContent = document.getElementById('code-content');
         if (!codeContent) return;
 
@@ -587,7 +587,7 @@ Não use estas palavras: token, re-render, endpoint, alucinação, RAG, MCP, vib
 
         codeContent.innerHTML = `<pre class="text-slate-300 whitespace-pre-wrap break-words">${formattedCode}</pre>`;
         codeContent.classList.remove('hidden');
-        this.setSourceBadge('Fonte: IA');
+        this.setSourceBadge(source);
         this.hideLoading();
     }
 
@@ -1069,8 +1069,7 @@ export function FotoDoPrato({ prato }: { prato: Prato }) {
 
         const langFallbacks = fallbackCodes[this.currentLanguageType] || fallbackCodes.php;
         const randomCode = this.pickFresh(langFallbacks, `diego_code_gen_fallback_${this.currentLanguageType}`);
-        this.displayCode(randomCode);
-        this.setSourceBadge('Fonte: Fallback');
+        this.displayCode(randomCode, 'Fonte: Fallback');
     }
 
     showLoading() {
@@ -1097,6 +1096,12 @@ export function FotoDoPrato({ prato }: { prato: Prato }) {
             loading.dataset.leaving = '0';
             loading.classList.remove('flex', 'is-leaving');
             loading.classList.add('hidden');
+            const card = document.querySelector('.terminal-card');
+            if (card && !reduce.matches) {
+                card.classList.remove('is-lit');
+                void card.offsetWidth;
+                card.classList.add('is-lit');
+            }
         };
 
         const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -1140,8 +1145,17 @@ export function FotoDoPrato({ prato }: { prato: Prato }) {
 
     setSourceBadge(text) {
         const source = document.getElementById('code-source');
-        if (!source) return;
-        source.textContent = text;
+        if (!source || source.textContent === text) return;
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+        if (reduce.matches) {
+            source.textContent = text;
+            return;
+        }
+        source.classList.add('is-fading');
+        window.setTimeout(() => {
+            source.textContent = text;
+            source.classList.remove('is-fading');
+        }, 150);
     }
 }
 
