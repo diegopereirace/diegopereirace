@@ -18,7 +18,7 @@ Crawlers de assistente e o Lighthouse pedem um resumo estável do site. Se o arq
 
 - O resumo para agente é curto de propósito. Detalhe de engenharia fica nas SPECs, que o `robots.txt` pede para não indexar (`*.md`).
 - Apagar `llms.txt` produz 404, não uma home disfarçada.
-- O sitemap lista a home e âncoras `#about`, `#skills` e `#contact`.
+- O sitemap lista só a home canônica.
 
 ## Evidência
 

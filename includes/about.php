@@ -15,7 +15,7 @@
                         "Pós-graduado em <span class="text-accent-green font-bold">Análise, Projeto e Gerência de Sistemas</span>."
                     </p>
                     <p>
-                        Há <span class="text-accent-green font-bold">21 anos</span> em tecnologia e <span class="text-accent-green font-bold">15</span> em engenharia de software. O trabalho é sistema bem desenhado: análise clara, arquitetura estável e código que se mantém, de <span class="text-accent-green font-bold">PHP</span> e <span class="text-accent-green font-bold">Drupal</span> a <span class="text-accent-green font-bold">Python</span>, interfaces e <span class="text-accent-green font-bold">IA aplicada</span>.
+                        Sou <span class="text-accent-green font-bold">Diego Pereira</span>, dev sênior. Há <span class="text-accent-green font-bold">21 anos</span> em tecnologia e <span class="text-accent-green font-bold">15</span> em engenharia de software. O trabalho é sistema bem desenhado: análise clara, arquitetura estável e código que se mantém, de <span class="text-accent-green font-bold">PHP</span> e <span class="text-accent-green font-bold">Drupal</span> a <span class="text-accent-green font-bold">Python</span>, interfaces e <span class="text-accent-green font-bold">IA aplicada</span>.
                     </p>
                 </div>
                 </div>

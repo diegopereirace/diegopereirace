@@ -18,21 +18,41 @@ require __DIR__ . '/includes/site-config.php';
 
 $navLinks = getNavLinks('home');
 
-$pageTitle = 'DiegoPereira{dev} · Dev Sênior em PHP e Drupal';
+$pageTitle = 'Diego Pereira · Dev Sênior em PHP e Drupal';
 $metaDescription = 'Dev Sênior em PHP e Drupal. 21 anos em tecnologia e 15 em engenharia. Fronteira atual: Inteligência Artificial, Python e React.';
-$metaKeywords = 'PHP, Dev Sênior, Inteligência Artificial, FastAPI, LangGraph, Next.js, TypeScript, Python, PostgreSQL, OpenAI, Anthropic, Playwright, Cursor, Drupal';
+$metaKeywords = 'PHP, Diego Pereira, diegopereirace, Dev Sênior, Inteligência Artificial, FastAPI, LangGraph, Next.js, TypeScript, Python, PostgreSQL, OpenAI, Anthropic, Playwright, Cursor, Drupal';
 $canonicalUrl = 'https://diegopereirace.com.br/';
-$ogTitle = 'DiegoPereira{dev} · PHP · IA · Python & React · 21 anos em tecnologia';
+$ogTitle = 'Diego Pereira · PHP · IA · Python & React · 21 anos em tecnologia';
 $ogDescription = $metaDescription;
 $ogImage = 'https://diegopereirace.com.br/assets/imgs/og.jpg';
-$personJsonLd = [
+$personId = $canonicalUrl . '#person';
+$siteJsonLd = [
     '@context' => 'https://schema.org',
-    '@type' => 'Person',
-    'name' => 'Diego Pereira',
-    'jobTitle' => 'Desenvolvedor Web Sênior',
-    'url' => $canonicalUrl,
-    'email' => 'mailto:diegopereirace@gmail.com',
-    'sameAs' => ['https://linkedin.com/in/diegopereirace'],
+    '@graph' => [
+        [
+            '@type' => 'Person',
+            '@id' => $personId,
+            'name' => 'Diego Pereira',
+            'alternateName' => ['DiegoPereira{dev}', 'diegopereirace'],
+            'jobTitle' => 'Desenvolvedor Web Sênior',
+            'url' => $canonicalUrl,
+            'email' => 'mailto:diegopereirace@gmail.com',
+            'sameAs' => [
+                'https://linkedin.com/in/diegopereirace',
+                'https://github.com/diegopereirace',
+                'https://www.drupal.org/u/diegops',
+                'https://huggingface.co/diegopereirace',
+            ],
+        ],
+        [
+            '@type' => 'WebSite',
+            '@id' => $canonicalUrl . '#website',
+            'name' => 'Diego Pereira',
+            'url' => $canonicalUrl,
+            'publisher' => ['@id' => $personId],
+            'about' => ['@id' => $personId],
+        ],
+    ],
 ];
 ?>
 <!DOCTYPE html>
@@ -74,7 +94,7 @@ $personJsonLd = [
     <meta name="twitter:image" content="<?php echo htmlspecialchars($ogImage, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>" />
 
     <title><?php echo htmlspecialchars($pageTitle, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?></title>
-    <script type="application/ld+json"><?php echo json_encode($personJsonLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP); ?></script>
+    <script type="application/ld+json"><?php echo json_encode($siteJsonLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP); ?></script>
     
     <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>

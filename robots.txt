@@ -18,9 +18,6 @@ Disallow: /.env
 # Arquivos importantes
 Sitemap: https://diegopereirace.com.br/sitemap.xml
 
-# Crawl delay (opcional)
-Crawl-delay: 1
-
 # Bots específicos
 User-agent: Googlebot
 Allow: /

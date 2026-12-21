@@ -4,18 +4,7 @@ Resumo prático de todas as tecnologias e termos exibidos na seção **Tecnologi
 
 ---
 
-## 1. Base PHP & Drupal
-
-- **PHP**: Linguagem de programação voltada para a web que roda no servidor (backend). É a base do Drupal e do próprio portfólio.
-- **Drupal**: CMS (sistema de gerenciamento de conteúdo) e framework em PHP usado para portais, intranets e sistemas corporativos complexos.
-- **Composer**: Gerenciador de dependências do PHP. Instala e controla as versões das bibliotecas e módulos que o projeto usa (semelhante ao `npm` no JavaScript).
-- **Drush**: Ferramenta de linha de comando (CLI) do Drupal. Permite limpar cache, rodar atualizações de banco, exportar configurações e executar tarefas administrativas pelo terminal.
-- **Clean Architecture**: Forma de organizar o código separando regras de negócio de detalhes externos (banco de dados, framework, interface), para o sistema ficar mais fácil de manter e evoluir.
-- **APIs REST**: Padrão de comunicação entre sistemas pela web usando HTTP (`GET`, `POST`, `PUT`, `DELETE`) e geralmente JSON. Permite que um backend converse com um app mobile, outro site ou serviço externo.
-
----
-
-## 2. IA em produção
+## 1. IA em produção
 
 - **LangGraph**: Biblioteca em Python (da mesma família do LangChain) para montar fluxos de agentes de IA como um grafo de etapas e decisões — útil quando a IA precisa seguir passos controlados, consultar ferramentas ou voltar atrás.
 - **OpenAI**: Empresa criadora dos modelos GPT (como GPT-4o / GPT-4.1). No backend, é consumida via API para gerar respostas, classificar texto ou executar ações.
@@ -26,7 +15,7 @@ Resumo prático de todas as tecnologias e termos exibidos na seção **Tecnologi
 
 ---
 
-## 3. Backend
+## 2. Backend
 
 - **FastAPI**: Framework moderno em Python para criar APIs web rápidas. Gera documentação automática (Swagger/OpenAPI) e usa tipagem do Python para validar dados.
 - **PostgreSQL**: Banco de dados relacional robusto e muito usado em produção. Guarda tabelas, relacionamentos, transações e também suporta JSON e buscas vetoriais (muito usado com RAG).
@@ -37,7 +26,7 @@ Resumo prático de todas as tecnologias e termos exibidos na seção **Tecnologi
 
 ---
 
-## 4. Interface
+## 3. Interface
 
 - **Next.js**: Framework baseado em React para criar aplicações web completas. Cuida de rotas, renderização no servidor (SSR), performance e estrutura do projeto front-end.
 - **React**: Biblioteca JavaScript para construir interfaces divididas em componentes reutilizáveis (botões, cards, formulários) que se atualizam quando os dados mudam.
@@ -47,7 +36,7 @@ Resumo prático de todas as tecnologias e termos exibidos na seção **Tecnologi
 
 ---
 
-## 5. Plataforma
+## 4. Plataforma
 
 - **Docker**: Ferramenta que empacota a aplicação e tudo o que ela precisa em *containers*. Garante que o sistema rode igual na máquina local e no servidor de produção.
 - **Nginx**: Servidor web e proxy reverso muito rápido. Fica na frente da aplicação recebendo o tráfego HTTP/HTTPS, servindo arquivos estáticos e encaminhando requisições para o backend.
@@ -58,7 +47,7 @@ Resumo prático de todas as tecnologias e termos exibidos na seção **Tecnologi
 
 ---
 
-## 6. Spec-Driven Development & Como eu entrego
+## 5. Spec-Driven Development & Como eu entrego
 
 Termos que aparecem logo abaixo dos 5 cards na seção **Tecnologias** (`includes/skills.php`):
 

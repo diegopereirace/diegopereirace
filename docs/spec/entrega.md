@@ -1,7 +1,7 @@
 # SPEC: Entrega, cache e SEO
 
 - **Status:** Vigente
-- **Data:** 2026-12-18
+- **Data:** 2026-12-21
 - **ADRs:** [0003](../adr/0003-ui-sem-cdn-de-runtime.md), [0005](../adr/0005-trabalho-adiado-no-cliente.md), [0006](../adr/0006-pwa-com-cache-versionado.md)
 
 ## Objetivo
@@ -48,9 +48,9 @@ Mesma origem e só GET: estático em cache first; `.html`, `.php` e `/api/` em n
 
 ## SEO
 
-- Canonical da home: `https://diegopereirace.com.br/`.
+- Canonical da home: `https://diegopereirace.com.br/`. HTTP e `www` do domínio de produção redirecionam 301 para esse endereço. Host local não entra nesse redirect.
 - `robots.txt` permite `/`, bloqueia includes, dados, git, `node_modules`, `.env` e `*.md`, e cita o sitemap.
-- `sitemap.xml` lista `/`, `/#about`, `/#skills`, `/#projects` e `/#contact`.
+- `sitemap.xml` lista só `https://diegopereirace.com.br/`.
 - Analytics: gtag `G-V8Q40NWWTR`, carregado no mesmo gatilho adiado. A CSP autoriza `googletagmanager.com` e os hosts de coleta do Analytics.
 
 ## Critérios de aceite
@@ -61,6 +61,7 @@ Mesma origem e só GET: estático em cache first; `.html`, `.php` e `/api/` em n
 4. Resposta PHP da home não herda o expires de asset.
 5. Com o worker ativo, um refresh online de `/` busca a rede antes de servir HTML cacheado.
 6. `robots.txt` e `sitemap.xml` respondem 200 e o sitemap cita a home.
+7. Pedido HTTP ou `www` em `diegopereirace.com.br` responde 301 para `https://diegopereirace.com.br/` com o mesmo caminho.
 
 ## Fora de escopo
 

@@ -18,7 +18,8 @@ O `.htaccess`:
 - envia nosniff, `X-Frame-Options: SAMEORIGIN`, referrer `strict-origin-when-cross-origin` e a CSP do site;
 - liga cache longo para imagem e fonte, um mês para CSS e JS, e desliga expires em PHP;
 - comprime texto com `mod_deflate` quando o módulo existe;
-- se `llms.txt` ou `.well-known/ard.json` não forem arquivo, responde 404 em vez de cair no `index.php`.
+- se `llms.txt` ou `.well-known/ard.json` não forem arquivo, responde 404 em vez de cair no `index.php`;
+- no domínio de produção, HTTP e `www` redirecionam 301 para `https://diegopereirace.com.br/`. Host local não entra nesse redirect.
 
 `index.php` repete os headers de segurança na resposta PHP, para o caso de o Apache não aplicar `mod_headers`.
 

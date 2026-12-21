@@ -2,7 +2,7 @@
 
 Fonte única do que o site promete e do que uma alteração importante precisa respeitar ou reescrever aqui. A SPEC descreve o comportamento observado. O ADR registra a decisão técnica. Esta página é a regra.
 
-Data de referência: 2026-12-18.
+Data de referência: 2026-12-21.
 
 ## Como atualizar
 
@@ -29,13 +29,13 @@ Um case com nome real só entra com página e rótulo revisados antes do menu. O
 
 ### RN-002 Identidade e números públicos
 
-O site é de Diego Pereira, em `pt-BR`. Marca: `DiegoPereira{dev}` / `DIEGO PEREIRA {dev}`. Canônico: `https://diegopereirace.com.br/`.
+O site é de Diego Pereira, em `pt-BR`. Marca: `DiegoPereira{dev}` / `DIEGO PEREIRA {dev}`. Canônico: `https://diegopereirace.com.br/`. O título do documento abre com `Diego Pereira`. A marca visual continua `DiegoPereira{dev}`.
 
 Números e formação fixos: 21 anos em tecnologia, 15 em engenharia de software, pós-graduação em Análise, Projeto e Gerência de Sistemas. Senioridade vale para engenharia, PHP e Drupal. IA, Python e React são fronteira atual: o site não diz “Dev Sênior em IA”, “Dev Sênior em Python” nem “Dev Sênior em React”.
 
 O site não apresenta Diego como especialista em segurança e não afirma que ele garante a segurança de um sistema. Drupal entra como experiência de CMS e arquitetura. A expressão "alta segurança" não aparece no texto visível, nos metadados, em `llms.txt` nem na instrução do modelo.
 
-Nos metadados de compartilhamento, PHP é a experiência principal: entra no título e no começo da description, à frente de IA, Python e React.
+Nos metadados de compartilhamento, o título abre com `Diego Pereira` e PHP é a experiência principal: entra no título e no começo da description, à frente de IA, Python e React.
 
 - SPEC: [site-publico.md](spec/site-publico.md)
 
@@ -46,6 +46,8 @@ Nos metadados de compartilhamento, PHP é a experiência principal: entra no tí
 | LinkedIn | `https://linkedin.com/in/diegopereirace` | Home (rodapé e JSON-LD `sameAs`) e `llms.txt` |
 | E-mail | `diegopereirace@gmail.com` | Home (rodapé e JSON-LD), `llms.txt` e instrução do modelo no hero |
 | WhatsApp | `https://wa.me/558591966144` | Só na home |
+
+JSON-LD `sameAs` também lista os perfis públicos `https://github.com/diegopereirace`, `https://www.drupal.org/u/diegops` e `https://huggingface.co/diegopereirace`. Rodapé e `llms.txt` continuam só com LinkedIn, e-mail e, na home, WhatsApp.
 
 `llms.txt` não publica o WhatsApp. LinkedIn e WhatsApp abrem em nova aba.
 

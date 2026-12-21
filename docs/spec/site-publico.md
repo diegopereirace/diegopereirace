@@ -1,7 +1,7 @@
 # SPEC: Site público
 
 - **Status:** Vigente
-- **Data:** 2026-12-18
+- **Data:** 2026-12-21
 - **ADRs:** [0001](../adr/0001-site-php-sem-cms.md), [0002](../adr/0002-conteudo-declarado-em-php.md), [0008](../adr/0008-texto-publico-sem-confidencial.md)
 
 ## Objetivo
@@ -16,7 +16,7 @@ Uma página em português apresenta Diego Pereira como dev sênior, com trajetó
 | --- | --- | --- |
 | Cabeçalho fixo | — | Marca e menu. Ver [navegacao.md](navegacao.md) |
 | Hero | `#home` | Título, subtítulo `PHP & Drupal · IA · Python & React`, resumo, CTAs “Entrar em contato” (`#contact`) e “Ver projetos” (`#projects`), terminal. Ver [geracao-de-codigo.md](geracao-de-codigo.md) |
-| Sobre | `#about` | Carreira, quatro princípios, contadores 15 e 21 |
+| Sobre | `#about` | Nome, carreira, quatro princípios, contadores 15 e 21 |
 | Skills | `#skills` | Cinco grupos de tecnologia e o bloco de entrega com spec |
 | Projetos | `#projects` | Cases anônimos por tipo de solução. Itens de `$projects` em `includes/site-config.php` |
 | Rodapé | `#contact` | Frase curta, LinkedIn, e-mail, WhatsApp, ano |
@@ -25,13 +25,14 @@ Não há segunda página de conteúdo. `projeto.php` não existe.
 
 ## Identidade visível
 
-- Título do documento: `DiegoPereira{dev} · Dev Sênior em PHP e Drupal`.
+- Título do documento: `Diego Pereira · Dev Sênior em PHP e Drupal`.
 - Marca no header e no rodapé: `DIEGO PEREIRA {dev}`.
 - Tema escuro (`color-scheme: dark`, fundo slate, acento dourado `#E5B85B`).
 - Idioma do documento: `pt-BR`.
 
 ## Texto que a página sustenta
 
+- O Sobre abre com `Sou Diego Pereira, dev sênior.`
 - 21 anos em tecnologia e 15 em engenharia de software.
 - Pós-graduação em Análise, Projeto e Gerência de Sistemas.
 - Senioridade vale para engenharia, PHP e Drupal. Fronteira atual: IA, Python e React. Nenhum texto público diz “Dev Sênior em IA”, “Dev Sênior em Python” ou “Dev Sênior em React”.
@@ -45,7 +46,7 @@ A página não nomeia cliente, produto interno nem vertical confidencial.
 
 ## Metadados
 
-A home envia description, keywords, canonical, Open Graph e Twitter Card. O título de compartilhamento é `DiegoPereira{dev} · PHP · IA · Python & React · 21 anos em tecnologia`. A description abre com `Dev Sênior em PHP`, para o trecho curto do preview ainda citar PHP. Keywords começam por PHP. A imagem de preview é `https://diegopereirace.com.br/assets/imgs/og.jpg` (JPEG, 1200×630, menos de 600 KB), com logo, “Diego Pereira” e “Dev Sênior · PHP & Drupal · IA, Python & React”, sem cliente e sem promessa de segurança. O `<head>` traz JSON-LD `Person` com nome, cargo “Desenvolvedor Web Sênior”, `url` canônico, `email` `mailto:diegopereirace@gmail.com` e `sameAs` só com o LinkedIn. Os atributos dessas metatags saem com aspas: o filtro `remove_quotes` do PageSpeed fica desligado, porque o leitor do WhatsApp não lê a tag sem elas. `theme-color` é `#0f172a`.
+A home envia description, keywords, canonical, Open Graph e Twitter Card. O título de compartilhamento é `Diego Pereira · PHP · IA · Python & React · 21 anos em tecnologia`. A description abre com `Dev Sênior em PHP`, para o trecho curto do preview ainda citar PHP. Keywords começam por PHP e incluem `Diego Pereira` e `diegopereirace`. A imagem de preview é `https://diegopereirace.com.br/assets/imgs/og.jpg` (JPEG, 1200×630, menos de 600 KB), com logo, “Diego Pereira” e “Dev Sênior · PHP & Drupal · IA, Python & React”, sem cliente e sem promessa de segurança. O `<head>` traz JSON-LD com `Person` e `WebSite`. `Person` tem nome, `alternateName` `DiegoPereira{dev}` e `diegopereirace`, cargo “Desenvolvedor Web Sênior”, `url` canônico, `email` `mailto:diegopereirace@gmail.com` e `sameAs` com LinkedIn, GitHub, Drupal.org e Hugging Face. `WebSite` usa o nome `Diego Pereira`, a URL canônica e aponta para o mesmo `Person`. Os atributos dessas metatags saem com aspas: o filtro `remove_quotes` do PageSpeed fica desligado, porque o leitor do WhatsApp não lê a tag sem elas. `theme-color` é `#0f172a`.
 
 ## Acessibilidade
 
@@ -64,8 +65,9 @@ A home envia description, keywords, canonical, Open Graph e Twitter Card. O tít
 5. Tab a partir do topo alcança o skip link antes da marca.
 6. Nenhum texto renderizado cita nome de cliente ou de produto confidencial.
 7. O HTML da home traz `og:title`, `og:description`, `og:url` e `og:image` com aspas nos atributos. `og:image` aponta para `https://diegopereirace.com.br/assets/imgs/og.jpg`.
-8. `og:title` contém `PHP`. A description começa com `Dev Sênior em PHP`.
+8. `og:title` contém `PHP`. A description começa com `Dev Sênior em PHP`. O `<title>` abre com `Diego Pereira`.
 9. O HTML da home não contém `alta segurança` nem `Alta Segurança`. O cartão Responsabilidade não contém `auditoria`.
+10. O Sobre apresenta `Sou Diego Pereira, dev sênior`. O JSON-LD lista os quatro `sameAs` da RN-003.
 
 ## Fora de escopo
 
