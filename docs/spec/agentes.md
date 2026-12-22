@@ -1,7 +1,7 @@
 # SPEC: Descoberta para agentes
 
 - **Status:** Vigente
-- **Data:** 2026-12-18
+- **Data:** 2026-12-22
 - **ADRs:** [0008](../adr/0008-texto-publico-sem-confidencial.md), [0010](../adr/0010-descoberta-para-agentes.md)
 
 ## Objetivo
@@ -31,7 +31,7 @@ Se `llms.txt` ou `.well-known/ard.json` não forem arquivo no disco, o Apache re
 
 | Fonte | Motivo |
 | --- | --- |
-| `README.md` antigo, se ainda falar em Drupal 11 como aplicação | O runtime público é o PHP de `index.php`. Ver [ADR-0001](../adr/0001-site-php-sem-cms.md) |
+| Texto que trate Drupal 11 como aplicação no ar | O runtime público é o PHP de `index.php`. Ver [ADR-0001](../adr/0001-site-php-sem-cms.md) |
 | `metadata.json` | Descreve “PHP and Drupal specialist” e não lista a fronteira atual de IA |
 | `specs/001-…` | Requisitos do submenu, não o menu renderizado. Ver [navegacao.md](navegacao.md) |
 | Qualquer `*.md` via crawl | `robots.txt` pede `Disallow: /*.md$` |

@@ -84,25 +84,26 @@
             </nav>
 
             <!-- Mobile Menu Button -->
-            <button id="mobile-menu-btn" class="lg:hidden text-slate-300 hover:text-white p-1" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="mobile-menu">
+            <button id="mobile-menu-btn" class="mobile-menu-btn lg:hidden" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="mobile-menu">
                 <span class="menu-toggle" aria-hidden="true"><span></span><span></span><span></span></span>
             </button>
         </div>
     </div>
 
     <!-- Mobile Navigation -->
-    <nav id="mobile-menu" class="mobile-menu-panel fixed inset-0 z-10 hidden overflow-y-auto bg-slate-950 lg:hidden" aria-label="Menu mobile">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-28 pb-12">
+    <nav id="mobile-menu" class="mobile-menu-panel hidden lg:hidden" aria-label="Menu mobile">
+        <div class="mobile-menu-backdrop" data-menu-dismiss aria-hidden="true"></div>
+        <div class="mobile-menu-card">
             <?php foreach ($navLinks as $link): ?>
                 <?php if (isset($link['children'])): ?>
                     <?php
                         $parentActive = !empty($link['active']);
                         $parentName = $link['name'] ?? 'Projetos';
                     ?>
-                    <div class="border-b border-slate-800">
+                    <div class="mobile-menu-group">
                         <button type="button"
                                 id="nav-projetos-mobile-trigger"
-                                class="w-full py-4 text-left text-sm uppercase tracking-wide transition-colors <?php echo $parentActive
+                                class="mobile-menu-item w-full text-left <?php echo $parentActive
                                     ? 'text-gold-main font-medium'
                                     : 'text-slate-300 hover:text-gold-main'; ?>"
                                 aria-expanded="false"
@@ -110,7 +111,7 @@
                                 aria-controls="nav-projetos-mobile-panel">
                             <?php echo htmlspecialchars($parentName, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>
                         </button>
-                        <div id="nav-projetos-mobile-panel" class="hidden pb-2">
+                        <div id="nav-projetos-mobile-panel" class="hidden pb-1">
                             <?php foreach ($link['children'] as $child): ?>
                                 <?php
                                     $childHref = $child['href'] ?? '#';
@@ -123,7 +124,7 @@
                                         : $childName;
                                 ?>
                                 <a href="<?php echo htmlspecialchars($childHref, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>"
-                                   class="mobile-link flex items-center justify-between gap-3 py-3 pl-4 text-sm transition-colors <?php echo $childActive
+                                   class="mobile-link mobile-menu-item mobile-menu-item-child justify-between <?php echo $childActive
                                        ? 'text-gold-main'
                                        : 'text-slate-400 hover:text-gold-main'; ?>"<?php if ($childExternal): ?> target="_blank" rel="noopener noreferrer"<?php endif; ?>
                                    aria-label="<?php echo htmlspecialchars($childLabel, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>">
@@ -149,12 +150,12 @@
                     ?>
                     <?php if ($isPrimary): ?>
                         <a href="<?php echo htmlspecialchars($href, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>"
-                           class="mobile-link btn-accent-green mt-8 inline-flex rounded-lg px-8 py-4 font-bold transition-colors"<?php if ($isExternal): ?> target="_blank" rel="noopener noreferrer"<?php endif; ?>>
+                           class="mobile-link mobile-menu-cta btn-accent-green"<?php if ($isExternal): ?> target="_blank" rel="noopener noreferrer"<?php endif; ?>>
                             <?php echo htmlspecialchars($name, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>
                         </a>
                     <?php elseif ($isExternal): ?>
                         <a href="<?php echo htmlspecialchars($href, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>"
-                           class="mobile-link flex items-center justify-between gap-3 border-b border-slate-800 py-4 text-sm font-medium text-slate-400 transition-colors hover:text-gold-main"
+                           class="mobile-link mobile-menu-item mobile-menu-item-external justify-between text-slate-400 hover:text-gold-main"
                            target="_blank" rel="noopener noreferrer"
                            aria-label="<?php echo htmlspecialchars($name . ' (abre em nova aba)', ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>">
                             <span><?php echo htmlspecialchars($name, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?></span>
@@ -162,7 +163,7 @@
                         </a>
                     <?php else: ?>
                         <a href="<?php echo htmlspecialchars($href, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>"
-                           class="mobile-link block border-b border-slate-800 py-4 text-sm uppercase tracking-wide text-slate-300 transition-colors hover:text-gold-main">
+                           class="mobile-link mobile-menu-item text-slate-300 hover:text-gold-main">
                             <?php echo htmlspecialchars($name, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>
                         </a>
                     <?php endif; ?>

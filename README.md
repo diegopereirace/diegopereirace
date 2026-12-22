@@ -2,7 +2,7 @@
 
 Site público em PHP. Uma página (`index.php`) com cabeçalho, hero, sobre, tecnologias, projetos e contato. Canônico: [diegopereirace.com.br](https://diegopereirace.com.br/).
 
-O Apache ainda carrega regras herdadas do Drupal no `.htaccess`. A página não sobe o CMS. A descrição vigente está em [docs/adr/0001](docs/adr/0001-site-php-sem-cms.md).
+A página não sobe CMS. A descrição vigente está em [docs/adr/0001](docs/adr/0001-site-php-sem-cms.md).
 
 ## Documentação
 

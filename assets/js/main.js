@@ -69,6 +69,13 @@ if (mobileLinks.length > 0) {
     });
 }
 
+const mobileMenuDismiss = mobileMenu && mobileMenu.querySelector('[data-menu-dismiss]');
+if (mobileMenuDismiss) {
+    mobileMenuDismiss.addEventListener('click', () => {
+        setMobileMenuOpen(false);
+    });
+}
+
 document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && mobileMenuBtn && mobileMenuBtn.getAttribute('aria-expanded') === 'true') {
         setMobileMenuOpen(false);

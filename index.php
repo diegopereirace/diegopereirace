@@ -98,7 +98,7 @@ $siteJsonLd = [
     
     <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/css/app.css?v=28">
+    <link rel="stylesheet" href="assets/css/app.css?v=30">
     <style>
         :root {
             --accent-green: #34d399;
@@ -186,20 +186,6 @@ $siteJsonLd = [
             to { transform: none; }
         }
         
-        .mobile-menu-panel {
-            animation: mobileMenuFade 0.18s ease-out;
-        }
-        #mobile-menu a:focus-visible,
-        #mobile-menu button:focus-visible,
-        #mobile-menu-btn:focus-visible {
-            outline: 2px solid var(--gold-main);
-            outline-offset: 4px;
-        }
-        @keyframes mobileMenuFade {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
         .animate-fade-in {
             animation: fadeIn 0.45s ease-out both;
         }
@@ -348,6 +334,6 @@ $siteJsonLd = [
     <?php include 'includes/footer.php'; ?>
     
     <script src="assets/js/code-generator.js?v=29" defer></script>
-    <script src="assets/js/main.js?v=31" defer></script>
+    <script src="assets/js/main.js?v=32" defer></script>
 </body>
 </html>

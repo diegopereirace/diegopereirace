@@ -107,7 +107,7 @@ CSS, fonte e ícone vêm do próprio site. A home não carrega Tailwind, fonte o
 
 ### RN-010 Acessibilidade mínima da home
 
-Skip link antes da marca, landmarks no header, no main e no footer, nome acessível em menu, ícone funcional e link externo. `prefers-reduced-motion: reduce` desliga a animação do hero, o crossfade, o caret, o brilho e o fade da fonte do terminal, a entrada de Sobre, Skills, Projetos e Contato, a barra da citação, o deslocamento de CTAs e cards, a barra de progresso, o morph do menu, a rolagem suave das âncoras e a contagem. 15 e 21 já estão no HTML.
+Skip link antes da marca, landmarks no header, no main e no footer, nome acessível em menu, ícone funcional e link externo. `prefers-reduced-motion: reduce` desliga a animação do hero, o crossfade, o caret, o brilho e o fade da fonte do terminal, a entrada de Sobre, Skills, Projetos e Contato, a barra da citação, o deslocamento de CTAs e cards, a barra de progresso, o morph do menu, a entrada do cartão do menu mobile, a rolagem suave das âncoras e a contagem. 15 e 21 já estão no HTML.
 
 - SPEC: [site-publico.md](spec/site-publico.md), [geracao-de-codigo.md](spec/geracao-de-codigo.md), [navegacao.md](spec/navegacao.md)
 

@@ -472,6 +472,31 @@
   transition: transform 200ms ease, border-color 200ms ease, color 200ms ease, background-color 200ms ease;
 }
 
+.mobile-menu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid rgb(51 65 85);
+  border-radius: 0.75rem;
+  background: rgb(15 23 42 / 45%);
+  color: #cbd5e1;
+}
+
+@media (min-width: 1024px) {
+  .mobile-menu-btn {
+    display: none;
+  }
+}
+
+.mobile-menu-btn:hover,
+.mobile-menu-btn.is-open {
+  color: #fff;
+  border-color: rgb(229 184 91 / 40%);
+}
+
 .menu-toggle {
   display: block;
   position: relative;
@@ -505,6 +530,153 @@
 #mobile-menu-btn.is-open .menu-toggle span:nth-child(3) {
   top: 0.5rem;
   transform: rotate(-45deg);
+}
+
+#mobile-menu {
+  pointer-events: none;
+}
+
+#mobile-menu:not(.hidden) {
+  pointer-events: auto;
+}
+
+.mobile-menu-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: rgb(2 6 23 / 82%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.mobile-menu-card {
+  position: absolute;
+  z-index: 15;
+  top: calc(100% + 0.5rem);
+  left: 0.75rem;
+  right: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.55rem;
+  border: 1px solid rgb(30 41 59);
+  border-radius: 1rem;
+  background: rgb(2 6 23 / 96%);
+  box-shadow: 0 16px 36px -20px rgb(0 0 0 / 70%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.mobile-menu-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0.65rem 0.85rem 0.65rem 1rem;
+  border-radius: 0.65rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: color 160ms ease, background-color 160ms ease;
+}
+
+.mobile-menu-item-child,
+.mobile-menu-item-external {
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.mobile-menu-item-child {
+  min-height: 2.6rem;
+  padding-left: 1.35rem;
+}
+
+.mobile-menu-item:hover,
+.mobile-menu-item:focus-visible {
+  background: rgb(229 184 91 / 8%);
+}
+
+.mobile-menu-item[aria-current="true"] {
+  color: var(--gold-main);
+  background: rgb(229 184 91 / 10%);
+}
+
+.mobile-menu-item[aria-current="true"]::before {
+  content: "";
+  position: absolute;
+  left: 0.4rem;
+  top: 0.7rem;
+  bottom: 0.7rem;
+  width: 2px;
+  border-radius: 999px;
+  background: var(--gold-main);
+}
+
+.mobile-menu-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  margin-top: 0.45rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.mobile-menu-panel .mobile-menu-backdrop {
+  animation: mobile-menu-fade 180ms ease-out;
+}
+
+.mobile-menu-panel .mobile-menu-card {
+  animation: mobile-menu-card 200ms ease-out;
+}
+
+.mobile-menu-panel .mobile-menu-card > * {
+  animation: mobile-menu-item 200ms ease-out both;
+}
+
+.mobile-menu-panel .mobile-menu-card > *:nth-child(1) { animation-delay: 30ms; }
+.mobile-menu-panel .mobile-menu-card > *:nth-child(2) { animation-delay: 60ms; }
+.mobile-menu-panel .mobile-menu-card > *:nth-child(3) { animation-delay: 90ms; }
+.mobile-menu-panel .mobile-menu-card > *:nth-child(4) { animation-delay: 120ms; }
+.mobile-menu-panel .mobile-menu-card > *:nth-child(5) { animation-delay: 150ms; }
+.mobile-menu-panel .mobile-menu-card > *:nth-child(6) { animation-delay: 180ms; }
+
+@keyframes mobile-menu-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes mobile-menu-card {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes mobile-menu-item {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+#mobile-menu a:focus-visible,
+#mobile-menu button:focus-visible,
+#mobile-menu-btn:focus-visible {
+  outline: 2px solid var(--gold-main);
+  outline-offset: 3px;
 }
 
 #code-source {
@@ -654,6 +826,7 @@
   .card-icon,
   .stack-pill,
   .menu-toggle span,
+  .mobile-menu-item,
   #code-source,
   #main-header nav[aria-label="Navegação principal"] a::after {
     transition: none;
@@ -663,7 +836,10 @@
   .reveal-on-scroll,
   .reveal-on-scroll.is-in .about-quote::before,
   #code-content:not(.hidden) pre::after,
-  .terminal-card.is-lit {
+  .terminal-card.is-lit,
+  .mobile-menu-panel .mobile-menu-backdrop,
+  .mobile-menu-panel .mobile-menu-card,
+  .mobile-menu-panel .mobile-menu-card > * {
     animation: none;
   }
 

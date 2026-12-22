@@ -1,7 +1,7 @@
 # SPEC: Navegação
 
 - **Status:** Vigente
-- **Data:** 2026-12-21
+- **Data:** 2026-12-22
 - **ADRs:** [0002](../adr/0002-conteudo-declarado-em-php.md), [0009](../adr/0009-menu-capaz-de-submenu.md)
 
 ## Objetivo
@@ -37,9 +37,10 @@ Na home o prefixo das âncoras é vazio. Se alguma página chamar `getNavLinks()
 ## Mobile
 
 - O botão hambúrguer controla `#mobile-menu` (`aria-expanded`, rótulo abre/fecha). Os três traços viram X ao abrir. Com movimento reduzido a troca é imediata.
-- Aberto, o painel cobre a viewport, trava o scroll do body e o header fica opaco.
-- Link com classe `mobile-link` fecha o painel. CONTRATE-ME é botão dourado. Link http(s) mostra ícone de saída e o nome acessível termina com “abre em nova aba”.
-- Escape fecha o painel e devolve o foco ao botão.
+- Aberto, um cartão aparece abaixo do header, com margem lateral. A página fica atrás, escurecida e com blur. O header permanece visível e opaco. O scroll do body trava.
+- Com movimento permitido, o fundo entra em fade curto, o cartão desce 8px e os itens entram em sequência. Com `prefers-reduced-motion: reduce`, o cartão aparece na hora.
+- Link com classe `mobile-link` fecha o painel. CONTRATE-ME é botão verde de largura total no rodapé do cartão. Link http(s) mostra ícone de saída e o nome acessível termina com “abre em nova aba”.
+- Escape ou toque no fundo fecha o painel. Escape devolve o foco ao botão.
 
 ## Seção atual na home
 
@@ -66,7 +67,7 @@ O renderer já implementa o contrato abaixo. A config vigente não envia `childr
 1. Em viewport ≥ 1024px a home mostra os seis rótulos da tabela. **Projetos** é link para `#projects`, não botão de submenu.
 2. “Python para Análise de Dados” abre o Space do Hugging Face em nova aba.
 3. CONTRATE-ME rola até `#contact`.
-4. Em viewport &lt; 1024px os mesmos destinos aparecem só depois de abrir o hambúrguer, e o painel fecha ao escolher um link.
+4. Em viewport &lt; 1024px os mesmos destinos aparecem só depois de abrir o hambúrguer, num cartão abaixo do header, e o painel fecha ao escolher um link ou ao tocar o fundo.
 5. Escape com o painel aberto fecha e foca o botão.
 6. Redimensionar a janela não deixa o painel mobile visível no desktop.
 7. Ao rolar a home, a marca de seção segue Home, Sobre, Skills, Projetos e CONTRATE-ME na barra larga e no menu mobile. O item do Hugging Face não recebe `aria-current`.
