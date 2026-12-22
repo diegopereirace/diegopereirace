@@ -154,7 +154,7 @@ jobs:
                       print(f"upload: {path}")
                       last_error = None
                       break
-                  except (ftplib.all_errors, OSError) as exc:
+                  except ftplib.all_errors as exc:
                       last_error = exc
                       print(f"retry {attempt}/3: {path}: {exc}")
                       try:
@@ -176,7 +176,7 @@ jobs:
           try:
               ftp.delete("assets/js/sw.js")
               print("removed: assets/js/sw.js")
-          except (ftplib.all_errors, OSError) as exc:
+          except ftplib.all_errors as exc:
               print(f"old service worker not removed: {exc}")
 
           mismatches = []
@@ -184,7 +184,7 @@ jobs:
               buffer = io.BytesIO()
               try:
                   ftp.retrbinary(f"RETR {path}", buffer.write)
-              except (ftplib.all_errors, OSError) as exc:
+              except ftplib.all_errors as exc:
                   try:
                       ftp.close()
                   except Exception:
@@ -193,7 +193,7 @@ jobs:
                   buffer = io.BytesIO()
                   try:
                       ftp.retrbinary(f"RETR {path}", buffer.write)
-                  except (ftplib.all_errors, OSError) as retry_error:
+                  except ftplib.all_errors as retry_error:
                       mismatches.append(f"{path}: download failed: {retry_error or exc}")
                       continue
               local_hash = hashlib.sha256(open(path, "rb").read()).hexdigest()
