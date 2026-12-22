@@ -2,7 +2,7 @@
 
 Fonte única do que o site promete e do que uma alteração importante precisa respeitar ou reescrever aqui. A SPEC descreve o comportamento observado. O ADR registra a decisão técnica. Esta página é a regra.
 
-Data de referência: 2026-12-21.
+Data de referência: 2026-12-22.
 
 ## Como atualizar
 
@@ -114,5 +114,11 @@ Skip link antes da marca, landmarks no header, no main e no footer, nome acessí
 ### RN-011 Desenvolvimento assistido por IA
 
 O site pode afirmar que Diego desenvolve com IA (Cursor e agentes) em Spec-Driven Development (GitHub Spec Kit), com a spec antes do código e cada mudança revisada, testada e aprovada por ele. Só um case realmente feito assim recebe essa frase. O texto não diz que a IA dispensa a revisão humana, e cada tecnologia citada num case precisa existir no projeto real.
+
+- SPEC: [site-publico.md](spec/site-publico.md)
+
+### RN-012 Stack desta página no rodapé
+
+O rodapé afirma como esta página foi feita: `Feito com PHP, Tailwind CSS, JavaScript e Gemini`. A lista é a stack do site público. Não cita Drupal, React, Python, FastAPI nem outra tecnologia da carreira que o runtime desta home não usa.
 
 - SPEC: [site-publico.md](spec/site-publico.md)

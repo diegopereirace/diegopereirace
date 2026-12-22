@@ -1,7 +1,7 @@
 # SPEC: Site público
 
 - **Status:** Vigente
-- **Data:** 2026-12-21
+- **Data:** 2026-12-22
 - **ADRs:** [0001](../adr/0001-site-php-sem-cms.md), [0002](../adr/0002-conteudo-declarado-em-php.md), [0008](../adr/0008-texto-publico-sem-confidencial.md)
 
 ## Objetivo
@@ -19,7 +19,7 @@ Uma página em português apresenta Diego Pereira como dev sênior, com trajetó
 | Sobre | `#about` | Nome, carreira, quatro princípios, contadores 15 e 21 |
 | Skills | `#skills` | Cinco grupos de tecnologia e o bloco de entrega com spec |
 | Projetos | `#projects` | Cases anônimos por tipo de solução. Itens de `$projects` em `includes/site-config.php` |
-| Rodapé | `#contact` | Frase curta, LinkedIn, e-mail, WhatsApp, ano |
+| Rodapé | `#contact` | Frase da stack desta página, LinkedIn, e-mail, WhatsApp, ano |
 
 Não há segunda página de conteúdo. `projeto.php` não existe.
 
@@ -40,7 +40,7 @@ Não há segunda página de conteúdo. `projeto.php` não existe.
 - Grupos de skill, nesta ordem: Base PHP & Drupal, IA em produção, Backend, Interface, Plataforma. Os itens são os de `$skills` em `includes/site-config.php`.
 - Cases, nesta ordem: Portais e sites institucionais em Drupal, Intranets e sistemas internos, Manutenção e evolução de sites legados, Sistema de gestão de propostas comerciais, Plataforma de triagem de leads com IA. Nenhum case nomeia cliente, projeto ou persona, nem afirma que o projeto continua no ar ou sob manutenção. Um case feito com IA pode dizer que foi desenvolvido com o Cursor em Spec-Driven Development e aprovado por Diego (RN-011).
 - Contato: LinkedIn `https://linkedin.com/in/diegopereirace`, e-mail `diegopereirace@gmail.com`, WhatsApp `https://wa.me/558591966144`.
-- O rodapé mostra o ano corrente.
+- O rodapé mostra `©` seguido do ano corrente e de `Diego Pereira`, e a frase `Feito com PHP, Tailwind CSS, JavaScript e Gemini`. Essa lista é a stack desta página, não a carreira.
 
 A página não nomeia cliente, produto interno nem vertical confidencial.
 

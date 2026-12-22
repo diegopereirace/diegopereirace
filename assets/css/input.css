@@ -383,18 +383,20 @@
 }
 
 .surface-lift:hover,
-.surface-lift:focus-visible,
-.contact-link:hover,
-.contact-link:focus-visible {
+.surface-lift:focus-visible {
   border-color: rgb(229 184 91 / 55%);
   box-shadow: 0 8px 22px -16px rgb(0 0 0 / 70%), 0 0 0 1px rgb(229 184 91 / 35%);
 }
 
 .surface-lift:focus-visible,
-.contact-link:focus-visible,
 #main-header a:focus-visible {
   outline: 2px solid var(--gold-main);
   outline-offset: 4px;
+}
+
+.contact-link:focus,
+.contact-link:focus-visible {
+  outline: none;
 }
 
 #main-header a[aria-current="true"] {
