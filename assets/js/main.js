@@ -739,7 +739,13 @@ function registerServiceWorker() {
         location.hostname.includes('.local');
     if (!secure) return;
 
-    navigator.serviceWorker.register('/assets/js/sw.js')
+    navigator.serviceWorker.getRegistrations()
+        .then((regs) => Promise.all(
+            regs
+                .filter((reg) => (reg.active || reg.waiting || reg.installing)?.scriptURL.includes('/assets/js/sw.js'))
+                .map((reg) => reg.unregister())
+        ))
+        .then(() => navigator.serviceWorker.register('/sw.js'))
         .catch((err) => {
             console.warn('Service Worker não pôde ser registrado:', err.message);
         });

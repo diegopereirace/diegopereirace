@@ -28,4 +28,4 @@ O service worker não intercepta pedido que não seja GET, então o POST não es
 - Os dois `<script defer>` em `index.php`.
 - `init()` e `requestSignal()` em `assets/js/code-generator.js`.
 - `generationConfig` e `geminiPost()` em `generate-code.php`.
-- O `fetch` de `assets/js/sw.js` ignora método diferente de GET.
+- O `fetch` de `sw.js` ignora método diferente de GET.

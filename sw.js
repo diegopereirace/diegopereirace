@@ -1,5 +1,5 @@
 // Service Worker para cache offline e performance
-const CACHE_VERSION = 'diego-pereira-v1.0.42';
+const CACHE_VERSION = 'diego-pereira-v1.0.61';
 const CACHE_NAME = `portfolio-${CACHE_VERSION}`;
 
 // Arquivos para cache imediato (apenas recursos críticos que existem)
@@ -7,9 +7,9 @@ const PRECACHE_URLS = [
   '/assets/imgs/logo-header.png?v=2',
   '/assets/imgs/logo-header.webp?v=2',
   '/assets/imgs/logo-header.avif?v=2',
-  '/assets/js/main.js?v=32',
+  '/assets/js/main.js?v=37',
   '/assets/js/code-generator.js?v=29',
-  '/assets/css/app.css?v=30',
+  '/assets/css/app.css?v=48',
   '/assets/fonts/fraunces.woff2',
   '/assets/fonts/source-sans-3.woff2'
 ];
@@ -157,20 +157,3 @@ async function staleWhileRevalidate(request) {
   
   return cached || fetchPromise;
 }
-
-// Mensagens do cliente
-self.addEventListener('message', event => {
-  if (event.data.action === 'skipWaiting') {
-    self.skipWaiting();
-  }
-  
-  if (event.data.action === 'clearCache') {
-    event.waitUntil(
-      caches.delete(CACHE_NAME).then(() => {
-        return self.clients.matchAll();
-      }).then(clients => {
-        clients.forEach(client => client.postMessage({ action: 'cacheCleared' }));
-      })
-    );
-  }
-});

@@ -2,7 +2,7 @@
 
 - **Status:** Vigente
 - **Data:** 2026-12-22
-- **ADRs:** [0003](../adr/0003-ui-sem-cdn-de-runtime.md), [0005](../adr/0005-trabalho-adiado-no-cliente.md), [0006](../adr/0006-pwa-com-cache-versionado.md)
+- **ADRs:** [0003](../adr/0003-ui-sem-cdn-de-runtime.md), [0005](../adr/0005-trabalho-adiado-no-cliente.md), [0006](../adr/0006-pwa-com-cache-versionado.md), [0013](../adr/0013-service-worker-na-raiz.md)
 
 ## Objetivo
 
@@ -11,7 +11,7 @@ A home chega com CSS, fonte e logo locais, cache longo nos assets e HTML sempre 
 ## CSS e fonte
 
 - Comando: `npm run build:css` (Tailwind 4.3.5, entrada `assets/css/input.css`, saída minificada `assets/css/app.css`).
-- A home carrega `assets/css/app.css?v=30`.
+- A home carrega `assets/css/app.css?v=48`.
 - Preload de `assets/fonts/fraunces.woff2` e `assets/fonts/source-sans-3.woff2`.
 - JetBrains Mono usa `font-display: optional`. Fraunces e Source Sans 3 usam `swap`.
 - Paleta dourada em `:root` (`--gold-main` `#E5B85B` e variantes). O tema do Tailwind, em `assets/css/input.css`, estende `gold` e `slate.950`.
@@ -34,13 +34,13 @@ Quando `mod_expires` e `mod_headers` estão ativos:
 
 `mod_deflate` comprime HTML, CSS, JS, JSON e SVG quando o módulo existe.
 
-A query `?v=` é o invalidação manual junto com `CACHE_VERSION` do service worker. Os dois hoje apontam a mesma geração de `main.js` e `app.css` (`main.js?v=32`, `code-generator.js?v=29`, `app.css?v=30`, cache `diego-pereira-v1.0.42`).
+A query `?v=` é o invalidação manual junto com `CACHE_VERSION` do service worker. Os dois hoje apontam a mesma geração de `main.js` e `app.css` (`main.js?v=37`, `code-generator.js?v=29`, `app.css?v=48`, cache `diego-pereira-v1.0.61`).
 
 ## Service worker
 
-Registro só em HTTPS, `localhost`, `127.0.0.1`, host contendo `.ddev.site` ou `.local`, e só depois do gatilho adiado.
+Registro só em HTTPS, `localhost`, `127.0.0.1`, host contendo `.ddev.site` ou `.local`, e só depois do gatilho adiado. O arquivo é `/sw.js`, com escopo `/`. Registro antigo de `/assets/js/sw.js` é desfeito antes desse registro. Pedido a `/assets/js/sw.js` responde 404.
 
-Precache: logos PNG, WebP e AVIF, `main.js?v=32`, `code-generator.js?v=29`, `app.css?v=30`, Fraunces e Source Sans 3. Instalação usa `skipWaiting`. Ativação apaga caches `portfolio-*` antigos e faz `clients.claim()`.
+Precache: logos PNG, WebP e AVIF, `main.js?v=37`, `code-generator.js?v=29`, `app.css?v=48`, Fraunces e Source Sans 3. Instalação usa `skipWaiting`. Ativação apaga caches `portfolio-*` antigos e faz `clients.claim()`.
 
 Mesma origem e só GET: estático em cache first; `.html`, `.php` e `/api/` em network first; o restante stale while revalidate. Outra origem e qualquer método que não seja GET não são interceptados.
 

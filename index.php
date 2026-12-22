@@ -98,7 +98,7 @@ $siteJsonLd = [
     
     <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/css/app.css?v=30">
+    <link rel="stylesheet" href="assets/css/app.css?v=48">
     <style>
         :root {
             --accent-green: #34d399;
@@ -334,6 +334,6 @@ $siteJsonLd = [
     <?php include 'includes/footer.php'; ?>
     
     <script src="assets/js/code-generator.js?v=29" defer></script>
-    <script src="assets/js/main.js?v=32" defer></script>
+    <script src="assets/js/main.js?v=37" defer></script>
 </body>
 </html>

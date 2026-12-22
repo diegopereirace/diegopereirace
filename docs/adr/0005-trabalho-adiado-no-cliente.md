@@ -9,7 +9,7 @@ A primeira pintura do hero precisa do HTML, do CSS e do trecho estático de cód
 
 ## Decisão
 
-`scheduleDeferredWork()` em `assets/js/main.js` dispara uma vez, no primeiro destes eventos: pointerdown, keydown, scroll acima de 40px, ou 15 segundos. Aí carrega o gtag (`G-V8Q40NWWTR`) e registra `/assets/js/sw.js`. O gerador do hero não espera este gatilho.
+`scheduleDeferredWork()` em `assets/js/main.js` dispara uma vez, no primeiro destes eventos: pointerdown, keydown, scroll acima de 40px, ou 15 segundos. Aí carrega o gtag (`G-V8Q40NWWTR`) e registra `/sw.js`. O gerador do hero não espera este gatilho.
 
 Quem não interage e sai antes dos 15 segundos não envia analytics. O gerador já começou no parse.
 

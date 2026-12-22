@@ -158,6 +158,9 @@ AddType application/json json
   RewriteRule ^llms\.txt$ - [R=404,L]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteRule ^\.well-known/ard\.json$ - [R=404,L]
+  # Worker antigo: 404, senão o rewrite devolve a home e a atualização falha em HTML.
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^assets/js/sw\.js$ - [R=404,L]
 
   # Pass all requests not referring directly to files in the filesystem to
   # index.php.

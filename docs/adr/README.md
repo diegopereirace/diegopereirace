@@ -16,5 +16,6 @@ Registro retrospectivo. Cada ADR descreve uma decisão que o código já aplica.
 | [0010](0010-descoberta-para-agentes.md) | Agentes leem `llms.txt` e `ard.json`, com 404 se o arquivo sumir | Aceito |
 | [0011](0011-terminal-sem-snippet-fixo.md) | O terminal abre na animação, sem snippet fixo | Aceito |
 | [0012](0012-gerador-comeca-no-parse.md) | O gerador do hero começa no parse | Aceito |
+| [0013](0013-service-worker-na-raiz.md) | Service worker na raiz, com escopo `/` | Aceito |
 
 Formato: contexto, decisão, consequências, evidência no código. Uma decisão nova entra como o próximo número. Não reescrever um ADR aceito; substituir com outro ADR que aponte o anterior.
