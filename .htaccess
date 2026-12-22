@@ -3,7 +3,10 @@
 #
 
 # O leitor de preview do WhatsApp ignora Open Graph quando o atributo perde as aspas.
+# O PageSpeed da KingHost reescrevia o CSS e o JS e continuava entregando a cópia
+# antiga, sem o reflexo dos botões, mesmo com o módulo marcado como inativo no painel.
 <IfModule pagespeed_module>
+  ModPagespeed off
   ModPagespeedDisableFilters remove_quotes
 </IfModule>
 
