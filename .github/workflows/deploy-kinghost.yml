@@ -1,0 +1,97 @@
+name: Deploy KingHost
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: kinghost-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build CSS
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Build CSS
+        run: npm run build:css
+
+      - name: Check CSS
+        run: test -s assets/css/app.css
+
+  deploy:
+    name: FTP KingHost
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Build CSS
+        run: npm run build:css
+
+      - name: Deploy
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftp
+          port: 21
+          timeout: 120000
+          # KingHost costuma abrir o FTP na home da conta, com o site em www/.
+          # Se o FileZilla já mostrar index.php na raiz, troque para ./
+          server-dir: ${{ vars.FTP_SERVER_DIR || './www/' }}
+          # Não apagar o diretório: o .env da GEMINI_API_KEY fica só no servidor.
+          dangerous-clean-slate: false
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/.github/**
+            **/.cursor/**
+            **/.ddev/**
+            **/.specify/**
+            **/node_modules/**
+            **/docs/**
+            **/specs/**
+            **/plans/**
+            **/scripts/**
+            **/_arquivos/**
+            **/.env
+            **/.env.*
+            **/.gitignore
+            **/package.json
+            **/package-lock.json
+            **/README.md
+            **/convert-images.ps1
+            **/convert-images.sh
+            **/assets/css/input.css
