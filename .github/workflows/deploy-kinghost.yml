@@ -68,9 +68,9 @@ jobs:
           protocol: ftp
           port: 21
           timeout: 120000
-          # KingHost costuma abrir o FTP na home da conta, com o site em www/.
-          # Se o FileZilla já mostrar index.php na raiz, troque para ./
-          server-dir: ${{ vars.FTP_SERVER_DIR || './www/' }}
+          # O login FTP desta conta já abre na pasta publicada por diegopereirace.com.br.
+          # ./www/ gravava uma cópia em https://diegopereirace.com.br/www/.
+          server-dir: ./
           # Não apagar o diretório: o .env da GEMINI_API_KEY fica só no servidor.
           dangerous-clean-slate: false
           exclude: |

@@ -40,7 +40,7 @@ Imagens derivadas: `convert-images.ps1` ou `convert-images.sh`.
 
 Push em `main` dispara `.github/workflows/deploy-kinghost.yml`: o CSS é gerado e os arquivos do site sobem por FTP. O `.env` do servidor não é enviado nem apagado.
 
-Secrets do repositório: `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`. Variável opcional: `FTP_SERVER_DIR` (padrão `./www/`).
+Secrets do repositório: `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`. O envio vai para `./`, a pasta que o login FTP abre e que o domínio publica.
 
 No painel da KingHost, em Gerenciar FTP → Política de IPs, libere acesso global. Os runners do GitHub ficam fora do Brasil.
 
