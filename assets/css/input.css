@@ -112,6 +112,14 @@
   .mobile-menu-cta:hover::before {
     animation: card-sheen 700ms ease-out;
   }
+
+  /* Nos cards o reflexo é mais lento que nos botões. */
+  .skills-card:hover::before,
+  .projects-card:hover::before,
+  .skills-card:focus-visible::before {
+    animation-duration: 1200ms;
+    animation-timing-function: ease-in-out;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -469,6 +477,10 @@
   transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease, color 200ms ease;
 }
 
+.surface-lift {
+  transition-duration: 450ms;
+}
+
 .surface-lift:hover,
 .surface-lift:focus-visible {
   border-color: rgb(229 184 91 / 55%);
@@ -556,7 +568,7 @@
 
 .card-icon,
 .stack-pill {
-  transition: transform 200ms ease, border-color 200ms ease, color 200ms ease, background-color 200ms ease;
+  transition: transform 450ms ease, border-color 450ms ease, color 450ms ease, background-color 450ms ease;
 }
 
 .mobile-menu-btn {

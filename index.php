@@ -98,7 +98,7 @@ $siteJsonLd = [
     
     <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/css/app.css?v=48">
+    <link rel="stylesheet" href="assets/css/app.css?v=49">
     <style>
         :root {
             --accent-green: #34d399;
@@ -221,7 +221,7 @@ $siteJsonLd = [
         }
         
         .hover-lift {
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
         }
         @media (hover: hover) and (prefers-reduced-motion: no-preference) {
             .hover-lift:hover {

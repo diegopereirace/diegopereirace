@@ -26,7 +26,7 @@
                                     <div class="card-icon w-12 h-12 bg-slate-950 rounded-lg flex items-center justify-center border border-slate-700 group-hover:border-gold-main/30 transition-colors">
                                         <?php echo icon($project['icon'], 'class="text-gold-main"'); ?>
                                     </div>
-                                    <span class="font-mono text-xs text-slate-500 group-hover:text-gold-main/80 transition-colors" aria-hidden="true">
+                                    <span class="font-mono text-xs text-slate-500 group-hover:text-gold-main/80 transition-colors duration-500" aria-hidden="true">
                                         <?php echo str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT); ?>
                                     </span>
                                 </div>

@@ -1,5 +1,5 @@
 // Service Worker para cache offline e performance
-const CACHE_VERSION = 'diego-pereira-v1.0.61';
+const CACHE_VERSION = 'diego-pereira-v1.0.62';
 const CACHE_NAME = `portfolio-${CACHE_VERSION}`;
 
 // Arquivos para cache imediato (apenas recursos críticos que existem)
@@ -9,7 +9,7 @@ const PRECACHE_URLS = [
   '/assets/imgs/logo-header.avif?v=2',
   '/assets/js/main.js?v=37',
   '/assets/js/code-generator.js?v=29',
-  '/assets/css/app.css?v=48',
+  '/assets/css/app.css?v=49',
   '/assets/fonts/fraunces.woff2',
   '/assets/fonts/source-sans-3.woff2'
 ];
