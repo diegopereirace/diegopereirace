@@ -1,12 +1,12 @@
 # SPEC: Site público
 
 - **Status:** Vigente
-- **Data:** 2026-12-22
+- **Data:** 2026-12-28
 - **ADRs:** [0001](../adr/0001-site-php-sem-cms.md), [0002](../adr/0002-conteudo-declarado-em-php.md), [0008](../adr/0008-texto-publico-sem-confidencial.md)
 
 ## Objetivo
 
-Uma página em português apresenta Diego Pereira como dev sênior, com trajetória, stack e um canal de contato. O endereço canônico é `https://diegopereirace.com.br/`.
+Uma página em português apresenta Diego Pereira como dev sênior, com trajetória, stack e um canal de contato. O endereço canônico é `https://diegopereirace.com.br/`. Pedido a `/index.php` redireciona para `/`. Caminho inexistente responde 404.
 
 ## Página
 

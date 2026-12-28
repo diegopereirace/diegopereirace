@@ -1,7 +1,7 @@
 # SPEC: Segurança e segredos
 
 - **Status:** Vigente
-- **Data:** 2026-12-14
+- **Data:** 2026-12-28
 - **ADRs:** [0004](../adr/0004-gemini-so-no-servidor.md), [0007](../adr/0007-borda-apache.md)
 
 ## Objetivo
@@ -36,12 +36,13 @@ O Apache também zera o header `Proxy` do pedido e define `X-Permitted-Cross-Dom
 
 | URL | Quem pode |
 | --- | --- |
-| `/`, `/index.php` | Público. HTML da home |
+| `/` | Público. HTML da home |
+| `/index.php` | 301 para `/` |
 | `/generate-code.php` | Público, só POST, contrato em [geracao-de-codigo.md](geracao-de-codigo.md) |
 | `/api/generate-code.php` | O mesmo script |
 | `/api/health.php` | JSON com `gemini_configured` e `proxy_ready` |
 | `/health-check.php` | JSON com `gemini_configured`, `key_format` (`missing`, `auth` ou `standard`), `proxy_ready`, `api_folder` |
-| `/portfolio-py/` | 301 para o app Streamlit |
+| `/portfolio-py`, `/portfolio-py/` | 301 para o Space no Hugging Face |
 | PHP sob outra pasta | 403, salvo as exceções de `/api/` e `/portfolio-py/` |
 | Diretório sem índice | Sem listagem |
 

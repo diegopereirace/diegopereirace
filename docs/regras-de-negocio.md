@@ -2,7 +2,7 @@
 
 Fonte única do que o site promete e do que uma alteração importante precisa respeitar ou reescrever aqui. A SPEC descreve o comportamento observado. O ADR registra a decisão técnica. Esta página é a regra.
 
-Data de referência: 2026-12-22.
+Data de referência: 2026-12-28.
 
 ## Como atualizar
 
@@ -59,8 +59,8 @@ A home é a página pública. Não há blog, CMS em runtime, área logada nem fo
 
 Os cases ficam na própria home, na seção `#projects`. Cada case é descrito pelo tipo de solução e pela stack, sem cliente, sem nome de projeto, sem persona, sem setor que identifique cliente e sem afirmar que o projeto continua no ar ou sob manutenção atual. Um case só descreve o trabalho de Diego: o que outro profissional construiu não entra como se fosse dele.
 
-- SPEC: [site-publico.md](spec/site-publico.md)
-- ADR: [0001](adr/0001-site-php-sem-cms.md)
+- SPEC: [site-publico.md](spec/site-publico.md), [entrega.md](spec/entrega.md)
+- ADR: [0001](adr/0001-site-php-sem-cms.md), [0007](adr/0007-borda-apache.md)
 
 ### RN-005 Menu vigente
 

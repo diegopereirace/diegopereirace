@@ -1,7 +1,7 @@
 # SPEC: Navegação
 
 - **Status:** Vigente
-- **Data:** 2026-12-22
+- **Data:** 2026-12-28
 - **ADRs:** [0002](../adr/0002-conteudo-declarado-em-php.md), [0009](../adr/0009-menu-capaz-de-submenu.md)
 
 ## Objetivo
@@ -21,9 +21,9 @@ O visitante alcança as seções da home, o portfólio Python e o contato a part
 | Python para Análise de Dados | `https://huggingface.co/spaces/diegopereirace/portfolio-py` | Nova aba |
 | CONTRATE-ME | `#contact` | `primary: true` |
 
-Na home o prefixo das âncoras é vazio. Se alguma página chamar `getNavLinks()` com outro `$page`, as âncoras passam a `index.php#…`. Nenhuma outra página faz isso hoje.
+Na home o prefixo das âncoras é vazio. Se alguma página chamar `getNavLinks()` com outro `$page`, as âncoras passam a `/#…`. Nenhuma outra página faz isso hoje.
 
-`portfolio-py/index.php` responde 301 para um app Streamlit. O item do menu não usa essa URL. Usa o Space no Hugging Face.
+A marca no header e no rodapé aponta para `/`. `/portfolio-py` e `/portfolio-py/` respondem 301 para `https://huggingface.co/spaces/diegopereirace/portfolio-py`. O item do menu usa essa mesma URL.
 
 ## Desktop (`min-width: 1024px`)
 

@@ -98,10 +98,7 @@ AddType application/json json
   </FilesMatch>
 </IfModule>
 
-# Fallback se mod_rewrite não estiver ativo.
-<IfModule !mod_rewrite.c>
-  FallbackResource /index.php
-</IfModule>
+# Sem front controller: URL inexistente responde 404, não a home.
 
 # Various rewrite rules.
 <IfModule mod_rewrite.c>
@@ -153,7 +150,20 @@ AddType application/json json
   RewriteCond %{HTTP_HOST} ^(www\.)?diegopereirace\.com\.br$ [NC]
   RewriteCond %{HTTPS} !=on [OR]
   RewriteCond %{HTTP_HOST} ^www\.diegopereirace\.com\.br$ [NC]
+  RewriteRule ^index\.php$ https://diegopereirace.com.br/ [L,R=301]
+  RewriteCond %{HTTP_HOST} ^(www\.)?diegopereirace\.com\.br$ [NC]
+  RewriteCond %{HTTPS} !=on [OR]
+  RewriteCond %{HTTP_HOST} ^www\.diegopereirace\.com\.br$ [NC]
   RewriteRule ^ https://diegopereirace.com.br%{REQUEST_URI} [L,R=301]
+
+  # Pedido explícito a /index.php vai para o canônico /.
+  # THE_REQUEST evita redirecionar o DirectoryIndex interno de /.
+  RewriteCond %{THE_REQUEST} \s/+index\.php[\s?] [NC]
+  RewriteRule ^index\.php$ / [R=301,L]
+
+  # Atalho antigo do portfólio Python. Sem barra, o Apache ainda pode acrescentar /.
+  RewriteCond %{REQUEST_URI} ^/portfolio-py/?$
+  RewriteRule ^ https://huggingface.co/spaces/diegopereirace/portfolio-py [R=301,L]
 
   # Descoberta de agentes: arquivo ausente responde 404. 200 com o HTML da home
   # faz o Lighthouse reprovar llms.txt e ard.json.
@@ -161,17 +171,9 @@ AddType application/json json
   RewriteRule ^llms\.txt$ - [R=404,L]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteRule ^\.well-known/ard\.json$ - [R=404,L]
-  # Worker antigo: 404, senão o rewrite devolve a home e a atualização falha em HTML.
+  # Worker antigo: 404 se o arquivo não estiver no disco.
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteRule ^assets/js/sw\.js$ - [R=404,L]
-
-  # Pass all requests not referring directly to files in the filesystem to
-  # index.php.
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteCond %{REQUEST_URI} !=/favicon.ico
-  RewriteCond %{REQUEST_URI} !^/portfolio-py/
-  RewriteRule ^ index.php [L]
 
   # Deny PHP em subdiretório, salvo /api/ e /portfolio-py/.
   RewriteCond %{REQUEST_URI} !^/api/

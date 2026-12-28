@@ -166,7 +166,7 @@ $projects = [
 ];
 
 function getNavLinks(string $page = 'home'): array {
-    $homePrefix = $page === 'home' ? '' : 'index.php';
+    $homePrefix = $page === 'home' ? '' : '/';
 
     return [
         ['name' => 'Home', 'href' => $homePrefix . '#home'],

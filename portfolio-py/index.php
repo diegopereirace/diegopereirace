@@ -1,4 +1,4 @@
 <?php
-header("Location: https://portfolio-py-c45uvaal8fvasrmvlxrcxs.streamlit.app/", true, 301);
+header("Location: https://huggingface.co/spaces/diegopereirace/portfolio-py", true, 301);
 exit();
 ?>

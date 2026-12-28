@@ -4,7 +4,7 @@
     <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between items-center gap-4">
             <div class="flex items-center gap-2 shrink-0">
-                <a href="index.php" class="flex items-center gap-2" aria-label="Ir para a página inicial">
+                <a href="/" class="flex items-center gap-2" aria-label="Ir para a página inicial">
                     <?php include __DIR__ . '/brand-mark.php'; ?>
                 </a>
             </div>

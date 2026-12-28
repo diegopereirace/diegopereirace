@@ -1,3 +1,3 @@
 RewriteEngine On
-RewriteOptions InheritDownBefore
+RewriteRule ^$ https://huggingface.co/spaces/diegopereirace/portfolio-py [R=301,L]
 DirectoryIndex index.php

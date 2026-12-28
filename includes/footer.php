@@ -4,7 +4,7 @@
         <div class="flex flex-col md:flex-row justify-between items-center">
             <div class="mb-6 md:mb-0">
                 <h2 id="footer-heading">
-                    <a href="index.php" class="inline-flex items-center gap-2">
+                    <a href="/" class="inline-flex items-center gap-2">
                         <?php include __DIR__ . '/brand-mark.php'; ?>
                     </a>
                 </h2>
