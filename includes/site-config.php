@@ -99,7 +99,7 @@ $uiByLocale = [
         'langSwitchName' => 'English',
         'opensNewTab' => 'abre em nova aba',
         'pageTitle' => 'Diego Pereira · Dev Sênior em PHP e Drupal',
-        'metaDescription' => 'Dev Sênior em PHP e Drupal. 21 anos em tecnologia e 15 em engenharia. Fronteira atual: Inteligência Artificial, Python e React. Atuação remota.',
+        'metaDescription' => 'Dev Sênior em PHP e Drupal. 21 anos em tecnologia e 15 em engenharia. Fronteira atual: Inteligência Artificial, Python e React.',
         'metaKeywords' => 'PHP, Diego Pereira, diegopereirace, Dev Sênior, Inteligência Artificial, FastAPI, LangGraph, Next.js, TypeScript, Python, PostgreSQL, OpenAI, Anthropic, Playwright, Cursor, Drupal',
         'ogTitle' => 'Diego Pereira · PHP · IA · Python & React · 21 anos em tecnologia',
         'jobTitle' => 'Desenvolvedor Web Sênior',
@@ -108,7 +108,6 @@ $uiByLocale = [
         'heroRole' => 'Dev',
         'heroRoleAccent' => 'Sênior',
         'heroStack' => 'PHP & Drupal · IA · Python & React',
-        'heroRemote' => 'Atuação remota.',
         'heroLeadYearsTech' => '21 anos',
         'heroLeadYearsEng' => '15',
         'heroLeadAi' => 'Inteligência Artificial',
@@ -139,7 +138,6 @@ $uiByLocale = [
         'aboutDrupal' => 'Drupal',
         'aboutPython' => 'Python',
         'aboutAi' => 'IA aplicada',
-        'aboutRemote' => 'O trabalho é remoto.',
         'principleDuty' => 'Responsabilidade',
         'principleDutyText' => 'Do desenho ao deploy.',
         'principleOwn' => 'Compromisso',
@@ -215,7 +213,7 @@ $uiByLocale = [
         'langSwitchName' => 'Português',
         'opensNewTab' => 'opens in a new tab',
         'pageTitle' => 'Diego Pereira · Senior Developer in PHP and Drupal',
-        'metaDescription' => 'Senior Developer in PHP and Drupal. 21 years in technology and 15 in software engineering. Current frontier: Artificial Intelligence, Python and React. Remote work.',
+        'metaDescription' => 'Senior Developer in PHP and Drupal. 21 years in technology and 15 in software engineering. Current frontier: Artificial Intelligence, Python and React.',
         'metaKeywords' => 'PHP, Diego Pereira, diegopereirace, Senior Developer, Artificial Intelligence, FastAPI, LangGraph, Next.js, TypeScript, Python, PostgreSQL, OpenAI, Anthropic, Playwright, Cursor, Drupal',
         'ogTitle' => 'Diego Pereira · PHP · AI · Python & React · 21 years in technology',
         'jobTitle' => 'Senior Web Developer',
@@ -224,7 +222,6 @@ $uiByLocale = [
         'heroRole' => 'Senior',
         'heroRoleAccent' => 'Developer',
         'heroStack' => 'PHP & Drupal · AI · Python & React',
-        'heroRemote' => 'Remote work.',
         'heroLeadYearsTech' => '21 years',
         'heroLeadYearsEng' => '15',
         'heroLeadAi' => 'Artificial Intelligence',
@@ -255,7 +252,6 @@ $uiByLocale = [
         'aboutDrupal' => 'Drupal',
         'aboutPython' => 'Python',
         'aboutAi' => 'applied AI',
-        'aboutRemote' => 'The work is remote.',
         'principleDuty' => 'Responsibility',
         'principleDutyText' => 'From design to deploy.',
         'principleOwn' => 'Ownership',
@@ -327,11 +323,11 @@ $ui = $uiByLocale[$locale];
 
 $bioByLocale = [
     'pt-BR' => [
-        'intro' => 'Sou Diego Pereira, dev sênior. Há 21 anos em tecnologia e 15 em engenharia de software. O trabalho é sistema bem desenhado: análise clara, arquitetura estável e código que se mantém, de PHP e Drupal a Python, interfaces e IA aplicada. A atuação é remota.',
+        'intro' => 'Sou Diego Pereira, dev sênior. Há 21 anos em tecnologia e 15 em engenharia de software. O trabalho é sistema bem desenhado: análise clara, arquitetura estável e código que se mantém, de PHP e Drupal a Python, interfaces e IA aplicada.',
         'details' => 'Tenho pós-graduação em Análise, Projeto e Gerência de Sistemas. A base é PHP, Drupal e Clean Architecture. A continuação é Python, APIs, interfaces e IA aplicada.',
     ],
     'en' => [
-        'intro' => 'I am Diego Pereira, a senior developer. 21 years in technology and 15 in software engineering. The work is a well-designed system: clear analysis, stable architecture and code that holds up, from PHP and Drupal to Python, interfaces and applied AI. The work is remote.',
+        'intro' => 'I am Diego Pereira, a senior developer. 21 years in technology and 15 in software engineering. The work is a well-designed system: clear analysis, stable architecture and code that holds up, from PHP and Drupal to Python, interfaces and applied AI.',
         'details' => 'I hold a postgraduate degree in Analysis, Design, and System Management. The base is PHP, Drupal and Clean Architecture. The continuation is Python, APIs, interfaces and applied AI.',
     ],
 ];
@@ -350,7 +346,7 @@ Key Facts about Diego:
 - Default presentation is the career, not a current product. 21 years in technology, 15 in software engineering. Post-grad in Analysis, Design, and System Management.
 - The work is well-designed systems: clear analysis, stable architecture, and code that holds up, from PHP and Drupal to Python, interfaces, and applied AI.
 - Base: PHP, Drupal, and Clean Architecture. Continuation: Python, APIs, interfaces, and applied AI.
-- Work mode: remote. Do not say he is immediately available or looking for a job.
+- Do not volunteer work arrangement, location, immediate availability, or job search.
 - NEVER claim that Diego guarantees system security, holds a security certification, or specializes in security. Drupal is CMS and architecture experience. If asked, say Drupal is a platform with its own security model and that he does not offer a guarantee.
 - Only if asked about the stack, mention FastAPI, LangGraph, Next.js, React, TypeScript, PostgreSQL, Redis, SQLModel, Pydantic, Zod, OpenAI, Anthropic, Docker, Nginx, OpenTelemetry, Sentry, pytest, Vitest, Playwright, and Cursor with agent skills on top of a written specification.
 - Philosophy: Innovation needs a failure-proof foundation. Responsibility from design through deploy.
@@ -375,7 +371,7 @@ Key Facts about Diego:
 - Default presentation is the career, not a current product. 21 years in technology, 15 in software engineering. Post-grad in Analysis, Design, and System Management.
 - The work is well-designed systems: clear analysis, stable architecture, and code that holds up, from PHP and Drupal to Python, interfaces, and applied AI.
 - Base: PHP, Drupal, and Clean Architecture. Continuation: Python, APIs, interfaces, and applied AI.
-- Work mode: remote. Do not say he is immediately available or looking for a job.
+- Do not volunteer work arrangement, location, immediate availability, or job search.
 - NEVER claim that Diego guarantees system security, holds a security certification, or specializes in security. Drupal is CMS and architecture experience. If asked, say Drupal is a platform with its own security model and that he does not offer a guarantee.
 - NEVER claim oral fluency in English or seniority in AI, Python, or React. Seniority is in engineering, PHP, and Drupal.
 - Only if asked about the stack, mention FastAPI, LangGraph, Next.js, React, TypeScript, PostgreSQL, Redis, SQLModel, Pydantic, Zod, OpenAI, Anthropic, Docker, Nginx, OpenTelemetry, Sentry, pytest, Vitest, Playwright, and Cursor with agent skills on top of a written specification.

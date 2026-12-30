@@ -31,7 +31,7 @@ Um case com nome real só entra com página e rótulo revisados antes do menu. O
 
 O site é de Diego Pereira. A home canônica é `pt-BR` em `https://diegopereirace.com.br/`. A versão em inglês vive em `https://diegopereirace.com.br/en/` e repete os mesmos fatos públicos. Marca: `DiegoPereira{dev}` / `DIEGO PEREIRA {dev}`. Canônico do site: `https://diegopereirace.com.br/`. O título do documento abre com `Diego Pereira`. A marca visual continua `DiegoPereira{dev}`.
 
-Números e formação fixos: 21 anos em tecnologia, 15 em engenharia de software, pós-graduação em Análise, Projeto e Gerência de Sistemas. Senioridade vale para engenharia, PHP e Drupal. IA, Python e React são fronteira atual: o site não diz “Dev Sênior em IA”, “Dev Sênior em Python” nem “Dev Sênior em React”, nem o equivalente em inglês. As duas homes declaram atuação remota só como modo de trabalho, sem disponibilidade imediata. A versão em inglês não afirma fluência oral.
+Números e formação fixos: 21 anos em tecnologia, 15 em engenharia de software, pós-graduação em Análise, Projeto e Gerência de Sistemas. Senioridade vale para engenharia, PHP e Drupal. IA, Python e React são fronteira atual: o site não diz “Dev Sênior em IA”, “Dev Sênior em Python” nem “Dev Sênior em React”, nem o equivalente em inglês. As duas homes não declaram modo de trabalho, disponibilidade imediata nem busca ativa. A versão em inglês não afirma fluência oral.
 
 O site não apresenta Diego como especialista em segurança e não afirma que ele garante a segurança de um sistema. Drupal entra como experiência de CMS e arquitetura. A expressão "alta segurança" não aparece no texto visível, nos metadados, em `llms.txt` nem na instrução do modelo.
 
@@ -97,7 +97,7 @@ A cena sorteada muda a cada visita: humor leve, frase que se lê sozinha, um twi
 
 O resumo público é `llms.txt`, apontado por `/.well-known/ard.json`. Se o arquivo não estiver no disco, a URL responde 404 e não a home.
 
-A ficha afirma identidade, 21 e 15, PHP e Drupal, fronteira atual, formação, atuação remota como modo de trabalho, cases pelo tipo de solução, o link de `/`, o link de `/en/`, LinkedIn e e-mail. Não publica WhatsApp, cliente, salário, empregador nem busca ativa.
+A ficha afirma identidade, 21 e 15, PHP e Drupal, fronteira atual, formação, cases pelo tipo de solução, o link de `/`, o link de `/en/`, LinkedIn e e-mail. Não publica WhatsApp, cliente, salário, empregador, modo de trabalho nem busca ativa.
 
 SPECs, ADRs e este arquivo são contrato interno. Não são a ficha pública. `robots.txt` pede para não indexar `*.md`.
 

@@ -14,7 +14,6 @@
             </h1>
             <p class="text-lg sm:text-xl text-slate-400 font-medium mb-6 animate-fade-in-up delay-200">
                 <?php echo htmlspecialchars($ui['heroStack'], ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>
-                <span class="block mt-2 text-base"><?php echo htmlspecialchars($ui['heroRemote'], ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?></span>
             </p>
             <p class="text-lg text-slate-400 mb-8 max-w-2xl mx-auto lg:mx-0 leading-relaxed animate-fade-in-up delay-300">
                 <?php if ($locale === 'en'): ?>

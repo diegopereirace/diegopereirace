@@ -15,7 +15,6 @@ Fica na raiz e responde `200` como texto. O conteúdo afirma:
 - Diego Pereira, dev sênior em PHP e Drupal, com 21 anos em tecnologia e 15 em engenharia de software.
 - Fronteira atual: IA, Python e React. Não se afirma senioridade nessas áreas.
 - Formação: pós-graduação em Análise, Projeto e Gerência de Sistemas.
-- Atuação remota só como modo de trabalho.
 - Experiência de produto com IA conversacional: FastAPI, LangGraph e Next.js, regras no backend e failover entre provedores.
 - Cases pelo tipo de solução, sem cliente.
 - Links: `https://diegopereirace.com.br/`, `https://diegopereirace.com.br/en/`, `https://linkedin.com/in/diegopereirace`, `mailto:diegopereirace@gmail.com`.
@@ -24,7 +23,7 @@ Não cita cliente, produto interno nem o número de WhatsApp. O WhatsApp está n
 
 ## `/.well-known/ard.json`
 
-JSON com `specVersion` `0.91`. O host é “Diego Pereira” e a documentação é a home. A única entrada aponta `https://diegopereirace.com.br/llms.txt` como `text/markdown`, descrito como “dev sênior em PHP e Drupal, atuação remota, com IA, Python e React”, com a versão em inglês em `/en/`, e consultas de exemplo sobre identidade, FastAPI/LangGraph e contato.
+JSON com `specVersion` `0.91`. O host é “Diego Pereira” e a documentação é a home. A única entrada aponta `https://diegopereirace.com.br/llms.txt` como `text/markdown`, descrito como “dev sênior em PHP e Drupal, com IA, Python e React”, com a versão em inglês em `/en/`, e consultas de exemplo sobre identidade, FastAPI/LangGraph e contato.
 
 ## Ausência
 
@@ -47,7 +46,7 @@ As SPECs em `docs/spec/` são o contrato interno do repositório. O resumo públ
 2. `GET /.well-known/ard.json` devolve o JSON e o `url` da entrada é o `llms.txt` absoluto.
 3. Remover o arquivo do disco (sem apagar a regra) faz essa URL responder 404.
 4. O texto de `llms.txt` não contém nome de cliente nem de produto confidencial.
-5. `llms.txt` cita formação, cases pelo tipo, atuação remota e `/en/`, e não contém WhatsApp.
+5. `llms.txt` cita formação, cases pelo tipo e `/en/`, e não contém WhatsApp nem modo de trabalho.
 
 ## Fora de escopo
 

@@ -15,7 +15,7 @@ A home em português e a versão em inglês apresentam Diego Pereira como dev s�
 | Região | Âncora | Papel |
 | --- | --- | --- |
 | Cabeçalho fixo | — | Marca e menu. Ver [navegacao.md](navegacao.md) |
-| Hero | `#home` | Nome no `h1` junto da senioridade, subtítulo de stack, atuação remota como modo de trabalho, resumo, CTAs de contato (`#contact`) e de projetos (`#projects`), terminal. No viewport estreito o título e os CTAs vêm antes do terminal. Ver [geracao-de-codigo.md](geracao-de-codigo.md) |
+| Hero | `#home` | Nome no `h1` junto da senioridade, subtítulo de stack, resumo, CTAs de contato (`#contact`) e de projetos (`#projects`), terminal. No viewport estreito o título e os CTAs vêm antes do terminal. Ver [geracao-de-codigo.md](geracao-de-codigo.md) |
 | Sobre | `#about` | Nome, carreira, quatro princípios, contadores 15 e 21 |
 | Skills | `#skills` | Cinco grupos de tecnologia e o bloco de entrega com spec |
 | Projetos | `#projects` | Cases anônimos por tipo de solução. Itens de `$projects` em `includes/site-config.php` |
@@ -35,7 +35,7 @@ A segunda página de conteúdo é `/en/`. `projeto.php` não existe.
 
 - O Sobre em `/` abre com `Sou Diego Pereira, dev sênior.` Em `/en/`, com o equivalente em inglês.
 - 21 anos em tecnologia e 15 em engenharia de software.
-- Atuação remota só como modo de trabalho, nas duas línguas.
+- A página não declara modo de trabalho, disponibilidade imediata nem busca ativa.
 - Pós-graduação em Análise, Projeto e Gerência de Sistemas.
 - Senioridade vale para engenharia, PHP e Drupal. Fronteira atual: IA, Python e React. Nenhum texto público diz “Dev Sênior em IA”, “Dev Sênior em Python” ou “Dev Sênior em React”.
 - Drupal é a base de CMS, junto com PHP. A página não diz que Diego garante segurança e não usa a expressão “alta segurança”.
@@ -71,7 +71,7 @@ A home envia description, keywords, canonical, shortlink, Open Graph e Twitter C
 9. O HTML da home não contém `alta segurança` nem `Alta Segurança`. O cartão Responsabilidade não contém `auditoria`.
 10. O Sobre apresenta `Sou Diego Pereira, dev sênior`. O JSON-LD lista os quatro `sameAs` da RN-003.
 11. No viewport estreito, o título e os CTAs do hero aparecem antes do terminal.
-12. `/en/` repete 21, 15, atuação remota, os cinco cases e os três canais da RN-003.
+12. `/en/` repete 21, 15, os cinco cases e os três canais da RN-003. O HTML das duas homes não contém `Atuação remota`, `O trabalho é remoto`, `Remote work` nem `The work is remote`.
 
 ## Fora de escopo
 
