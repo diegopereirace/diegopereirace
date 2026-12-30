@@ -35,7 +35,7 @@ Números e formação fixos: 21 anos em tecnologia, 15 em engenharia de software
 
 O site não apresenta Diego como especialista em segurança e não afirma que ele garante a segurança de um sistema. Drupal entra como experiência de CMS e arquitetura. A expressão "alta segurança" não aparece no texto visível, nos metadados, em `llms.txt` nem na instrução do modelo.
 
-Nos metadados de compartilhamento, o título abre com `Diego Pereira` e PHP é a experiência principal: entra no título e no começo da description, à frente de IA, Python e React.
+Nos metadados de compartilhamento, o título abre com `Diego Pereira` e PHP é a experiência principal: entra no título e no começo da description, à frente de IA, Python e React. O preview de `/` usa a arte em português; o preview de `/en/` usa a arte em inglês, com a mesma identidade e PHP à frente.
 
 - SPEC: [site-publico.md](spec/site-publico.md)
 - Data: 2026-12-30
@@ -114,9 +114,10 @@ CSS, fonte e ícone vêm do próprio site. A home não carrega Tailwind, fonte o
 
 ### RN-010 Acessibilidade mínima da home
 
-Skip link antes da marca, landmarks no header, no main e no footer, nome acessível em menu, ícone funcional e link externo. `prefers-reduced-motion: reduce` desliga a animação do hero, o crossfade, o caret, o brilho e o fade da fonte do terminal, a entrada de Sobre, Skills, Projetos e Contato, a barra da citação, o deslocamento de CTAs e cards, a barra de progresso, o morph do menu, a entrada do cartão do menu mobile, a rolagem suave das âncoras e a contagem. 15 e 21 já estão no HTML.
+Skip link antes da marca, landmarks no header, no main e no footer, nome acessível em menu, ícone funcional e link externo. O hambúrguer permanece visível no cabeçalho com o controle de idioma, inclusive em viewport de 320 px. `prefers-reduced-motion: reduce` desliga a animação do hero, o crossfade, o caret, o brilho e o fade da fonte do terminal, a entrada de Sobre, Skills, Projetos e Contato, a barra da citação, o deslocamento de CTAs e cards, a barra de progresso, o morph do menu, a entrada do cartão do menu mobile, a rolagem suave das âncoras e a contagem. 15 e 21 já estão no HTML.
 
 - SPEC: [site-publico.md](spec/site-publico.md), [geracao-de-codigo.md](spec/geracao-de-codigo.md), [navegacao.md](spec/navegacao.md)
+- Data: 2026-12-30
 
 ### RN-011 Desenvolvimento assistido por IA
 

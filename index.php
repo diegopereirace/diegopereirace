@@ -25,7 +25,9 @@ $metaKeywords = $ui['metaKeywords'];
 $canonicalUrl = $pageCanonical;
 $ogTitle = $ui['ogTitle'];
 $ogDescription = $metaDescription;
-$ogImage = 'https://diegopereirace.com.br/assets/imgs/og.jpg';
+$ogImage = $locale === 'en'
+    ? 'https://diegopereirace.com.br/assets/imgs/og-en.jpg'
+    : 'https://diegopereirace.com.br/assets/imgs/og.jpg';
 $personId = $siteCanonical . '#person';
 $siteJsonLd = [
     '@context' => 'https://schema.org',
@@ -70,7 +72,7 @@ $siteJsonLd = [
     <link rel="alternate" hreflang="pt-BR" href="https://diegopereirace.com.br/"/>
     <link rel="alternate" hreflang="en" href="https://diegopereirace.com.br/en/"/>
     <link rel="alternate" hreflang="x-default" href="https://diegopereirace.com.br/"/>
-    <link rel="shortlink" href="https://diegopereirace.com.br/"/>
+    <link rel="shortlink" href="<?php echo htmlspecialchars($canonicalUrl, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>"/>
 
     <!-- Ícones do site -->
     <link rel="icon" type="image/avif" href="/assets/imgs/favicon.avif?v=2"/>
@@ -102,7 +104,7 @@ $siteJsonLd = [
     
     <link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/css/app.css?v=50">
+    <link rel="stylesheet" href="/assets/css/app.css?v=51">
     <style>
         :root {
             --accent-green: #34d399;
@@ -337,7 +339,7 @@ $siteJsonLd = [
     
     <?php include 'includes/footer.php'; ?>
     
-    <script src="/assets/js/code-generator.js?v=30" defer></script>
+    <script src="/assets/js/code-generator.js?v=31" defer></script>
     <script src="/assets/js/main.js?v=38" defer></script>
 </body>
 </html>

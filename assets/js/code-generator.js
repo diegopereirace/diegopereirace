@@ -610,7 +610,9 @@ Não use estas palavras: token, re-render, endpoint, alucinação, RAG, MCP, vib
                 }
             }
 
-            const rude = /\b(desgraça|porra|merda|caralho|bosta|puta|fod[ae]|cacete)\b/i;
+            const rude = this.locale === 'en'
+                ? /\b(fuck|shit|bitch|asshole|bastard|dick|cock|pussy|cunt)\b/i
+                : /\b(desgraça|porra|merda|caralho|bosta|puta|fod[ae]|cacete)\b/i;
             if (!code.trim() || !/\breturn\b/.test(code) || !this.isSnippetClosed(code) || rude.test(code)) {
                 throw new Error('API Error: 502 - snippet incompleto');
             }
@@ -1330,7 +1332,7 @@ function transferOnTheWay(Transfer $transfer): string {
     };
 }`,
                 `function captions(string $said): string {
-    $wrote = str_replace(['pix', 'Pix'], 'fish', $said);
+    $wrote = str_replace(['transfer', 'Transfer'], 'fish', $said);
 
     return 'I said ' . $said . '. Captions served ' . $wrote . '.';
 }`,

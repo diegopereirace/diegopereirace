@@ -52,7 +52,7 @@ A chave vai no header `x-goog-api-key` da chamada servidor a servidor. O PHP fal
 - Remove cercas Markdown.
 - Em PHP, normaliza `$` colado ao nome e recusa `$` seguido de espaço ou dígito. Código que falha nessa checagem não entra no cartão.
 - Sucesso mostra o texto e a marca “Fonte: IA”.
-- Snippet sem `return`, com parênteses ou chaves abertos, ou com grosseria, não entra no cartão. O browser trata como falha recuperável e mostra o reserva.
+- Snippet sem `return`, com parênteses ou chaves abertos, ou com grosseria no idioma da página, não entra no cartão. O browser trata como falha recuperável e mostra o reserva.
 - Erro recuperável (401, 403, 429, 502, 503, quota, chave ausente, abort em 12 segundos) mostra o fallback local.
 - Quota (429) grava cooldown em `sessionStorage`. O tempo vem do texto “retry in Ns” quando a mensagem traz isso; senão, 60 segundos, com piso de 20.
 - Erro de modelo (404, 429, “not found”) avança para o próximo item da lista de modelos.

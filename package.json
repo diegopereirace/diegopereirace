@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "build:css": "tailwindcss -i ./assets/css/input.css -o ./assets/css/app.css --minify",
-    "check:reveal": "node scripts/check-reveal-plays.mjs"
+    "check:reveal": "node scripts/check-reveal-plays.mjs",
+    "check:locale": "php scripts/check-locale.php"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.5",

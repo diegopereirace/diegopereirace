@@ -11,7 +11,7 @@ A home chega com CSS, fonte e logo locais, cache longo nos assets e HTML sempre 
 ## CSS e fonte
 
 - Comando: `npm run build:css` (Tailwind 4.3.5, entrada `assets/css/input.css`, saída minificada `assets/css/app.css`).
-- As duas homes carregam `/assets/css/app.css?v=50`.
+- As duas homes carregam `/assets/css/app.css?v=51`.
 - Preload de `assets/fonts/fraunces.woff2` e `assets/fonts/source-sans-3.woff2`.
 - JetBrains Mono usa `font-display: optional`. Fraunces e Source Sans 3 usam `swap`.
 - Paleta dourada em `:root` (`--gold-main` `#E5B85B` e variantes). O tema do Tailwind, em `assets/css/input.css`, estende `gold` e `slate.950`.
@@ -20,7 +20,7 @@ Classe usada no PHP e ausente do `app.css` não aparece até o próximo build. O
 
 ## Imagens
 
-Logo do header: AVIF, depois WebP, depois PNG, com largura e altura 40. Favicon: AVIF e PNG em `/assets/imgs/favicon.*`. Os dois usam `?v=2`. MIME `image/webp` e `image/avif` estão no `.htaccess`. Scripts `convert-images.ps1` e `convert-images.sh` geram os derivados.
+Logo do header: AVIF, depois WebP, depois PNG, com largura e altura 40. Favicon: AVIF e PNG em `/assets/imgs/favicon.*`. Os dois usam `?v=2`. Preview de compartilhamento: `og.jpg` em `/` e `og-en.jpg` em `/en/`. MIME `image/webp` e `image/avif` estão no `.htaccess`. Scripts `convert-images.ps1` e `convert-images.sh` geram os derivados.
 
 ## Cache HTTP
 
@@ -34,13 +34,13 @@ Quando `mod_expires` e `mod_headers` estão ativos:
 
 `mod_deflate` comprime HTML, CSS, JS, JSON e SVG quando o módulo existe.
 
-A query `?v=` é o invalidação manual junto com `CACHE_VERSION` do service worker. Os dois hoje apontam a mesma geração de `main.js` e `app.css` (`main.js?v=38`, `code-generator.js?v=30`, `app.css?v=50`, cache `diego-pereira-v1.0.63`).
+A query `?v=` é o invalidação manual junto com `CACHE_VERSION` do service worker. Os dois hoje apontam a mesma geração de `main.js` e `app.css` (`main.js?v=38`, `code-generator.js?v=31`, `app.css?v=51`, cache `diego-pereira-v1.0.64`).
 
 ## Service worker
 
 Registro só em HTTPS, `localhost`, `127.0.0.1`, host contendo `.ddev.site` ou `.local`, e só depois do gatilho adiado. O arquivo é `/sw.js`, com escopo `/`. Registro antigo de `/assets/js/sw.js` é desfeito antes desse registro. Pedido a `/assets/js/sw.js` responde 404.
 
-Precache: logos PNG, WebP e AVIF, `main.js?v=38`, `code-generator.js?v=30`, `app.css?v=50`, Fraunces e Source Sans 3. HTML de `/en/` não entra no precache. Instalação usa `skipWaiting`. Ativação apaga caches `portfolio-*` antigos e faz `clients.claim()`.
+Precache: logos PNG, WebP e AVIF, `main.js?v=38`, `code-generator.js?v=31`, `app.css?v=51`, Fraunces e Source Sans 3. HTML de `/en/` não entra no precache. Instalação usa `skipWaiting`. Ativação apaga caches `portfolio-*` antigos e faz `clients.claim()`.
 
 Mesma origem e só GET: estático em cache first; `.html`, `.php` e `/api/` em network first; o restante stale while revalidate. Outra origem e qualquer método que não seja GET não são interceptados.
 

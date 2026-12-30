@@ -1,9 +1,9 @@
 <header id="main-header" class="fixed w-full z-40 transition-all duration-300 bg-transparent py-5" role="banner">
     <div class="scroll-progress" aria-hidden="true"></div>
     <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex justify-between items-center gap-4">
-            <div class="flex items-center gap-2 shrink-0">
-                <a href="<?php echo htmlspecialchars($homeHref, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>" class="flex items-center gap-2" aria-label="<?php echo htmlspecialchars($ui['brandHome'], ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>">
+        <div class="flex justify-between items-center gap-2 sm:gap-4">
+            <div class="flex items-center gap-2 min-w-0">
+                <a href="<?php echo htmlspecialchars($homeHref, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>" class="flex items-center gap-2 min-w-0" aria-label="<?php echo htmlspecialchars($ui['brandHome'], ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>">
                     <?php include __DIR__ . '/brand-mark.php'; ?>
                 </a>
             </div>
@@ -82,7 +82,7 @@
                 <?php endforeach; ?>
             </nav>
 
-            <div class="flex items-center gap-3 shrink-0">
+            <div class="flex items-center gap-2 sm:gap-3 shrink-0">
                 <a href="<?php echo htmlspecialchars($langSwitchHref, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>"
                    class="text-slate-300 hover:text-gold-main font-medium transition-colors text-sm uppercase tracking-wide"
                    hreflang="<?php echo $locale === 'en' ? 'pt-BR' : 'en'; ?>"

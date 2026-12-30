@@ -38,7 +38,7 @@ A marca no header e no rodapé aponta para a home do locale atual. `/portfolio-p
 
 ## Mobile
 
-- O botão hambúrguer controla `#mobile-menu` (`aria-expanded`, rótulo abre/fecha). Os três traços viram X ao abrir. Com movimento reduzido a troca é imediata.
+- O botão hambúrguer controla `#mobile-menu` (`aria-expanded`, rótulo abre/fecha). Os três traços viram X ao abrir. Com movimento reduzido a troca é imediata. Com o controle de idioma no cabeçalho, o hambúrguer permanece visível em viewport de 320 px.
 - Aberto, um cartão aparece abaixo do header, com margem lateral. A página fica atrás, escurecida e com blur. O header permanece visível e opaco. O scroll do body trava.
 - Com movimento permitido, o fundo entra em fade curto, o cartão desce 8px e os itens entram em sequência. Com `prefers-reduced-motion: reduce`, o cartão aparece na hora.
 - Link com classe `mobile-link` fecha o painel. CONTATO / CONTACT é botão verde de largura total no rodapé do cartão. Link http(s) mostra ícone de saída e o nome acessível termina com “abre em nova aba” ou “opens in a new tab”.
@@ -73,8 +73,9 @@ O renderer já implementa o contrato abaixo. A config vigente não envia `childr
 5. Escape com o painel aberto fecha e foca o botão.
 6. Redimensionar a janela não deixa o painel mobile visível no desktop.
 7. Ao rolar a home, a marca de seção segue Home, Sobre/About, Skills, Projetos/Projects e CONTATO/CONTACT na barra larga e no menu mobile. O item do Hugging Face não recebe `aria-current`.
-9. O controle de idioma aparece no cabeçalho, fora do menu, no desktop e no celular com o menu fechado.
 8. Com movimento reduzido, o clique numa âncora chega sem deslize e o título permanece visível abaixo do cabeçalho.
+9. O controle de idioma aparece no cabeçalho, fora do menu, no desktop e no celular com o menu fechado.
+10. Em viewport de 320 px o hambúrguer permanece visível no cabeçalho, ao lado do controle de idioma.
 
 ## Fora de escopo
 
