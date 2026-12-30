@@ -66,7 +66,7 @@ Os cases ficam na própria página, na seção `#projects`. Cada case é descrit
 
 ### RN-005 Menu vigente
 
-Seis destinos, nesta ordem na home em português: Home, Sobre, Skills, Projetos (`#projects`), Python para Análise de Dados (Space no Hugging Face, nova aba), CONTATO (`#contact`). Na versão em inglês: Home, About, Skills, Projects, Python para Análise de Dados, CONTACT (`#contact`). O controle de idioma fica no cabeçalho, fora desses seis destinos.
+Seis destinos, nesta ordem na home em português: Home, Sobre, Skills, Projetos (`#projects`), Python para Análise de Dados (Space no Hugging Face, nova aba), CONTATO (`#contact`). Na versão em inglês: Home, About, Skills, Projects, Python for Data Analysis, CONTACT (`#contact`). O controle de idioma fica no cabeçalho, fora desses seis destinos.
 
 Projetos é link simples de âncora na home. Submenu só aparece quando `getNavLinks()` enviar `children`. A feature `specs/001` pede o pai **Projetos** com submenu e `projeto.php`; isso não está ligado na config. Não tratar o `tasks.md` dessa feature como o menu que a home renderiza.
 

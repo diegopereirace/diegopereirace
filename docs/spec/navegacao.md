@@ -21,7 +21,7 @@ O visitante alcança as seções da home, o portfólio Python e o contato a part
 | Python para Análise de Dados | `https://huggingface.co/spaces/diegopereirace/portfolio-py` | Nova aba |
 | CONTATO | `#contact` | `primary: true` |
 
-Em `/en/` os rótulos equivalentes são Home, About, Skills, Projects, Python para Análise de Dados e CONTACT. O prefixo das âncoras é vazio nas duas homes.
+Em `/en/` os rótulos equivalentes são Home, About, Skills, Projects, Python for Data Analysis e CONTACT. O prefixo das âncoras é vazio nas duas homes.
 
 O controle de idioma fica no cabeçalho, fora desses seis destinos: `EN` leva a `/en/` e `PT` leva a `/`. Não conta como sétimo item do menu.
 
@@ -48,7 +48,7 @@ A marca no header e no rodapé aponta para a home do locale atual. `/portfolio-p
 
 Com script, exatamente um item entre Home, Sobre/About, Skills, Projetos/Projects e CONTATO/CONTACT fica marcado nas duas barras, a desktop e a do menu mobile. No topo é Home. Depois, é a seção cuja borda superior já cruzou a linha logo abaixo do cabeçalho fixo. O item do Hugging Face não é seção atual. O link marcado expõe `aria-current="true"`. Sem script, as âncoras seguem utilizáveis e nenhuma marca é obrigatória.
 
-No desktop, “Python para Análise de Dados” mostra ícone de saída e o nome acessível termina com “abre em nova aba”, como no mobile.
+No desktop, o item do Hugging Face mostra ícone de saída e o nome acessível termina com “abre em nova aba” em `/` e “opens in a new tab” em `/en/`, como no mobile.
 
 ## Submenu, quando a config tiver `children`
 
@@ -67,7 +67,7 @@ O renderer já implementa o contrato abaixo. A config vigente não envia `childr
 ## Critérios de aceite
 
 1. Em viewport ≥ 1024px a home mostra os seis rótulos da tabela. **Projetos** é link para `#projects`, não botão de submenu.
-2. “Python para Análise de Dados” abre o Space do Hugging Face em nova aba.
+2. “Python para Análise de Dados” em `/` e “Python for Data Analysis” em `/en/` abrem o Space do Hugging Face em nova aba.
 3. CONTATO / CONTACT rola até `#contact`.
 4. Em viewport &lt; 1024px os mesmos destinos aparecem só depois de abrir o hambúrguer, num cartão abaixo do header, e o painel fecha ao escolher um link ou ao tocar o fundo.
 5. Escape com o painel aberto fecha e foca o botão.

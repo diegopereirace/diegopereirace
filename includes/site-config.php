@@ -525,7 +525,7 @@ function getNavLinks(?string $locale = null): array {
             'about' => 'About',
             'skills' => 'Skills',
             'projects' => 'Projects',
-            'python' => 'Python para Análise de Dados',
+            'python' => 'Python for Data Analysis',
             'contact' => 'CONTACT',
         ]
         : [

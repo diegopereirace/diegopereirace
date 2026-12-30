@@ -22,6 +22,9 @@ $en = $render('en.php');
 if (!str_contains($pt, 'lang="pt-BR"') || !str_contains($pt, 'CONTATO') || !str_contains($pt, 'Código de exemplo')) {
     $fail('home pt-BR sem lang, CONTATO ou chrome inicial');
 }
+if (!str_contains($pt, 'Python para Análise de Dados')) {
+    $fail('home pt-BR sem rótulo do Space Python');
+}
 if (str_contains($pt, 'Atuação remota') || str_contains($pt, 'O trabalho é remoto')) {
     $fail('home pt-BR declara modo de trabalho');
 }
@@ -34,6 +37,9 @@ if (!str_contains($pt, 'og:image" content="https://diegopereirace.com.br/assets/
 
 if (!str_contains($en, 'lang="en"') || !str_contains($en, 'CONTACT') || !str_contains($en, 'Sample code')) {
     $fail('home en sem lang, CONTACT ou chrome inicial');
+}
+if (!str_contains($en, 'Python for Data Analysis') || str_contains($en, 'Python para Análise de Dados')) {
+    $fail('home en sem rótulo traduzido do Space Python');
 }
 if (str_contains($en, 'Remote work') || str_contains($en, 'The work is remote')) {
     $fail('home en declara modo de trabalho');
