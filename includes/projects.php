@@ -1,11 +1,10 @@
-
 <section id="projects" class="py-20 bg-slate-800 border-t border-slate-700" aria-labelledby="projects-heading">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="reveal-on-scroll text-center mb-16">
-            <h2 id="projects-heading" class="text-gold-metallic font-bold tracking-wide uppercase mb-2">Projetos &amp; Entregas</h2>
-            <h3 class="text-3xl font-bold text-white">Entregas que marcaram minha trajetória</h3>
+            <h2 id="projects-heading" class="text-gold-metallic font-bold tracking-wide uppercase mb-2"><?php echo htmlspecialchars($ui['projectsEyebrow'], ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?></h2>
+            <h3 class="text-3xl font-bold text-white"><?php echo htmlspecialchars($ui['projectsTitle'], ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?></h3>
             <p class="mt-4 text-slate-400 max-w-2xl mx-auto">
-                Cases descritos pelo tipo de solução. Cada entrega é apresentada como histórico de atuação.
+                <?php echo htmlspecialchars($ui['projectsLead'], ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>
             </p>
         </div>
 
@@ -16,8 +15,8 @@
                     data-projects-track
                     tabindex="0"
                     role="region"
-                    aria-roledescription="carrossel"
-                    aria-label="Projetos e entregas"
+                    aria-roledescription="<?php echo htmlspecialchars($ui['projectsCarouselRole'], ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>"
+                    aria-label="<?php echo htmlspecialchars($ui['projectsCarousel'], ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>"
                 >
                     <?php foreach ($projects as $index => $project): ?>
                         <li class="projects-slide<?php echo $index === 0 ? ' is-active' : ''; ?>" data-projects-slide>
@@ -32,7 +31,7 @@
                                 </div>
                                 <h4 class="text-xl font-bold text-white mb-3"><?php echo htmlspecialchars($project['title'], ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?></h4>
                                 <p class="text-slate-400 text-sm leading-relaxed mb-6"><?php echo htmlspecialchars($project['description'], ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?></p>
-                                <ul class="mt-auto flex flex-wrap gap-2" aria-label="Tecnologias">
+                                <ul class="mt-auto flex flex-wrap gap-2" aria-label="<?php echo htmlspecialchars($ui['projectsTech'], ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>">
                                     <?php foreach ($project['stack'] as $tech): ?>
                                         <li class="stack-pill px-2.5 py-1 rounded-full bg-gold-surface border border-gold-line text-gold-light font-mono text-xs"><?php echo htmlspecialchars($tech, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?></li>
                                     <?php endforeach; ?>
@@ -44,18 +43,18 @@
             </div>
 
             <div class="projects-ui flex items-center justify-between sm:justify-center gap-4 sm:gap-6 mt-6" data-projects-ui>
-                <button type="button" class="skills-nav projects-nav" data-projects-prev aria-label="Projeto anterior">
+                <button type="button" class="skills-nav projects-nav" data-projects-prev aria-label="<?php echo htmlspecialchars($ui['projectsPrev'], ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>">
                     <?php echo icon('chevron-left', 'width="20" height="20"'); ?>
                 </button>
 
                 <div class="flex items-center gap-3">
-                    <div class="skills-dots projects-dots" role="tablist" aria-label="Selecionar projeto">
+                    <div class="skills-dots projects-dots" role="tablist" aria-label="<?php echo htmlspecialchars($ui['projectsSelect'], ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>">
                         <?php foreach ($projects as $index => $project): ?>
                             <button
                                 type="button"
                                 class="skills-dot projects-dot<?php echo $index === 0 ? ' is-active' : ''; ?>"
                                 data-projects-dot="<?php echo (int) $index; ?>"
-                                aria-label="Ir para: <?php echo htmlspecialchars($project['title'], ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>"
+                                aria-label="<?php echo htmlspecialchars($ui['projectsGoTo'] . ' ' . $project['title'], ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>"
                                 <?php echo $index === 0 ? 'aria-current="true"' : ''; ?>
                             ></button>
                         <?php endforeach; ?>
@@ -65,7 +64,7 @@
                     </span>
                 </div>
 
-                <button type="button" class="skills-nav projects-nav" data-projects-next aria-label="Próximo projeto">
+                <button type="button" class="skills-nav projects-nav" data-projects-next aria-label="<?php echo htmlspecialchars($ui['projectsNext'], ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>">
                     <?php echo icon('chevron-right', 'width="20" height="20"'); ?>
                 </button>
             </div>

@@ -1,11 +1,20 @@
 # Diego Pereira
 
-> Dev sênior em PHP e Drupal, com 21 anos em tecnologia e 15 em engenharia de software. Na fronteira atual: IA, Python e React.
+> Dev sênior em PHP e Drupal, com 21 anos em tecnologia e 15 em engenharia de software. Na fronteira atual: IA, Python e React. Atuação remota. Pós-graduação em Análise, Projeto e Gerência de Sistemas.
 
-Produto com IA conversacional em produção: FastAPI, LangGraph e Next.js, com regras no backend e failover entre provedores.
+Produto com IA conversacional em produção: FastAPI, LangGraph e Next.js, com regras no backend e failover entre provedores. Entrega com spec escrita, revisão humana e testes.
+
+## Cases
+
+- Portais e sites institucionais em Drupal
+- Intranets e sistemas internos
+- Manutenção e evolução de sites legados
+- Sistema de gestão de propostas comerciais
+- Plataforma de triagem de leads com IA
 
 ## Perfil
 
 - [Site](https://diegopereirace.com.br/): portfólio e resumo da experiência
+- [English](https://diegopereirace.com.br/en/): the same public profile in English
 - [LinkedIn](https://linkedin.com/in/diegopereirace): perfil profissional
 - [E-mail](mailto:diegopereirace@gmail.com): contato

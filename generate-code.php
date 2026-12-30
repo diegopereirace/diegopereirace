@@ -10,6 +10,8 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
+$referer = (string) ($_SERVER['HTTP_REFERER'] ?? '');
+$locale = preg_match('#/en(/|$)#', parse_url($referer, PHP_URL_PATH) ?: '') ? 'en' : 'pt-BR';
 require __DIR__ . '/includes/site-config.php';
 
 $allowedModels = [

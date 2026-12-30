@@ -9,11 +9,22 @@ class CodeGenerator {
         ];
         this.currentModelIndex = 0;
         this.currentLanguageType = 'php';
-        this.languageFilenames = {
-            php: 'PHP desta vez',
-            python: 'Python desta vez',
-            typescript: 'TypeScript desta vez'
-        };
+        this.locale = document.documentElement.lang === 'en' ? 'en' : 'pt-BR';
+        this.languageFilenames = this.locale === 'en'
+            ? {
+                php: 'PHP this time',
+                python: 'Python this time',
+                typescript: 'TypeScript this time'
+            }
+            : {
+                php: 'PHP desta vez',
+                python: 'Python desta vez',
+                typescript: 'TypeScript desta vez'
+            };
+        this.idleFilename = this.locale === 'en' ? 'Sample code' : 'Código de exemplo';
+        this.sourceLabels = this.locale === 'en'
+            ? { ai: 'Source: AI', error: 'Source: Error', fallback: 'Source: Fallback', loading: 'Source: Generating...' }
+            : { ai: 'Fonte: IA', error: 'Fonte: Erro', fallback: 'Fonte: Fallback', loading: 'Fonte: Gerando...' };
         this.quotaCooldownKey = 'diego_code_gen_quota_until';
         this.requestTimeoutMs = 12000;
 
@@ -26,7 +37,7 @@ class CodeGenerator {
 
     async generateCode() {
         if (this.isGenerating) {
-            console.warn('Geração em andamento');
+            console.warn(this.locale === 'en' ? 'Generation already running' : 'Geração em andamento');
             return;
         }
 
@@ -37,7 +48,7 @@ class CodeGenerator {
 
         // Quota Gemini free-tier: não martela a API a cada refresh
         if (this.isQuotaCooldownActive()) {
-            console.warn('Quota Gemini em cooldown — fallback local');
+            console.warn(this.locale === 'en' ? 'Gemini quota cooldown — local fallback' : 'Quota Gemini em cooldown — fallback local');
             this.displayFallbackCode();
             this.isGenerating = false;
             return;
@@ -102,6 +113,9 @@ class CodeGenerator {
     }
 
     scenes() {
+        if (this.locale === 'en') {
+            return this.englishScenes();
+        }
         return [
             {
                 titulo: 'Pix que não cai',
@@ -338,8 +352,58 @@ class CodeGenerator {
         ];
     }
 
+    englishScenes() {
+        return [
+            { titulo: 'The transfer that never lands', situacao: 'Someone swears the transfer is on the way. Three states, none of them money in the account. Each state has a short different excuse.', estrutura: 'enum with three cases and match. All three arms stall, with distinct lines.', nomePhp: 'transferOnTheWay', nomePy: 'transfer_on_the_way', nomeTs: 'TransferOnTheWay' },
+            { titulo: 'The long voice note', situacao: 'A voice note of several minutes arrives. The right reply, on both paths, is to ask for text. The audio content does not change the decision.', estrutura: 'The argument comes in and both branches return the same idea: send text.', nomePhp: 'hearAudio', nomePy: 'hear_audio', nomeTs: 'HearAudio' },
+            { titulo: 'The new password already used', situacao: 'The password met symbol, number and capital. The site still refuses it as already known. The weak password also fails.', estrutura: 'One strength check. The strong path is the one that gets the reused-password excuse.', nomePhp: 'newPassword', nomePy: 'new_password', nomeTs: 'NewPassword' },
+            { titulo: 'December recap', situacao: 'Year end. The person never opened the app. The recap still reports a huge number of minutes listened.', estrutura: 'Default opened false and huge minutes. The branch that did not open is the one that wins the prize.', nomePhp: 'yearRecap', nomePy: 'year_recap', nomeTs: 'YearRecap' },
+            { titulo: 'Forty degrees and a light jacket', situacao: 'Summer. The hotter it gets, the more the forecast says bring a jacket. Heat does not change the advice.', estrutura: 'match on temperature. The hottest arm is the jacket.', nomePhp: 'whatToWear', nomePy: 'what_to_wear', nomeTs: 'WhatToWear' },
+            { titulo: 'Spoke while muted', situacao: 'On the call the mic looked open and still nobody heard. Opening it later already missed the line.', estrutura: 'match on the boolean. The true branch is the speech nobody heard.', nomePhp: 'giveSpeech', nomePy: 'give_speech', nomeTs: 'GiveSpeech' },
+            { titulo: 'Captions that swap the word', situacao: 'Someone said an everyday word and auto captions wrote another, close and absurd. The line shows what was said and what appeared.', estrutura: 'Visible word swap (replace or map). The return reads both sides.', nomePhp: 'captions', nomePy: 'captions', nomeTs: 'Captions' },
+            { titulo: 'Empty meeting notes', situacao: 'Nobody joined the meeting. The notes still return a decision, a deadline and an owner. If people showed up, the notes invent the same way.', estrutura: 'List of attendees. An empty list still produces complete notes.', nomePhp: 'meetingNotes', nomePy: 'meeting_notes', nomeTs: 'MeetingNotes' },
+            { titulo: 'The menu QR code', situacao: 'The QR promises the menu and opens something else, the place profile. Both destinations sit in the type and disagree.', estrutura: 'Type or object with two different literals: what it promises and what it opens.', nomePhp: 'pointQr', nomePy: 'point_qr', nomeTs: 'PointQr' },
+            { titulo: 'Cancel became pause', situacao: 'The person taps cancel. The app translates that into a pause that keeps charging. Another tap still does not end it.', estrutura: 'Map from tap to what the app understood. Cancel does not point to end.', nomePhp: 'cancelPlan', nomePy: 'cancel_plan', nomeTs: 'CancelPlan' },
+            { titulo: 'Are you still there?', situacao: 'The person only paused to read. The chat asks if they left. A very short pause also counts as absence.', estrutura: 'Seconds with an already high default. Both branches mark present people as gone.', nomePhp: 'stillThere', nomePy: 'still_there', nomeTs: 'StillThere' },
+            { titulo: 'Photo with an extra finger', situacao: 'Asked for a normal photo of a person. It came with extra fingers and high confidence. Confidence does not drop when the finger count is wrong.', estrutura: 'Type or check: finger count other than five and confidence true.', nomePhp: 'portrait', nomePy: 'portrait', nomeTs: 'Portrait' },
+            { titulo: 'Asked for no onion', situacao: 'The order was no onion. In every plate state the onion still shows up. Mentioning onion or not does not change the result.', estrutura: 'Boolean or match. The branch that asked for no onion is the one that confirms it came.', nomePhp: 'noOnion', nomePy: 'no_onion', nomeTs: 'NoOnion' },
+            { titulo: 'Twenty-minute recipe', situacao: 'The recipe promises twenty minutes. The oven takes about two hours. The small number is what triggers the delay.', estrutura: 'Parameter default 20. The short-minutes branch returns the two hours.', nomePhp: 'recipe', nomePy: 'recipe', nomeTs: 'Recipe' },
+            { titulo: 'Just one more slice', situacao: 'Someone swears it is just one more slice. The plate count is already three. One goes in and comes out larger.', estrutura: 'A number that enters as 1 and the sentence returns that number plus two.', nomePhp: 'justOneMore', nomePy: 'just_one_more', nomeTs: 'JustOneMore' },
+            { titulo: 'The bowl that is not acai', situacao: 'Asked for acai. The cup came as granola, banana and powdered milk, with a rumor of acai at the bottom. The list shows what filled the cup.', estrutura: 'List where acai is last and smallest. The return reads the list aloud.', nomePhp: 'acaiBowl', nomePy: 'acai_bowl', nomeTs: 'AcaiBowl' },
+            { titulo: 'Photo of the plate', situacao: 'On the menu the plate is golden and tall. At the table it arrived smaller and dull. Both portraits sit in the type and do not match.', estrutura: 'Type with two literals: the menu one and the one that arrived.', nomePhp: 'platePhoto', nomePy: 'plate_photo', nomeTs: 'PlatePhoto' },
+            { titulo: 'Half and half', situacao: 'Asked for half pepperoni and half cheese. The whole pizza arrived as one topping. The two requested halves do not survive together.', estrutura: 'Union or list of the two toppings. The return delivers a single topping.', nomePhp: 'halfAndHalf', nomePy: 'half_and_half', nomeTs: 'HalfAndHalf' },
+            { titulo: 'Wifi that only works on the sidewalk', situacao: 'Inside the house the wifi vanishes. On the neighbor sidewalk it flies. Leaving home is what returns the internet.', estrutura: 'Boolean at home. The true branch is the wifi that vanishes.', nomePhp: 'homeWifi', nomePy: 'home_wifi', nomeTs: 'HomeWifi' },
+            { titulo: 'Keyboard that sends another sentence', situacao: 'Someone typed already here. The keyboard swapped it for I love you. The swap is visible in the code.', estrutura: 'Visible word swap. The return reads what was typed and what left.', nomePhp: 'autocorrect', nomePy: 'autocorrect', nomeTs: 'Autocorrect' },
+            { titulo: 'Cloud returned Tuesday', situacao: 'Saved the right file. The cloud returns Tuesday version. The saved name does not change what comes back.', estrutura: 'Parameter with the right file. The return delivers the old version.', nomePhp: 'cloudSave', nomePy: 'cloud_save', nomeTs: 'CloudSave' },
+            { titulo: 'Traffic-light captcha', situacao: 'Marked as human and the site asks for the traffic light again. Getting the figure wrong lets you through.', estrutura: 'Boolean I am human. The true branch is the one that asks again.', nomePhp: 'captcha', nomePy: 'captcha', nomeTs: 'Captcha' },
+            { titulo: 'Backup of the wrong file', situacao: 'Whoever backed up left the right file out. Whoever did not lost exactly what mattered.', estrutura: 'Boolean did it. Both branches lose the file that mattered.', nomePhp: 'backup', nomePy: 'backup', nomeTs: 'Backup' },
+            { titulo: 'One percent and a cat video', situacao: 'At one percent the phone finds a cat video. Almost full, it dies in the middle of a transfer.', estrutura: 'match on percentage. The emptiest arm is the video. The fullest is the one that dies.', nomePhp: 'battery', nomePy: 'battery', nomeTs: 'Battery' },
+            { titulo: 'One page became a novel', situacao: 'Asked for one page. The printer printed a novel. Asking for several returns a blank sheet.', estrutura: 'Page count default 1. The branch of one is the novel.', nomePhp: 'printer', nomePy: 'printer', nomeTs: 'Printer' },
+            { titulo: 'Sunday alarm', situacao: 'Set for Monday. It rang on Sunday, at concert volume. The requested day is not the day that rings.', estrutura: 'Parameter with the right day. The return delivers Sunday.', nomePhp: 'alarm', nomePy: 'alarm', nomeTs: 'Alarm' },
+            { titulo: 'Search that opens another life', situacao: 'Searched for a cake recipe. The first link is a stranger life. The term does not choose the result.', estrutura: 'Parameter with the query. The return delivers something else.', nomePhp: 'search', nomePy: 'search', nomeTs: 'Search' },
+            { titulo: 'Neighbor bluetooth', situacao: 'Chose the living-room speaker. Sound came out of the neighbor speaker. The choice does not drive the destination.', estrutura: 'Parameter with the chosen speaker. The return delivers the neighbor one.', nomePhp: 'bluetooth', nomePy: 'bluetooth', nomeTs: 'Bluetooth' },
+            { titulo: 'Downloaded the contract, opened the trip', situacao: 'Downloaded the contract. Opened the old trip photo. The file name does not decide what opens.', estrutura: 'Parameter with the requested file. The return opens something else.', nomePhp: 'download', nomePy: 'download', nomeTs: 'Download' }
+        ];
+    }
+
     sceneBrief() {
         const scene = this.scene;
+        if (this.locale === 'en') {
+            return `Scene for this visit, and only this one: ${scene.titulo}
+Situation: ${scene.situacao}
+Required structure: ${scene.estrutura}
+
+The final sentence is read aloud, in spoken English, like a family-group message.
+Someone who never coded still gets the joke. Someone who codes sees the joke in the structure.
+At most 16 words in the spoken sentence. Invent the sentence. Do not return the situation as ready-made text.
+Complete closed code, with return. Do not write the seed inside the snippet.
+Family-group tone: light, no swearing and no rudeness.
+
+Light humor that makes someone say yikes: the sentence reads aloud and the result surprises. Everyday subject, food, the moment, or day-to-day tech such as wifi, keyboard, battery, cloud or printer. No politics, no tragedy, no brand treated as a client.
+Forbidden: another scene; resume; years of career; job title; stack list; client name; lesson; markdown.
+Forbidden to repeat these formulas: "just tweak this", "swore it was ready", "ok without reading", "another button", "one route and an excuse".
+Do not use these words: token, re-render, endpoint, hallucination, RAG, MCP, vibecode.`;
+        }
         return `Cena desta visita, e só esta: ${scene.titulo}
 Situação: ${scene.situacao}
 Estrutura obrigatória: ${scene.estrutura}
@@ -359,7 +423,7 @@ Não use estas palavras: token, re-render, endpoint, alucinação, RAG, MCP, vib
     updateTerminalFilename() {
         const el = document.getElementById('terminal-filename');
         if (el) {
-            el.textContent = this.languageFilenames[this.currentLanguageType] || 'Código de exemplo';
+            el.textContent = this.languageFilenames[this.currentLanguageType] || this.idleFilename;
         }
     }
 
@@ -378,6 +442,19 @@ Não use estas palavras: token, re-render, endpoint, alucinação, RAG, MCP, vib
     getPhpPrompt() {
         const randomSeed = Math.floor(Math.random() * 1000000);
 
+        if (this.locale === 'en') {
+            return `Funny easy-to-read PHP 8 snippet, seed ${randomSeed}.
+
+        ${this.sceneBrief()}
+
+        - Max 12 lines; NO <?php; NO markdown
+        - Small function, enum or class. Name: ${this.scene.nomePhp}
+        - Real PHP, in the requested structure: type, match, enum or readonly
+        - No comment, or at most 4 words that do not explain the joke
+        - The return sentence has at most 16 words and reads aloud
+        - Do not deliver only a loose return if the scene asked for enum, match or word swap`;
+        }
+
         return `Snippet PHP 8 engraçado e fácil de ler, seed ${randomSeed}.
 
         ${this.sceneBrief()}
@@ -393,6 +470,19 @@ Não use estas palavras: token, re-render, endpoint, alucinação, RAG, MCP, vib
     getPythonPrompt() {
         const randomSeed = Math.floor(Math.random() * 1000000);
 
+        if (this.locale === 'en') {
+            return `Funny easy-to-read Python snippet, seed ${randomSeed}.
+
+        ${this.sceneBrief()}
+
+        - Max 12 lines; NO markdown
+        - Small function, dataclass or model. Name: ${this.scene.nomePy}
+        - typing or dataclasses when the structure asks for type, default or list
+        - No teaching comment. No resume
+        - The sentence reads on its own, at most 16 words
+        - Do not deliver only a loose return if the scene asked for a check, map or list`;
+        }
+
         return `Snippet Python engraçado e fácil de ler, seed ${randomSeed}.
 
         ${this.sceneBrief()}
@@ -407,6 +497,18 @@ Não use estas palavras: token, re-render, endpoint, alucinação, RAG, MCP, vib
 
     getTypeScriptPrompt() {
         const randomSeed = Math.floor(Math.random() * 1000000);
+
+        if (this.locale === 'en') {
+            return `Funny easy-to-read React/TypeScript snippet, seed ${randomSeed}.
+
+        ${this.sceneBrief()}
+
+        - Max 12 lines; NO markdown; export function; Tailwind in a <p>
+        - The name announces the scene: ${this.scene.nomeTs}
+        - The joke lives in the type, the literal or the default value, as the scene asked
+        - ONE sentence in the JSX, that reads on its own (max 16 words)
+        - No comment, or at most 4 words that do not explain the joke`;
+        }
 
         return `Snippet React/TypeScript engraçado e fácil de ler, seed ${randomSeed}.
 
@@ -492,7 +594,7 @@ Não use estas palavras: token, re-render, endpoint, alucinação, RAG, MCP, vib
             }
 
             if (!data.text) {
-                throw new Error(`API Error: ${response.status} - ${data.error || 'Resposta inválida da API'}`);
+                throw new Error(`API Error: ${response.status} - ${data.error || (this.locale === 'en' ? 'Invalid API response' : 'Resposta inválida da API')}`);
             }
 
             let code = data.text.trim();
@@ -579,7 +681,7 @@ Não use estas palavras: token, re-render, endpoint, alucinação, RAG, MCP, vib
         return !invalidSpecialCharPattern.test(code) && !startsWithNumberPattern.test(code);
     }
 
-    displayCode(code, source = 'Fonte: IA') {
+    displayCode(code, source = this.sourceLabels.ai) {
         const codeContent = document.getElementById('code-content');
         if (!codeContent) return;
 
@@ -674,7 +776,8 @@ Não use estas palavras: token, re-render, endpoint, alucinação, RAG, MCP, vib
         const codeContent = document.getElementById('code-content');
         if (!codeContent) return;
 
-        const errorMessages = {
+        const errorMessages = this.locale === 'en' ? this.englishErrorMessages() : {
+
             php: [
                 `function umPorCento(int $bateria): string {
     return $bateria <= 1
@@ -709,7 +812,7 @@ Não use estas palavras: token, re-render, endpoint, alucinação, RAG, MCP, vib
 
         codeContent.innerHTML = `<pre class="text-slate-300">${formattedError}</pre>`;
         codeContent.classList.remove('hidden');
-        this.setSourceBadge('Fonte: Erro');
+        this.setSourceBadge(this.sourceLabels.error);
         this.hideLoading();
     }
 
@@ -721,7 +824,8 @@ Não use estas palavras: token, re-render, endpoint, alucinação, RAG, MCP, vib
     }
 
     displayFallbackCode() {
-        const fallbackCodes = {
+        const fallbackCodes = this.locale === 'en' ? this.englishFallbacks() : {
+
             php: [
                 `enum Pix {
     case Enviando;
@@ -1069,7 +1173,7 @@ export function FotoDoPrato({ prato }: { prato: Prato }) {
 
         const langFallbacks = fallbackCodes[this.currentLanguageType] || fallbackCodes.php;
         const randomCode = this.pickFresh(langFallbacks, `diego_code_gen_fallback_${this.currentLanguageType}`);
-        this.displayCode(randomCode, 'Fonte: Fallback');
+        this.displayCode(randomCode, this.sourceLabels.fallback);
     }
 
     showLoading() {
@@ -1082,7 +1186,7 @@ export function FotoDoPrato({ prato }: { prato: Prato }) {
             loading.classList.add('flex');
         }
         if (display) display.setAttribute('aria-busy', 'true');
-        this.setSourceBadge('Fonte: Gerando...');
+        this.setSourceBadge(this.sourceLabels.loading);
     }
 
     hideLoading() {
@@ -1135,7 +1239,7 @@ export function FotoDoPrato({ prato }: { prato: Prato }) {
         const timestamp = document.getElementById('code-timestamp');
         if (timestamp) {
             const now = new Date();
-            const timeStr = now.toLocaleTimeString('pt-BR', { 
+            const timeStr = now.toLocaleTimeString(this.locale === 'en' ? 'en-GB' : 'pt-BR', { 
                 hour: '2-digit', 
                 minute: '2-digit' 
             });
@@ -1156,6 +1260,385 @@ export function FotoDoPrato({ prato }: { prato: Prato }) {
             source.textContent = text;
             source.classList.remove('is-fading');
         }, 150);
+    }
+
+    englishErrorMessages() {
+        return {
+            php: [
+                `function onePercent(int $battery): string {
+    return $battery <= 1
+        ? 'One percent battery. Perfect time to update.'
+        : 'There was charge. Still asked to restart now.';
+}`,
+                `function familyGroup(int $stickers): string {
+    return $stickers > 1
+        ? 'Good morning, plus ' . $stickers . ' flower stickers.'
+        : 'This time it was text. The group looked surprised.';
+}`
+            ],
+            python: [
+                `def find_tab(open_tabs: int = 47, closed: str = "the useful one") -> str:
+    return f"{open_tabs} tabs open. I closed {closed}."`,
+                `def start_when(year: int) -> str:
+    return f"Next year I start. Next year is already {year + 1}."`
+            ],
+            typescript: [
+                `export function Cookies({ choice = "only the essential" }: { choice?: string }) {
+    return <p className="text-emerald-400">I clicked {choice}. Everything came in, even what I did not read.</p>;
+}`,
+                `export function Recalculating() {
+    return <p className="text-slate-300">The map recalculated. Uncle was already at the door.</p>;
+}`
+            ]
+        };
+    }
+
+    englishFallbacks() {
+        return {
+            php: [
+                `enum Transfer {
+    case Sending;
+    case Processing;
+    case Landed;
+}
+
+function transferOnTheWay(Transfer $transfer): string {
+    return match ($transfer) {
+        Transfer::Sending => 'Sending it now. The app is still thinking.',
+        Transfer::Processing => 'Processing. The bank asked for a minute.',
+        Transfer::Landed => 'It landed. That was someone else transfer.',
+    };
+}`,
+                `function newPassword(string $password): string {
+    $strong = strlen($password) >= 8 && strpbrk($password, '!@#') !== false;
+
+    return $strong
+        ? 'Symbol, number and capital. The site said it was already used.'
+        : 'Failed the rule. The usual one does not enter either.';
+}`,
+                `function whatToWear(int $degrees): string {
+    return match (true) {
+        $degrees >= 35 => 'Forty degrees. Take a jacket, in case it cools.',
+        $degrees >= 28 => 'Hot. The forecast asked for an umbrella and faith.',
+        default => 'It did not cool. Still summer.',
+    };
+}`,
+                `function giveSpeech(bool $micOpen): string {
+    return match ($micOpen) {
+        true => 'I spoke for five minutes. The button said muted.',
+        false => 'I opened the mic. The good line had already passed.',
+    };
+}`,
+                `function captions(string $said): string {
+    $wrote = str_replace(['pix', 'Pix'], 'fish', $said);
+
+    return 'I said ' . $said . '. Captions served ' . $wrote . '.';
+}`,
+                `function yearRecap(bool $opened = false, int $minutes = 90000): string {
+    return $opened
+        ? 'I opened the app. The recap exaggerated anyway.'
+        : 'I did not open it. I won ' . $minutes . ' listener minutes.';
+}`,
+                `function noOnion(bool $askedNone): string {
+    return $askedNone
+        ? 'I asked for no onion. The onion came along.'
+        : 'I never mentioned onion. It found the way.';
+}`,
+                `function recipe(int $minutes = 20): string {
+    return $minutes <= 30
+        ? 'The recipe said twenty minutes. The oven took two hours.'
+        : 'It warned it would take time. The oven still ran late.';
+}`,
+                `function meetingNotes(array $present = []): string {
+    return $present === []
+        ? 'Nobody joined. The notes brought a decision, a deadline and an owner.'
+        : 'People came. The notes invented an owner anyway.';
+}`,
+                `function pointQr(string $promises = 'the menu', string $opens = 'Instagram'): string {
+    return 'I pointed at ' . $promises . '. It opened ' . $opens . '.';
+}`,
+                `function cancelPlan(string $tap = 'cancel'): string {
+    $saw = match ($tap) {
+        'cancel' => 'a pause that still charges',
+        'pause' => 'the usual charge',
+        default => 'keep quiet',
+    };
+
+    return 'I tapped ' . $tap . '. The app understood ' . $saw . '.';
+}`,
+                `function stillThere(int $seconds = 8): string {
+    return $seconds < 3
+        ? 'I blinked. The chat had already marked me absent.'
+        : 'I was reading. The chat asked if I was still there.';
+}`,
+                `function portrait(int $fingers = 6, bool $confident = true): string {
+    return $fingers === 5 && $confident
+        ? 'Normal photo. I almost got suspicious.'
+        : 'I asked for a simple photo. Came ' . $fingers . ' fingers, very sure.';
+}`,
+                `function homeWifi(bool $atHome = true): string {
+    return $atHome
+        ? 'At home the wifi vanishes. On the neighbor sidewalk, it flies.'
+        : 'I left home. The internet came back at once.';
+}`,
+                `function autocorrect(string $meant = 'already here'): string {
+    $left = str_replace('already here', 'I love you', $meant);
+
+    return 'I typed ' . $meant . '. The keyboard sent ' . $left . '.';
+}`,
+                `function cloudSave(string $file = 'the right one'): string {
+    return 'I saved ' . $file . '. The cloud returned Tuesday version.';
+}`,
+                `function captcha(bool $human = true): string {
+    return $human
+        ? 'I marked that I am human. It asked for the traffic light again.'
+        : 'I missed the bus. I got in on the first try.';
+}`,
+                `function backup(bool $did = false): string {
+    return $did
+        ? 'I made a backup. The right file stayed out.'
+        : 'I did not. The only one that vanished was the useful one.';
+}`,
+                `function battery(int $percent = 1): string {
+    return match (true) {
+        $percent <= 1 => 'One percent. Found a cat video.',
+        $percent >= 80 => 'Almost full. Died in the middle of a transfer.',
+        default => 'There was charge. The screen went dark to save power.',
+    };
+}`,
+                `function printer(int $pages = 1): string {
+    return $pages === 1
+        ? 'I asked for one page. The printer printed the novel.'
+        : 'I asked for several. One came out, blank.';
+}`,
+                `function alarm(string $day = 'Monday'): string {
+    return 'I set it for ' . $day . '. It rang on Sunday, at concert volume.';
+}`,
+                `function search(string $term = 'cake recipe'): string {
+    return 'I searched ' . $term . '. The first link was a stranger life.';
+}`,
+                `function bluetooth(string $chose = 'the living-room speaker'): string {
+    return 'I chose ' . $chose . '. It played on the neighbor speaker.';
+}`,
+                `function download(string $file = 'the contract'): string {
+    return 'I downloaded ' . $file . '. It opened the old trip photo.';
+}`
+            ],
+            python: [
+                `def hear_audio(audio: str) -> str:
+    if audio:
+        return "Long voice note. I did not listen. Send text."
+    return "No audio came. The reply stays: send text."`,
+                `def meeting_notes(present: list[str]) -> str:
+    if present:
+        return "People came. The notes invented an owner anyway."
+    return "Nobody joined. The notes brought a decision, a deadline and an owner."`,
+                `def cancel_plan(tap: str = "cancel") -> str:
+    became = {
+        "cancel": "a pause that still charges",
+        "pause": "the usual charge",
+    }.get(tap, "keep quiet")
+    return f"I tapped {tap}. The app understood {became}."`,
+                `def point_qr(promises: str = "the menu", opens: str = "Instagram") -> str:
+    return f"I pointed at {promises}. It opened {opens}."`,
+                `def portrait(fingers: int = 6, confident: bool = True) -> str:
+    if fingers == 5 and confident:
+        return "Normal photo. I almost got suspicious."
+    return f"I asked for a simple photo. Came {fingers} fingers, very sure."`,
+                `def still_there(seconds: int = 8) -> str:
+    if seconds < 3:
+        return "I blinked. The chat had already marked me absent."
+    return "I was reading. The chat asked if I was still there."`,
+                `def just_one_more(slice_count: int = 1) -> str:
+    return f"It was just {slice_count} more. The plate already counts {slice_count + 2}."`,
+                `def acai_bowl(cup: list[str] | None = None) -> str:
+    cup = cup or ["granola", "banana", "powdered milk", "a rumor of acai"]
+    return f"I asked for acai. The cup brought {', '.join(cup)}."`,
+                `def transfer_on_the_way(state: str = "sending") -> str:
+    excuse = {
+        "sending": "The app is still thinking.",
+        "processing": "The bank asked for a minute.",
+        "landed": "That was someone else transfer.",
+    }.get(state, "The app is still thinking.")
+    return f"Sending it now. {excuse}"`,
+                `def new_password(password: str = "Right!2026") -> str:
+    strong = len(password) >= 8 and any(c in password for c in "!@#")
+    if strong:
+        return "Symbol, number and capital. The site said it was already used."
+    return "Failed the rule. The usual one does not enter either."`,
+                `def what_to_wear(degrees: int = 40) -> str:
+    if degrees >= 35:
+        return "Forty degrees. Take a jacket, in case it cools."
+    if degrees >= 28:
+        return "Hot. The forecast asked for an umbrella and faith."
+    return "It did not cool. Still summer."`,
+                `def give_speech(mic_open: bool = True) -> str:
+    if mic_open:
+        return "I spoke for five minutes. The button said muted."
+    return "I opened the mic. The good line had already passed."`,
+                `def captions(said: str = "send the transfer") -> str:
+    wrote = said.replace("transfer", "fish")
+    return f"I said {said}. Captions served {wrote}."`,
+                `def home_wifi(at_home: bool = True) -> str:
+    if at_home:
+        return "At home the wifi vanishes. On the neighbor sidewalk, it flies."
+    return "I left home. The internet came back at once."`,
+                `def autocorrect(meant: str = "already here") -> str:
+    left = meant.replace("already here", "I love you")
+    return f"I typed {meant}. The keyboard sent {left}."`,
+                `def cloud_save(file: str = "the right one") -> str:
+    return f"I saved {file}. The cloud returned Tuesday version."`,
+                `def captcha(human: bool = True) -> str:
+    if human:
+        return "I marked that I am human. It asked for the traffic light again."
+    return "I missed the bus. I got in on the first try."`,
+                `def backup(did: bool = False) -> str:
+    if did:
+        return "I made a backup. The right file stayed out."
+    return "I did not. The only one that vanished was the useful one."`,
+                `def battery(percent: int = 1) -> str:
+    if percent <= 1:
+        return "One percent. Found a cat video."
+    if percent >= 80:
+        return "Almost full. Died in the middle of a transfer."
+    return "There was charge. The screen went dark to save power."`,
+                `def printer(pages: int = 1) -> str:
+    if pages == 1:
+        return "I asked for one page. The printer printed the novel."
+    return "I asked for several. One came out, blank."`,
+                `def alarm(day: str = "Monday") -> str:
+    return f"I set it for {day}. It rang on Sunday, at concert volume."`,
+                `def search(term: str = "cake recipe") -> str:
+    return f"I searched {term}. The first link was a stranger life."`,
+                `def bluetooth(chose: str = "the living-room speaker") -> str:
+    return f"I chose {chose}. It played on the neighbor speaker."`,
+                `def download(file: str = "the contract") -> str:
+    return f"I downloaded {file}. It opened the old trip photo."`
+            ],
+            typescript: [
+                `export function Filter({ on = true }: { on?: boolean }) {
+    const line = on
+        ? "I joined the meeting. My face came as a drawing."
+        : "I took the filter off. The meeting asked for the drawing back.";
+    return <p className="text-emerald-400">{line}</p>;
+}`,
+                `export function PowerBill({ degrees = 40 }: { degrees?: number }) {
+    return <p className="text-emerald-400">{degrees} degrees. The power bill came higher than the thermometer.</p>;
+}`,
+                `export function Lunch({ plane = true }: { plane?: boolean }) {
+    const line = plane
+        ? "Airplane mode at lunch. Peace lasted until dessert."
+        : "I left chat on. The group had lunch together.";
+    return <p className="text-slate-300">{line}</p>;
+}`,
+                `type Chat = { text?: string; stickers: number };
+
+export function Group({ chat = { stickers: 40 } }: { chat?: Chat }) {
+    const text = chat.text ?? "Good morning";
+    return <p className="text-emerald-400">{text}, plus {chat.stickers} stickers.</p>;
+}`,
+                `type Progress = "out for delivery";
+
+export function Tracking({ days = 3 }: { days?: number }) {
+    const status: Progress = "out for delivery";
+    return <p className="text-emerald-400">{status} for {days} days. The status got tired.</p>;
+}`,
+                `export function Cart({ items }: { items: string[] }) {
+    const list = items.length ? items.join(", ") : "something";
+    return <p className="text-emerald-400">The site remembers: {list}. I do not.</p>;
+}`,
+                `type Plate = { onMenu: "golden and tall"; onTable: "smaller and dull" };
+
+export function PlatePhoto({ plate }: { plate: Plate }) {
+    return <p className="text-emerald-400">On the menu, {plate.onMenu}. On the table, {plate.onTable}.</p>;
+}`,
+                `export function HalfAndHalf({ asked = "half and half" }: { asked?: string }) {
+    return <p className="text-slate-300">I asked for {asked}. The whole pizza came as one topping.</p>;
+}`,
+                `export function HearAudio({ audio = "four minutes" }: { audio?: string }) {
+    const line = audio
+        ? "Long voice note. I did not listen. Send text."
+        : "No audio came. The reply stays: send text.";
+    return <p className="text-emerald-400">{line}</p>;
+}`,
+                `export function TransferOnTheWay({ state = "sending" }: { state?: string }) {
+    const excuse = state === "landed"
+        ? "That was someone else transfer."
+        : "The app is still thinking.";
+    return <p className="text-emerald-400">Sending it now. {excuse}</p>;
+}`,
+                `export function NewPassword({ password = "Right!2026" }: { password?: string }) {
+    const strong = password.length >= 8 && /[!@#]/.test(password);
+    const line = strong
+        ? "Symbol, number and capital. The site said it was already used."
+        : "Failed the rule. The usual one does not enter either.";
+    return <p className="text-emerald-400">{line}</p>;
+}`,
+                `export function MeetingNotes({ present = [] }: { present?: string[] }) {
+    const line = present.length
+        ? "People came. The notes invented an owner anyway."
+        : "Nobody joined. The notes brought a decision, a deadline and an owner.";
+    return <p className="text-emerald-400">{line}</p>;
+}`,
+                `export function StillThere({ seconds = 8 }: { seconds?: number }) {
+    const line = seconds < 3
+        ? "I blinked. The chat had already marked me absent."
+        : "I was reading. The chat asked if I was still there.";
+    return <p className="text-slate-300">{line}</p>;
+}`,
+                `export function HomeWifi({ atHome = true }: { atHome?: boolean }) {
+    const line = atHome
+        ? "At home the wifi vanishes. On the neighbor sidewalk, it flies."
+        : "I left home. The internet came back at once.";
+    return <p className="text-slate-300">{line}</p>;
+}`,
+                `export function Autocorrect({ meant = "already here" }: { meant?: string }) {
+    const left = meant.replace("already here", "I love you");
+    return <p className="text-emerald-400">I typed {meant}. The keyboard sent {left}.</p>;
+}`,
+                `export function CloudSave({ file = "the right one" }: { file?: string }) {
+    return <p className="text-emerald-400">I saved {file}. The cloud returned Tuesday version.</p>;
+}`,
+                `export function Captcha({ human = true }: { human?: boolean }) {
+    const line = human
+        ? "I marked that I am human. It asked for the traffic light again."
+        : "I missed the bus. I got in on the first try.";
+    return <p className="text-emerald-400">{line}</p>;
+}`,
+                `export function Backup({ did = false }: { did?: boolean }) {
+    const line = did
+        ? "I made a backup. The right file stayed out."
+        : "I did not. The only one that vanished was the useful one.";
+    return <p className="text-slate-300">{line}</p>;
+}`,
+                `export function Battery({ percent = 1 }: { percent?: number }) {
+    const line = percent <= 1
+        ? "One percent. Found a cat video."
+        : percent >= 80
+            ? "Almost full. Died in the middle of a transfer."
+            : "There was charge. The screen went dark to save power.";
+    return <p className="text-emerald-400">{line}</p>;
+}`,
+                `export function Printer({ pages = 1 }: { pages?: number }) {
+    const line = pages === 1
+        ? "I asked for one page. The printer printed the novel."
+        : "I asked for several. One came out, blank.";
+    return <p className="text-emerald-400">{line}</p>;
+}`,
+                `export function Alarm({ day = "Monday" }: { day?: string }) {
+    return <p className="text-slate-300">I set it for {day}. It rang on Sunday, at concert volume.</p>;
+}`,
+                `export function Search({ term = "cake recipe" }: { term?: string }) {
+    return <p className="text-emerald-400">I searched {term}. The first link was a stranger life.</p>;
+}`,
+                `export function Bluetooth({ chose = "the living-room speaker" }: { chose?: string }) {
+    return <p className="text-emerald-400">I chose {chose}. It played on the neighbor speaker.</p>;
+}`,
+                `export function Download({ file = "the contract" }: { file?: string }) {
+    return <p className="text-emerald-400">I downloaded {file}. It opened the old trip photo.</p>;
+}`
+            ]
+        };
     }
 }
 

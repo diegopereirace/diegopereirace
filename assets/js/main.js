@@ -47,7 +47,9 @@ function setMobileMenuOpen(open) {
     }
     mobileMenuBtn.classList.toggle('is-open', open);
     mobileMenuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    mobileMenuBtn.setAttribute('aria-label', open ? 'Fechar menu de navegação' : 'Abrir menu de navegação');
+    mobileMenuBtn.setAttribute('aria-label', open
+        ? (mobileMenuBtn.dataset.labelClose || 'Fechar menu de navegação')
+        : (mobileMenuBtn.dataset.labelOpen || 'Abrir menu de navegação'));
     document.body.classList.toggle('overflow-hidden', open);
     const header = document.getElementById('main-header');
     if (header) header.classList.toggle('is-menu-open', open);
@@ -327,8 +329,8 @@ function bindSkillsCarousel() {
         track.tabIndex = mobile ? 0 : -1;
         if (mobile) {
             track.setAttribute('role', 'region');
-            track.setAttribute('aria-roledescription', 'carrossel');
-            track.setAttribute('aria-label', 'Grupos de tecnologias');
+            track.setAttribute('aria-roledescription', root.dataset.carouselRole || 'carrossel');
+            track.setAttribute('aria-label', root.dataset.carouselLabel || 'Grupos de tecnologias');
         } else {
             track.removeAttribute('role');
             track.removeAttribute('aria-roledescription');

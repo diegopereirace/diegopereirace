@@ -2,7 +2,7 @@
 
 Fonte única do que o site promete e do que uma alteração importante precisa respeitar ou reescrever aqui. A SPEC descreve o comportamento observado. O ADR registra a decisão técnica. Esta página é a regra.
 
-Data de referência: 2026-12-28.
+Data de referência: 2026-12-30.
 
 ## Como atualizar
 
@@ -29,15 +29,16 @@ Um case com nome real só entra com página e rótulo revisados antes do menu. O
 
 ### RN-002 Identidade e números públicos
 
-O site é de Diego Pereira, em `pt-BR`. Marca: `DiegoPereira{dev}` / `DIEGO PEREIRA {dev}`. Canônico: `https://diegopereirace.com.br/`. O título do documento abre com `Diego Pereira`. A marca visual continua `DiegoPereira{dev}`.
+O site é de Diego Pereira. A home canônica é `pt-BR` em `https://diegopereirace.com.br/`. A versão em inglês vive em `https://diegopereirace.com.br/en/` e repete os mesmos fatos públicos. Marca: `DiegoPereira{dev}` / `DIEGO PEREIRA {dev}`. Canônico do site: `https://diegopereirace.com.br/`. O título do documento abre com `Diego Pereira`. A marca visual continua `DiegoPereira{dev}`.
 
-Números e formação fixos: 21 anos em tecnologia, 15 em engenharia de software, pós-graduação em Análise, Projeto e Gerência de Sistemas. Senioridade vale para engenharia, PHP e Drupal. IA, Python e React são fronteira atual: o site não diz “Dev Sênior em IA”, “Dev Sênior em Python” nem “Dev Sênior em React”.
+Números e formação fixos: 21 anos em tecnologia, 15 em engenharia de software, pós-graduação em Análise, Projeto e Gerência de Sistemas. Senioridade vale para engenharia, PHP e Drupal. IA, Python e React são fronteira atual: o site não diz “Dev Sênior em IA”, “Dev Sênior em Python” nem “Dev Sênior em React”, nem o equivalente em inglês. As duas homes declaram atuação remota só como modo de trabalho, sem disponibilidade imediata. A versão em inglês não afirma fluência oral.
 
 O site não apresenta Diego como especialista em segurança e não afirma que ele garante a segurança de um sistema. Drupal entra como experiência de CMS e arquitetura. A expressão "alta segurança" não aparece no texto visível, nos metadados, em `llms.txt` nem na instrução do modelo.
 
 Nos metadados de compartilhamento, o título abre com `Diego Pereira` e PHP é a experiência principal: entra no título e no começo da description, à frente de IA, Python e React.
 
 - SPEC: [site-publico.md](spec/site-publico.md)
+- Data: 2026-12-30
 
 ### RN-003 Contato público
 
@@ -45,7 +46,7 @@ Nos metadados de compartilhamento, o título abre com `Diego Pereira` e PHP é a
 | --- | --- | --- |
 | LinkedIn | `https://linkedin.com/in/diegopereirace` | Home (rodapé e JSON-LD `sameAs`) e `llms.txt` |
 | E-mail | `diegopereirace@gmail.com` | Home (rodapé e JSON-LD), `llms.txt` e instrução do modelo no hero |
-| WhatsApp | `https://wa.me/558591966144` | Só na home |
+| WhatsApp | `https://wa.me/558591966144` | Só nas homes `/` e `/en/` |
 
 JSON-LD `sameAs` também lista os perfis públicos `https://github.com/diegopereirace`, `https://www.drupal.org/u/diegops` e `https://huggingface.co/diegopereirace`. Rodapé e `llms.txt` continuam só com LinkedIn, e-mail e, na home, WhatsApp.
 
@@ -53,23 +54,25 @@ JSON-LD `sameAs` também lista os perfis públicos `https://github.com/diegopere
 
 - SPEC: [site-publico.md](spec/site-publico.md), [agentes.md](spec/agentes.md)
 
-### RN-004 Uma página de conteúdo
+### RN-004 Páginas de conteúdo
 
-A home é a página pública. Não há blog, CMS em runtime, área logada nem formulário além dos links de contato. `projeto.php` não existe.
+As páginas públicas de conteúdo são `/` e `/en/`. Não há blog, CMS em runtime, área logada nem formulário além dos links de contato. `projeto.php` não existe.
 
-Os cases ficam na própria home, na seção `#projects`. Cada case é descrito pelo tipo de solução e pela stack, sem cliente, sem nome de projeto, sem persona, sem setor que identifique cliente e sem afirmar que o projeto continua no ar ou sob manutenção atual. Um case só descreve o trabalho de Diego: o que outro profissional construiu não entra como se fosse dele.
+Os cases ficam na própria página, na seção `#projects`. Cada case é descrito pelo tipo de solução e pela stack, sem cliente, sem nome de projeto, sem persona, sem setor que identifique cliente e sem afirmar que o projeto continua no ar ou sob manutenção atual. Um case só descreve o trabalho de Diego: o que outro profissional construiu não entra como se fosse dele.
 
 - SPEC: [site-publico.md](spec/site-publico.md), [entrega.md](spec/entrega.md)
 - ADR: [0001](adr/0001-site-php-sem-cms.md), [0007](adr/0007-borda-apache.md)
+- Data: 2026-12-30
 
 ### RN-005 Menu vigente
 
-Seis destinos, nesta ordem: Home, Sobre, Skills, Projetos (`#projects`), Python para Análise de Dados (Space no Hugging Face, nova aba), CONTRATE-ME (`#contact`).
+Seis destinos, nesta ordem na home em português: Home, Sobre, Skills, Projetos (`#projects`), Python para Análise de Dados (Space no Hugging Face, nova aba), CONTATO (`#contact`). Na versão em inglês: Home, About, Skills, Projects, Python para Análise de Dados, CONTACT (`#contact`). O controle de idioma fica no cabeçalho, fora desses seis destinos.
 
 Projetos é link simples de âncora na home. Submenu só aparece quando `getNavLinks()` enviar `children`. A feature `specs/001` pede o pai **Projetos** com submenu e `projeto.php`; isso não está ligado na config. Não tratar o `tasks.md` dessa feature como o menu que a home renderiza.
 
 - SPEC: [navegacao.md](spec/navegacao.md)
 - ADR: [0009](adr/0009-menu-capaz-de-submenu.md)
+- Data: 2026-12-30
 
 ### RN-006 Segredo fica no servidor
 
@@ -80,23 +83,27 @@ Projetos é link simples de âncora na home. Submenu só aparece quando `getNavL
 
 ### RN-007 O terminal mostra código mesmo sem IA
 
-O cartão abre na animação de carregamento, sem snippet fixo. O pedido à IA começa assim que o HTML foi lido, sem esperar clique ou rolagem. O código entra quando a IA responde ou quando entra o reserva local. Sem JavaScript, a animação permanece. Se o proxy falhar, a resposta não chegar a tempo ou a cota estourar, a animação sai e entra o código local de reserva. Cota já em cooldown troca para o reserva assim que o gerador roda. O exemplo pedido ao modelo é curto, em português, sem nome de cliente e sem usar a carreira como assunto.
+O cartão abre na animação de carregamento, sem snippet fixo. O pedido à IA começa assim que o HTML foi lido, sem esperar clique ou rolagem. O código entra quando a IA responde ou quando entra o reserva local. Sem JavaScript, a animação permanece. Se o proxy falhar, a resposta não chegar a tempo ou a cota estourar, a animação sai e entra o código local de reserva. Cota já em cooldown troca para o reserva assim que o gerador roda. O exemplo pedido ao modelo é curto, no idioma da página, sem nome de cliente e sem usar a carreira como assunto.
 
-O chrome, com o script, nomeia a linguagem desta visita: `PHP desta vez`, `Python desta vez` ou `TypeScript desta vez`. O sorteio é PHP, Python ou TypeScript. O título não apresenta o bloco como exclusivo de uma delas. Sem script, o nome segue `Código de exemplo`.
+O chrome, com o script, nomeia a linguagem desta visita: `PHP desta vez`, `Python desta vez` ou `TypeScript desta vez` em `/`, e `PHP this time`, `Python this time` ou `TypeScript this time` em `/en/`. O sorteio é PHP, Python ou TypeScript. O título não apresenta o bloco como exclusivo de uma delas. Sem script, o nome segue `Código de exemplo` em `/` e `Sample code` em `/en/`.
 
 A cena sorteada muda a cada visita: humor leve, frase que se lê sozinha, um twist que surpreende, assunto do cotidiano, da comida, do momento ou da tecnologia do dia a dia. A carreira não entra na piada. O mesmo gag não é o pedido de toda hora. O reserva local sorteia num banco largo, em cada linguagem, e não repete a cena anterior na mesma aba.
 
 - SPEC: [geracao-de-codigo.md](spec/geracao-de-codigo.md)
 - ADR: [0005](adr/0005-trabalho-adiado-no-cliente.md), [0011](adr/0011-terminal-sem-snippet-fixo.md), [0012](adr/0012-gerador-comeca-no-parse.md)
+- Data: 2026-12-30
 
 ### RN-008 O que um agente externo pode afirmar
 
 O resumo público é `llms.txt`, apontado por `/.well-known/ard.json`. Se o arquivo não estiver no disco, a URL responde 404 e não a home.
 
+A ficha afirma identidade, 21 e 15, PHP e Drupal, fronteira atual, formação, atuação remota como modo de trabalho, cases pelo tipo de solução, o link de `/`, o link de `/en/`, LinkedIn e e-mail. Não publica WhatsApp, cliente, salário, empregador nem busca ativa.
+
 SPECs, ADRs e este arquivo são contrato interno. Não são a ficha pública. `robots.txt` pede para não indexar `*.md`.
 
 - SPEC: [agentes.md](spec/agentes.md)
 - ADR: [0010](adr/0010-descoberta-para-agentes.md)
+- Data: 2026-12-30
 
 ### RN-009 Entrega sem CDN de runtime
 
@@ -119,6 +126,13 @@ O site pode afirmar que Diego desenvolve com IA (Cursor e agentes) em Spec-Drive
 
 ### RN-012 Stack desta página no rodapé
 
-O rodapé afirma como esta página foi feita: `Feito com PHP, Tailwind CSS, JavaScript e Gemini`. A lista é a stack do site público. Não cita Drupal, React, Python, FastAPI nem outra tecnologia da carreira que o runtime desta home não usa.
+O rodapé afirma como esta página foi feita: `Feito com PHP, Tailwind CSS, JavaScript e Gemini` em `/`, e `Built with PHP, Tailwind CSS, JavaScript and Gemini` em `/en/`. A lista é a stack do site público. Não cita Drupal, React, Python, FastAPI nem outra tecnologia da carreira que o runtime desta home não usa.
 
 - SPEC: [site-publico.md](spec/site-publico.md)
+
+### RN-013 Barreira do material privado
+
+Plano de carreira, baseline, monitoramento de mercado e regras de assistente externo ficam fora do site, do Git rastreado e do runtime público. A pasta `specs/` permanece ignorada. `docs/`, HTML, metadado, `llms.txt` e a instrução do hero não copiam esse material. A home não ganha painel, login nem chave desse assistente. Ação externa desse assistente, quando usada, exige autorização pontual.
+
+- SPEC: [seguranca.md](spec/seguranca.md), [agentes.md](spec/agentes.md)
+- Data: 2026-12-30

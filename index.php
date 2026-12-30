@@ -14,18 +14,19 @@ header('X-XSS-Protection: 1; mode=block');
 header('Referrer-Policy: strict-origin-when-cross-origin');
 header("Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://region1.analytics.google.com;");
 
+$locale = $locale ?? 'pt-BR';
 require __DIR__ . '/includes/site-config.php';
 
-$navLinks = getNavLinks('home');
+$navLinks = getNavLinks($locale);
 
-$pageTitle = 'Diego Pereira · Dev Sênior em PHP e Drupal';
-$metaDescription = 'Dev Sênior em PHP e Drupal. 21 anos em tecnologia e 15 em engenharia. Fronteira atual: Inteligência Artificial, Python e React.';
-$metaKeywords = 'PHP, Diego Pereira, diegopereirace, Dev Sênior, Inteligência Artificial, FastAPI, LangGraph, Next.js, TypeScript, Python, PostgreSQL, OpenAI, Anthropic, Playwright, Cursor, Drupal';
-$canonicalUrl = 'https://diegopereirace.com.br/';
-$ogTitle = 'Diego Pereira · PHP · IA · Python & React · 21 anos em tecnologia';
+$pageTitle = $ui['pageTitle'];
+$metaDescription = $ui['metaDescription'];
+$metaKeywords = $ui['metaKeywords'];
+$canonicalUrl = $pageCanonical;
+$ogTitle = $ui['ogTitle'];
 $ogDescription = $metaDescription;
 $ogImage = 'https://diegopereirace.com.br/assets/imgs/og.jpg';
-$personId = $canonicalUrl . '#person';
+$personId = $siteCanonical . '#person';
 $siteJsonLd = [
     '@context' => 'https://schema.org',
     '@graph' => [
@@ -34,8 +35,8 @@ $siteJsonLd = [
             '@id' => $personId,
             'name' => 'Diego Pereira',
             'alternateName' => ['DiegoPereira{dev}', 'diegopereirace'],
-            'jobTitle' => 'Desenvolvedor Web Sênior',
-            'url' => $canonicalUrl,
+            'jobTitle' => $ui['jobTitle'],
+            'url' => $siteCanonical,
             'email' => 'mailto:diegopereirace@gmail.com',
             'sameAs' => [
                 'https://linkedin.com/in/diegopereirace',
@@ -46,9 +47,9 @@ $siteJsonLd = [
         ],
         [
             '@type' => 'WebSite',
-            '@id' => $canonicalUrl . '#website',
+            '@id' => $siteCanonical . '#website',
             'name' => 'Diego Pereira',
-            'url' => $canonicalUrl,
+            'url' => $siteCanonical,
             'publisher' => ['@id' => $personId],
             'about' => ['@id' => $personId],
         ],
@@ -56,7 +57,7 @@ $siteJsonLd = [
 ];
 ?>
 <!DOCTYPE html>
-<html lang="pt-BR" class="bg-slate-800">
+<html lang="<?php echo htmlspecialchars($htmlLang, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>" class="bg-slate-800">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -66,6 +67,9 @@ $siteJsonLd = [
     <meta name="theme-color" content="#0f172a"/>
     <meta name="color-scheme" content="dark">
     <link rel="canonical" href="<?php echo htmlspecialchars($canonicalUrl, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>"/>
+    <link rel="alternate" hreflang="pt-BR" href="https://diegopereirace.com.br/"/>
+    <link rel="alternate" hreflang="en" href="https://diegopereirace.com.br/en/"/>
+    <link rel="alternate" hreflang="x-default" href="https://diegopereirace.com.br/"/>
     <link rel="shortlink" href="https://diegopereirace.com.br/"/>
 
     <!-- Ícones do site -->
@@ -75,7 +79,7 @@ $siteJsonLd = [
     <link rel="manifest" href="/manifest.json"/>
 
     <!-- Open Graph para preview no WhatsApp e redes sociais -->
-    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:locale" content="<?php echo htmlspecialchars($ogLocale, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="DiegoPereira{dev}" />
     <meta property="og:title" content="<?php echo htmlspecialchars($ogTitle, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>" />
@@ -96,9 +100,9 @@ $siteJsonLd = [
     <title><?php echo htmlspecialchars($pageTitle, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?></title>
     <script type="application/ld+json"><?php echo json_encode($siteJsonLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP); ?></script>
     
-    <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="assets/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/css/app.css?v=49">
+    <link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/css/app.css?v=50">
     <style>
         :root {
             --accent-green: #34d399;
@@ -320,7 +324,7 @@ $siteJsonLd = [
 </head>
 <body class="bg-slate-950 text-slate-200 overflow-x-hidden selection:bg-gold-main/30 selection:text-gold-light">
     <!-- Skip to main content para acessibilidade -->
-    <a href="#main-content" class="sr-only">Pular para o conteúdo principal</a>
+    <a href="#main-content" class="sr-only"><?php echo htmlspecialchars($ui['skip'], ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?></a>
     
     <?php include 'includes/header.php'; ?>
     
@@ -333,7 +337,7 @@ $siteJsonLd = [
     
     <?php include 'includes/footer.php'; ?>
     
-    <script src="assets/js/code-generator.js?v=29" defer></script>
-    <script src="assets/js/main.js?v=37" defer></script>
+    <script src="/assets/js/code-generator.js?v=30" defer></script>
+    <script src="/assets/js/main.js?v=38" defer></script>
 </body>
 </html>

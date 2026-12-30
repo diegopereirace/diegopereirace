@@ -1,7 +1,7 @@
 # ADR-0007: Apache bloqueia arquivo sensível e define headers
 
 - **Status:** Aceito
-- **Data:** 2026-12-28
+- **Data:** 2026-12-30
 
 ## Contexto
 
@@ -14,7 +14,8 @@ O `.htaccess`:
 - nega listagem (`Options -Indexes`);
 - nega `.env`, extensão de log, ini, sql, backup e arquivos ocultos;
 - devolve 403 para PHP em subdiretório, com exceção de `/api/` e de `/portfolio-py/`;
-- PHP na raiz (`generate-code.php`, `health-check.php`) continua acessível; `/index.php` redireciona para `/`, e `/` segue servido por `index.php`;
+- PHP na raiz (`generate-code.php`, `health-check.php`, `en.php`) continua acessível; `/index.php` redireciona para `/`, e `/` segue servido por `index.php`;
+- `/en` e `/en.php` redirecionam 301 para `/en/`; `/en/` é rewrite interno para `en.php`, sem pasta `en/` e sem abrir o 403 de PHP em subdiretório;
 - envia nosniff, `X-Frame-Options: SAMEORIGIN`, referrer `strict-origin-when-cross-origin` e a CSP do site;
 - liga cache longo para imagem e fonte, um mês para CSS e JS, e desliga expires em PHP;
 - comprime texto com `mod_deflate` quando o módulo existe;

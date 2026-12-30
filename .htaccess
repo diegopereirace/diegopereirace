@@ -161,6 +161,13 @@ AddType application/json json
   RewriteCond %{THE_REQUEST} \s/+index\.php[\s?] [NC]
   RewriteRule ^index\.php$ / [R=301,L]
 
+  # Versão em inglês: /en e /en.php vão para /en/. Rewrite interno serve en.php.
+  RewriteCond %{THE_REQUEST} \s/+en[\s?] [NC]
+  RewriteRule ^en$ /en/ [R=301,L]
+  RewriteCond %{THE_REQUEST} \s/+en\.php[\s?] [NC]
+  RewriteRule ^en\.php$ /en/ [R=301,L]
+  RewriteRule ^en/$ en.php [L]
+
   # Atalho antigo do portfólio Python. Sem barra, o Apache ainda pode acrescentar /.
   RewriteCond %{REQUEST_URI} ^/portfolio-py/?$
   RewriteRule ^ https://huggingface.co/spaces/diegopereirace/portfolio-py [R=301,L]

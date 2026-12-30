@@ -4,13 +4,13 @@ Mapa do que o repositório é hoje. As regras de negócio são a fonte única do
 
 | Pasta | O que contém |
 | --- | --- |
-| [regras-de-negocio.md](regras-de-negocio.md) | Regras vigentes (RN-001 a RN-010). Alteração importante entra aqui no mesmo diff |
-| [adr/](adr/README.md) | Decisões de arquitetura (ADR-0001 a ADR-0010) |
+| [regras-de-negocio.md](regras-de-negocio.md) | Regras vigentes (RN-001 a RN-013). Alteração importante entra aqui no mesmo diff. Fonte única |
+| [adr/](adr/README.md) | Decisões de arquitetura (ADR-0001 a ADR-0013) |
 | [spec/](spec/README.md) | Comportamento do site em produção |
 | [tecnologias-explicadas.md](tecnologias-explicadas.md) | Explicação breve de cada tecnologia exibida na seção Tecnologias do site |
 | [../specs/001-unified-projects-submenu/](../specs/001-unified-projects-submenu/spec.md) | Feature do menu **Projetos**. O header e o JS já renderizam `children`; `getNavLinks()` ainda devolve lista plana e `projeto.php` não existe |
 
-Data de referência do código: 2026-12-14.
+Data de referência do código: 2026-12-30.
 
 ## Como ler
 

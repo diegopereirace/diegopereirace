@@ -19,7 +19,7 @@ Enquanto `getNavLinks()` não incluir `children`, o visitante vê a lista plana.
 
 - Incluir um submenu é um item com `children` em `getNavLinks()`, sem componente novo.
 - Estado ativo (`active`) só pinta se a config mandar. Hoje nenhum item manda.
-- Links âncora na home são `#id`. Fora da home, `getNavLinks()` prefixa `/`. Nenhuma outra página chama essa função hoje.
+- Links âncora nas duas homes (`/` e `/en/`) são `#id`. `getNavLinks($locale)` não prefixa `/` nessas páginas.
 
 ## Evidência
 

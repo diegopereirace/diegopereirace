@@ -1,7 +1,7 @@
 # SPEC: Navegação
 
 - **Status:** Vigente
-- **Data:** 2026-12-28
+- **Data:** 2026-12-30
 - **ADRs:** [0002](../adr/0002-conteudo-declarado-em-php.md), [0009](../adr/0009-menu-capaz-de-submenu.md)
 
 ## Objetivo
@@ -10,7 +10,7 @@ O visitante alcança as seções da home, o portfólio Python e o contato a part
 
 ## Config vigente
 
-`index.php` chama `getNavLinks('home')`. A lista, nesta ordem:
+`index.php` e `en.php` chamam `getNavLinks($locale)`. A lista em `/`, nesta ordem:
 
 | Rótulo | Destino | Notas |
 | --- | --- | --- |
@@ -19,11 +19,13 @@ O visitante alcança as seções da home, o portfólio Python e o contato a part
 | Skills | `#skills` | |
 | Projetos | `#projects` | Âncora simples, sem `children` |
 | Python para Análise de Dados | `https://huggingface.co/spaces/diegopereirace/portfolio-py` | Nova aba |
-| CONTRATE-ME | `#contact` | `primary: true` |
+| CONTATO | `#contact` | `primary: true` |
 
-Na home o prefixo das âncoras é vazio. Se alguma página chamar `getNavLinks()` com outro `$page`, as âncoras passam a `/#…`. Nenhuma outra página faz isso hoje.
+Em `/en/` os rótulos equivalentes são Home, About, Skills, Projects, Python para Análise de Dados e CONTACT. O prefixo das âncoras é vazio nas duas homes.
 
-A marca no header e no rodapé aponta para `/`. `/portfolio-py` e `/portfolio-py/` respondem 301 para `https://huggingface.co/spaces/diegopereirace/portfolio-py`. O item do menu usa essa mesma URL.
+O controle de idioma fica no cabeçalho, fora desses seis destinos: `EN` leva a `/en/` e `PT` leva a `/`. Não conta como sétimo item do menu.
+
+A marca no header e no rodapé aponta para a home do locale atual. `/portfolio-py` e `/portfolio-py/` respondem 301 para `https://huggingface.co/spaces/diegopereirace/portfolio-py`. O item do menu usa essa mesma URL.
 
 ## Desktop (`min-width: 1024px`)
 
@@ -39,12 +41,12 @@ A marca no header e no rodapé aponta para `/`. `/portfolio-py` e `/portfolio-py
 - O botão hambúrguer controla `#mobile-menu` (`aria-expanded`, rótulo abre/fecha). Os três traços viram X ao abrir. Com movimento reduzido a troca é imediata.
 - Aberto, um cartão aparece abaixo do header, com margem lateral. A página fica atrás, escurecida e com blur. O header permanece visível e opaco. O scroll do body trava.
 - Com movimento permitido, o fundo entra em fade curto, o cartão desce 8px e os itens entram em sequência. Com `prefers-reduced-motion: reduce`, o cartão aparece na hora.
-- Link com classe `mobile-link` fecha o painel. CONTRATE-ME é botão verde de largura total no rodapé do cartão. Link http(s) mostra ícone de saída e o nome acessível termina com “abre em nova aba”.
+- Link com classe `mobile-link` fecha o painel. CONTATO / CONTACT é botão verde de largura total no rodapé do cartão. Link http(s) mostra ícone de saída e o nome acessível termina com “abre em nova aba” ou “opens in a new tab”.
 - Escape ou toque no fundo fecha o painel. Escape devolve o foco ao botão.
 
 ## Seção atual na home
 
-Com script, exatamente um item entre Home, Sobre, Skills, Projetos e CONTRATE-ME fica marcado nas duas barras, a desktop e a do menu mobile. No topo é Home. Depois, é a seção cuja borda superior já cruzou a linha logo abaixo do cabeçalho fixo. O item do Hugging Face não é seção atual. O link marcado expõe `aria-current="true"`. Sem script, as âncoras seguem utilizáveis e nenhuma marca é obrigatória.
+Com script, exatamente um item entre Home, Sobre/About, Skills, Projetos/Projects e CONTATO/CONTACT fica marcado nas duas barras, a desktop e a do menu mobile. No topo é Home. Depois, é a seção cuja borda superior já cruzou a linha logo abaixo do cabeçalho fixo. O item do Hugging Face não é seção atual. O link marcado expõe `aria-current="true"`. Sem script, as âncoras seguem utilizáveis e nenhuma marca é obrigatória.
 
 No desktop, “Python para Análise de Dados” mostra ícone de saída e o nome acessível termina com “abre em nova aba”, como no mobile.
 
@@ -66,11 +68,12 @@ O renderer já implementa o contrato abaixo. A config vigente não envia `childr
 
 1. Em viewport ≥ 1024px a home mostra os seis rótulos da tabela. **Projetos** é link para `#projects`, não botão de submenu.
 2. “Python para Análise de Dados” abre o Space do Hugging Face em nova aba.
-3. CONTRATE-ME rola até `#contact`.
+3. CONTATO / CONTACT rola até `#contact`.
 4. Em viewport &lt; 1024px os mesmos destinos aparecem só depois de abrir o hambúrguer, num cartão abaixo do header, e o painel fecha ao escolher um link ou ao tocar o fundo.
 5. Escape com o painel aberto fecha e foca o botão.
 6. Redimensionar a janela não deixa o painel mobile visível no desktop.
-7. Ao rolar a home, a marca de seção segue Home, Sobre, Skills, Projetos e CONTRATE-ME na barra larga e no menu mobile. O item do Hugging Face não recebe `aria-current`.
+7. Ao rolar a home, a marca de seção segue Home, Sobre/About, Skills, Projetos/Projects e CONTATO/CONTACT na barra larga e no menu mobile. O item do Hugging Face não recebe `aria-current`.
+9. O controle de idioma aparece no cabeçalho, fora do menu, no desktop e no celular com o menu fechado.
 8. Com movimento reduzido, o clique numa âncora chega sem deslize e o título permanece visível abaixo do cabeçalho.
 
 ## Fora de escopo

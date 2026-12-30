@@ -1,7 +1,7 @@
 # SPEC: Segurança e segredos
 
 - **Status:** Vigente
-- **Data:** 2026-12-28
+- **Data:** 2026-12-30
 - **ADRs:** [0004](../adr/0004-gemini-so-no-servidor.md), [0007](../adr/0007-borda-apache.md)
 
 ## Objetivo
@@ -36,8 +36,10 @@ O Apache também zera o header `Proxy` do pedido e define `X-Permitted-Cross-Dom
 
 | URL | Quem pode |
 | --- | --- |
-| `/` | Público. HTML da home |
+| `/` | Público. HTML da home em português |
 | `/index.php` | 301 para `/` |
+| `/en/` | Público. HTML da versão em inglês, servido por `en.php` |
+| `/en`, `/en.php` | 301 para `/en/` |
 | `/generate-code.php` | Público, só POST, contrato em [geracao-de-codigo.md](geracao-de-codigo.md) |
 | `/api/generate-code.php` | O mesmo script |
 | `/api/health.php` | JSON com `gemini_configured` e `proxy_ready` |
@@ -51,6 +53,10 @@ O Apache também zera o header `Proxy` do pedido e define `X-Permitted-Cross-Dom
 Query string com `../`, padrão clássico de SQL no URL ou `<script` recebe 403 pelo rewrite.
 
 Pedido a caminho oculto (arquivo ou pasta cujo nome começa com ponto) recebe 403, exceto `.well-known/`.
+
+## Barreira do material privado
+
+Baseline, plano de carreira, monitoramento e regras de assistente externo não entram no HTML, no Git rastreado nem no runtime. `specs/` permanece ignorada. A home não ganha painel desse assistente.
 
 ## Critérios de aceite
 

@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 @source "../../index.php";
+@source "../../en.php";
 @source "../../includes";
 @source "../../assets/js/main.js";
 @source "../../assets/js/code-generator.js";
@@ -527,11 +528,11 @@
   transform: translateY(1px);
 }
 
-#main-header nav[aria-label="Navegação principal"] a {
+#main-header #nav-primary a {
   position: relative;
 }
 
-#main-header nav[aria-label="Navegação principal"] a::after {
+#main-header #nav-primary a::after {
   content: "";
   position: absolute;
   left: 0;
@@ -544,8 +545,8 @@
   transition: transform 200ms ease;
 }
 
-#main-header nav[aria-label="Navegação principal"] a:focus-visible::after,
-#main-header nav[aria-label="Navegação principal"] a[aria-current="true"]::after {
+#main-header #nav-primary a:focus-visible::after,
+#main-header #nav-primary a[aria-current="true"]::after {
   transform: scaleX(1);
 }
 
@@ -812,7 +813,7 @@
     transform: translateY(-2px);
   }
 
-  #main-header nav[aria-label="Navegação principal"] a:hover::after {
+  #main-header #nav-primary a:hover::after {
     transform: scaleX(1);
   }
 
@@ -927,7 +928,7 @@
   .menu-toggle span,
   .mobile-menu-item,
   #code-source,
-  #main-header nav[aria-label="Navegação principal"] a::after {
+  #main-header #nav-primary a::after {
     transition: none;
   }
 

@@ -1,7 +1,7 @@
 # SPEC: Terminal do hero e geração de código
 
 - **Status:** Vigente
-- **Data:** 2026-12-21
+- **Data:** 2026-12-30
 - **ADRs:** [0004](../adr/0004-gemini-so-no-servidor.md), [0005](../adr/0005-trabalho-adiado-no-cliente.md), [0011](../adr/0011-terminal-sem-snippet-fixo.md), [0012](../adr/0012-gerador-comeca-no-parse.md)
 
 ## Objetivo
@@ -10,11 +10,11 @@ O hero mostra um cartão no formato de terminal. A primeira pintura é a animaç
 
 ## Antes do script
 
-`includes/hero.php` não renderiza snippet. A região começa com `aria-busy="true"` e `aria-live="polite"`. A animação (barras com brilho e o texto “Gerando código…”) e a marca “Fonte: Gerando...” já estão visíveis. O nome no chrome começa como `Código de exemplo`. `prefers-reduced-motion: reduce` deixa as barras paradas.
+`includes/hero.php` não renderiza snippet. A região começa com `aria-busy="true"` e `aria-live="polite"`. A animação (barras com brilho e o texto “Gerando código…” em `/`, “Generating code…” em `/en/`) e a marca de fonte em carregamento já estão visíveis. O nome no chrome começa como `Código de exemplo` em `/` e `Sample code` em `/en/`. `prefers-reduced-motion: reduce` deixa as barras paradas.
 
 ## Quando a geração começa
 
-`index.php` inclui `assets/js/code-generator.js` com `defer`, antes de `main.js`. Assim que o script executa, o gerador sorteia `php`, `python` ou `typescript`, troca o nome no chrome para `PHP desta vez`, `Python desta vez` ou `TypeScript desta vez`, e chama o proxy. A troca do rótulo é imediata. A saída do carregamento, quando entra o texto da IA, do reserva ou do erro, é um crossfade de cerca de 250 ms. A marca da fonte faz um fade de cerca de 150 ms. Depois do código no cartão, um caret dourado pisca três vezes e permanece; o cartão ganha um brilho dourado único. No viewport estreito o caret e o brilho ficam um pouco menores. Com `prefers-reduced-motion: reduce`, a saída é imediata, o caret fica estático, e o brilho e o fade da fonte não ocorrem. O título marca a linguagem sorteada nesta visita e não apresenta o bloco como exclusivo de uma delas. Não espera o evento `load`, clique nem rolagem. Analytics e o service worker continuam no gatilho adiado de [0005](../adr/0005-trabalho-adiado-no-cliente.md).
+`index.php` e `en.php` incluem `assets/js/code-generator.js` com `defer`, antes de `main.js`. Assim que o script executa, o gerador sorteia `php`, `python` ou `typescript`, troca o nome no chrome para `PHP desta vez` / `PHP this time` e equivalentes, e chama o proxy. A troca do rótulo é imediata. A saída do carregamento, quando entra o texto da IA, do reserva ou do erro, é um crossfade de cerca de 250 ms. A marca da fonte faz um fade de cerca de 150 ms. Depois do código no cartão, um caret dourado pisca três vezes e permanece; o cartão ganha um brilho dourado único. No viewport estreito o caret e o brilho ficam um pouco menores. Com `prefers-reduced-motion: reduce`, a saída é imediata, o caret fica estático, e o brilho e o fade da fonte não ocorrem. O título marca a linguagem sorteada nesta visita e não apresenta o bloco como exclusivo de uma delas. Não espera o evento `load`, clique nem rolagem. Analytics e o service worker continuam no gatilho adiado de [0005](../adr/0005-trabalho-adiado-no-cliente.md).
 
 A animação sai quando entra o texto da IA, o fallback ou a mensagem de erro. Se o POST passa de 12 segundos, o browser aborta e entra o reserva local.
 
@@ -57,11 +57,11 @@ A chave vai no header `x-goog-api-key` da chamada servidor a servidor. O PHP fal
 - Quota (429) grava cooldown em `sessionStorage`. O tempo vem do texto “retry in Ns” quando a mensagem traz isso; senão, 60 segundos, com piso de 20.
 - Erro de modelo (404, 429, “not found”) avança para o próximo item da lista de modelos.
 
-O prompt sorteia uma cena por visita e pede um exemplo curto, na linguagem sorteada, em português falado. A cena vem do cotidiano, da comida, do momento ou da tecnologia do dia a dia (pix, áudio, senha, fim de ano, call, legenda, entrega, comida, wifi, teclado, bateria, nuvem, impressora), com humor que se lê em voz alta, um twist que surpreende e uma estrutura que muda com a cena (tipo, `match`, validador, prop padrão, dado que entra e não muda o resultado). Sem nome de cliente, sem aula e sem usar a carreira como assunto. O snippet não leva anos de experiência nem lista de stack. A visita seguinte pede outra cena, para o cartão não repetir a mesma piada. O reserva local tem um banco largo em cada linguagem, no mesmo tom, e não repete a cena anterior na mesma aba.
+O prompt sorteia uma cena por visita e pede um exemplo curto, na linguagem sorteada, no idioma da página. A cena vem do cotidiano, da comida, do momento ou da tecnologia do dia a dia (pix, áudio, senha, fim de ano, call, legenda, entrega, comida, wifi, teclado, bateria, nuvem, impressora), com humor que se lê em voz alta, um twist que surpreende e uma estrutura que muda com a cena (tipo, `match`, validador, prop padrão, dado que entra e não muda o resultado). Sem nome de cliente, sem aula e sem usar a carreira como assunto. O snippet não leva anos de experiência nem lista de stack. A visita seguinte pede outra cena, para o cartão não repetir a mesma piada. O reserva local tem um banco largo em cada linguagem, no mesmo tom, e não repete a cena anterior na mesma aba.
 
 ## Critérios de aceite
 
-1. A primeira pintura não contém snippet de código. Mostra a animação, “Gerando código…” e “Fonte: Gerando...”. Sem JavaScript, isso permanece. O nome no chrome começa como `Código de exemplo`.
+1. A primeira pintura não contém snippet de código. Mostra a animação e o texto de carregamento do locale. Sem JavaScript, isso permanece. O nome no chrome começa como `Código de exemplo` em `/` e `Sample code` em `/en/`.
 2. `GET /generate-code.php` responde 405.
 3. `POST` com `{"prompt":""}` responde 400.
 4. `POST` com modelo `models/outro` responde 400.

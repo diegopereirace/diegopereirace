@@ -1,16 +1,20 @@
-
 <section id="skills" class="py-20 bg-slate-950 border-t border-slate-800" aria-labelledby="skills-heading">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="reveal-on-scroll text-center mb-16">
-            <h2 id="skills-heading" class="text-gold-metallic font-bold tracking-wide uppercase mb-2">Tecnologias</h2>
-            <h3 class="text-3xl font-bold text-white">Tecnologias que impulsionam minha jornada</h3>
+            <h2 id="skills-heading" class="text-gold-metallic font-bold tracking-wide uppercase mb-2"><?php echo htmlspecialchars($ui['skillsEyebrow'], ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?></h2>
+            <h3 class="text-3xl font-bold text-white"><?php echo htmlspecialchars($ui['skillsTitle'], ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?></h3>
             <p class="mt-4 text-slate-400 max-w-2xl mx-auto">
-                Fronteira atual: produto com <span class="text-gold-metallic font-bold">IA</span> — <span class="text-gold-metallic font-bold">LangGraph</span>, <span class="text-gold-metallic font-bold">FastAPI</span> e <span class="text-gold-metallic font-bold">Next.js</span>.
+                <?php if ($locale === 'en'): ?>
+                Current frontier: product with <span class="text-gold-metallic font-bold"><?php echo htmlspecialchars($ui['skillsLeadAi'], ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?></span> — <span class="text-gold-metallic font-bold"><?php echo htmlspecialchars($ui['skillsLeadGraph'], ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?></span>, <span class="text-gold-metallic font-bold"><?php echo htmlspecialchars($ui['skillsLeadFastapi'], ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?></span> and <span class="text-gold-metallic font-bold"><?php echo htmlspecialchars($ui['skillsLeadNext'], ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?></span>.
+                Rules in the backend, failover between providers, and delivery guided by a specification.
+                <?php else: ?>
+                Fronteira atual: produto com <span class="text-gold-metallic font-bold"><?php echo htmlspecialchars($ui['skillsLeadAi'], ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?></span> — <span class="text-gold-metallic font-bold"><?php echo htmlspecialchars($ui['skillsLeadGraph'], ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?></span>, <span class="text-gold-metallic font-bold"><?php echo htmlspecialchars($ui['skillsLeadFastapi'], ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?></span> e <span class="text-gold-metallic font-bold"><?php echo htmlspecialchars($ui['skillsLeadNext'], ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?></span>.
                 Regras no backend, failover entre provedores e entrega guiada por especificação.
+                <?php endif; ?>
             </p>
         </div>
 
-        <div class="reveal-on-scroll" data-skills-carousel>
+        <div class="reveal-on-scroll" data-skills-carousel data-carousel-label="<?php echo htmlspecialchars($ui['skillsCarousel'], ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>" data-carousel-role="<?php echo htmlspecialchars($ui['skillsCarouselRole'], ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>">
             <div class="skills-track -mx-4 sm:-mx-6 md:mx-0 md:grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 md:gap-6" data-skills-track>
                 <?php foreach ($skills as $index => $skill): ?>
                     <div class="skills-slide<?php echo $index === 0 ? ' is-active' : ''; ?>" data-skills-slide>
@@ -32,7 +36,7 @@
                 <?php endforeach; ?>
             </div>
             <div class="skills-ui" data-skills-ui>
-                <button type="button" class="skills-nav" data-skills-prev aria-label="Grupo anterior" disabled>
+                <button type="button" class="skills-nav" data-skills-prev aria-label="<?php echo htmlspecialchars($ui['skillsPrev'], ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>" disabled>
                     <?php echo icon('chevron-left', 'width="20" height="20"'); ?>
                 </button>
                 <div class="skills-dots">
@@ -46,7 +50,7 @@
                         ></button>
                     <?php endforeach; ?>
                 </div>
-                <button type="button" class="skills-nav" data-skills-next aria-label="Próximo grupo">
+                <button type="button" class="skills-nav" data-skills-next aria-label="<?php echo htmlspecialchars($ui['skillsNext'], ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>">
                     <?php echo icon('chevron-right', 'width="20" height="20"'); ?>
                 </button>
             </div>
@@ -55,57 +59,63 @@
         <div class="mt-16 space-y-6">
             <div class="bg-gradient-to-r from-gold-surface to-slate-900 border border-gold-main/20 rounded-2xl p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
                 <div class="reveal-on-scroll lg:max-w-xl">
-                    <p class="text-gold-main font-mono text-xs font-bold tracking-widest uppercase mb-3">Spec-Driven Development</p>
-                    <h4 class="text-2xl font-bold text-white mb-3">A IA segue a spec</h4>
-                    <p class="text-slate-400 leading-relaxed">No <span class="text-white font-semibold">Cursor</span> e nas IDEs com IA atuais, o agente implementa o que está escrito. A <span class="text-white font-semibold">spec</span> define o comportamento antes do código.</p>
+                    <p class="text-gold-main font-mono text-xs font-bold tracking-widest uppercase mb-3"><?php echo htmlspecialchars($ui['sddEyebrow'], ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?></p>
+                    <h4 class="text-2xl font-bold text-white mb-3"><?php echo htmlspecialchars($ui['sddTitle'], ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?></h4>
+                    <p class="text-slate-400 leading-relaxed">
+                        <?php if ($locale === 'en'): ?>
+                        In <span class="text-white font-semibold"><?php echo htmlspecialchars($ui['sddCursor'], ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?></span> and in today's AI IDEs, the agent implements what is written. The <span class="text-white font-semibold">spec</span> defines the behavior before the code.
+                        <?php else: ?>
+                        No <span class="text-white font-semibold"><?php echo htmlspecialchars($ui['sddCursor'], ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?></span> e nas IDEs com IA atuais, o agente implementa o que está escrito. A <span class="text-white font-semibold">spec</span> define o comportamento antes do código.
+                        <?php endif; ?>
+                    </p>
                 </div>
                 <div class="reveal-row grid grid-cols-2 gap-3 w-full sm:w-auto sm:min-w-[20rem]">
                     <div class="reveal-on-scroll px-4 py-3 bg-slate-900/80 rounded-lg border border-gold-main/40">
-                        <div class="text-gold-light font-mono font-bold">Cursor</div>
-                        <p class="text-xs text-slate-400 mt-1">IDE do dia a dia</p>
+                        <div class="text-gold-light font-mono font-bold"><?php echo htmlspecialchars($ui['sddCursor'], ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?></div>
+                        <p class="text-xs text-slate-400 mt-1"><?php echo htmlspecialchars($ui['sddCursorText'], ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?></p>
                     </div>
                     <div class="reveal-on-scroll px-4 py-3 bg-slate-900/80 rounded-lg border border-gold-main/40">
-                        <div class="text-gold-light font-mono font-bold">IDEs com IA</div>
-                        <p class="text-xs text-slate-400 mt-1">agentes no editor</p>
+                        <div class="text-gold-light font-mono font-bold"><?php echo htmlspecialchars($ui['sddIde'], ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?></div>
+                        <p class="text-xs text-slate-400 mt-1"><?php echo htmlspecialchars($ui['sddIdeText'], ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?></p>
                     </div>
                     <div class="reveal-on-scroll px-4 py-3 bg-slate-900/80 rounded-lg border border-gold-main/40">
-                        <div class="text-gold-light font-mono font-bold">SDD</div>
-                        <p class="text-xs text-slate-400 mt-1">spec antes do código</p>
+                        <div class="text-gold-light font-mono font-bold"><?php echo htmlspecialchars($ui['sddSdd'], ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?></div>
+                        <p class="text-xs text-slate-400 mt-1"><?php echo htmlspecialchars($ui['sddSddText'], ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?></p>
                     </div>
                     <div class="reveal-on-scroll px-4 py-3 bg-slate-900/80 rounded-lg border border-gold-main/40">
-                        <div class="text-gold-light font-mono font-bold">SPEC</div>
-                        <p class="text-xs text-slate-400 mt-1">o que a IA segue</p>
+                        <div class="text-gold-light font-mono font-bold"><?php echo htmlspecialchars($ui['sddSpec'], ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?></div>
+                        <p class="text-xs text-slate-400 mt-1"><?php echo htmlspecialchars($ui['sddSpecText'], ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?></p>
                     </div>
                 </div>
             </div>
 
             <div class="rounded-2xl border border-slate-700 bg-slate-800/40 p-8">
-                <h4 class="reveal-on-scroll text-xl font-bold text-white mb-6">Como eu entrego</h4>
+                <h4 class="reveal-on-scroll text-xl font-bold text-white mb-6"><?php echo htmlspecialchars($ui['deliverTitle'], ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?></h4>
                 <div class="reveal-row grid grid-cols-1 md:grid-cols-3 gap-6">
                     <div class="reveal-on-scroll flex items-start gap-3">
                         <?php echo icon('file-text', 'class="text-gold-main mt-1 shrink-0" style="width: 20px; height: 20px;"'); ?>
                         <div>
-                            <h5 class="font-semibold text-white">Regras como fonte única</h5>
-                            <p class="text-sm text-slate-400 mt-1">O que o produto pode fazer está escrito e versionado.</p>
+                            <h5 class="font-semibold text-white"><?php echo htmlspecialchars($ui['deliverRules'], ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?></h5>
+                            <p class="text-sm text-slate-400 mt-1"><?php echo htmlspecialchars($ui['deliverRulesText'], ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?></p>
                         </div>
                     </div>
                     <div class="reveal-on-scroll flex items-start gap-3">
                         <?php echo icon('bot', 'class="text-gold-main mt-1 shrink-0" style="width: 20px; height: 20px;"'); ?>
                         <div>
-                            <h5 class="font-semibold text-white">Cursor e skills</h5>
-                            <p class="text-sm text-slate-400 mt-1">Agente em cima da especificação, no dia a dia.</p>
+                            <h5 class="font-semibold text-white"><?php echo htmlspecialchars($ui['deliverCursor'], ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?></h5>
+                            <p class="text-sm text-slate-400 mt-1"><?php echo htmlspecialchars($ui['deliverCursorText'], ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?></p>
                         </div>
                     </div>
                     <div class="reveal-on-scroll flex items-start gap-3">
                         <?php echo icon('flask-conical', 'class="text-gold-main mt-1 shrink-0" style="width: 20px; height: 20px;"'); ?>
                         <div>
-                            <h5 class="font-semibold text-white">Teste no fluxo</h5>
-                            <p class="text-sm text-slate-400 mt-1">pytest, Vitest e Playwright acompanham a entrega.</p>
+                            <h5 class="font-semibold text-white"><?php echo htmlspecialchars($ui['deliverTest'], ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?></h5>
+                            <p class="text-sm text-slate-400 mt-1"><?php echo htmlspecialchars($ui['deliverTestText'], ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?></p>
                         </div>
                     </div>
                 </div>
                 <p class="reveal-on-scroll mt-8 text-sm text-slate-400">
-                    Base de 15 anos em PHP, Drupal, PostgreSQL e Clean Architecture.
+                    <?php echo htmlspecialchars($ui['deliverBase'], ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>
                 </p>
             </div>
         </div>
